@@ -3,6 +3,7 @@ import { Newsreader, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { BackToTop } from "@/components/marketing/BackToTop";
 import { CookieBanner } from "@/components/marketing/CookieBanner";
 import { AmbientAudio } from "@/components/marketing/AmbientAudio";
+import { SiteForemanHelper } from "@/components/marketing/SiteForemanHelper";
 import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import "./globals.css";
 
@@ -29,15 +30,11 @@ const DEFAULT_TITLE = "Sabela Logic — Systems that ship";
 const DEFAULT_DESCRIPTION =
   "I build software that carries real weight — payments that clear, one-time PINs that arrive, databases at the edge, deploy pipelines that run without me.";
 
-// Site-wide defaults. metadataBase makes every relative canonical / OG URL
-// absolute on the apex domain; pages override title, description, canonical
-// and OG/Twitter via pageMetadata() in src/lib/seo.ts.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
-  // Google Search Console ownership check (renders <meta name="google-site-verification">).
   verification: {
     google: "n5q2_Ov2M8PoWpWev6y9jSFi98W468AChZZdX5MHK-o",
   },
@@ -64,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${plexMono.variable} ${plexSans.variable} h-full`}
+      className={[newsreader.variable, plexMono.variable, plexSans.variable, "h-full"].join(" ")}
     >
       <body className="min-h-full text-bone">
         <div className="master-backdrop" aria-hidden="true" />
@@ -77,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <BackToTop />
         <CookieBanner />
+        <SiteForemanHelper />
         <AmbientAudio />
       </body>
     </html>

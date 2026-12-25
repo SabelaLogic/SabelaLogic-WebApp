@@ -655,3 +655,247 @@ textarea::placeholder {
     display: none;
   }
 }
+
+/* ==========================================================================
+   SabelaLogic Semi-Live Client Portal, Motion Choreography & Worker Mascot
+   ========================================================================== */
+
+@keyframes sl-portal-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes sl-beam-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes sl-bar-sweep {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+@keyframes sl-energy-travel {
+  0% { transform: translateX(-100%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(220%); opacity: 0; }
+}
+
+@keyframes sl-halo-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 74, 58, 0.45), 0 0 18px rgba(224, 74, 58, 0.18); }
+  50% { box-shadow: 0 0 0 8px rgba(224, 74, 58, 0), 0 0 26px rgba(224, 74, 58, 0.34); }
+}
+
+@keyframes sl-live-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); transform: scale(1); }
+  50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); transform: scale(1.1); }
+}
+
+@keyframes sl-ambient-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -14px, 0) scale(1.06); }
+}
+
+@keyframes sl-worker-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes sl-worker-blink {
+  0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+  46%, 94% { transform: scaleY(0.12); }
+}
+
+@keyframes sl-hat-nod {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg) translateY(-1px); }
+}
+
+.sl-portal-rise {
+  animation: sl-portal-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Mouse-reactive spotlight surface */
+.sl-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, rgba(20, 19, 18, 0.94) 0%, rgba(11, 10, 10, 0.98) 100%);
+  border: 1px solid rgba(242, 239, 233, 0.08);
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sl-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(224, 74, 58, 0.11),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.sl-spotlight-card:hover::before {
+  opacity: 1;
+}
+.sl-spotlight-card:hover {
+  border-color: rgba(242, 239, 233, 0.16);
+}
+
+/* Uiverse-inspired gradient glow metric tile (SabelaLogic obsidian/vermilion/emerald/gold) */
+.sl-glow-tile {
+  --tile-from: rgba(224, 74, 58, 0.45);
+  --tile-to: rgba(242, 169, 59, 0.28);
+  position: relative;
+  padding: 1px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--tile-from), rgba(255, 255, 255, 0.05) 55%, var(--tile-to));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sl-glow-tile::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--tile-from), var(--tile-to));
+  filter: blur(18px);
+  opacity: 0.18;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+.sl-glow-tile:hover {
+  transform: translateY(-2px);
+}
+.sl-glow-tile:hover::after {
+  opacity: 0.38;
+}
+.sl-glow-tile-inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #111010 0%, #0a0909 100%);
+}
+
+/* Subtle animated border beam for Login & Hero surfaces */
+.sl-beam-frame {
+  position: relative;
+  padding: 1px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(242, 239, 233, 0.08);
+}
+.sl-beam-frame::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 285deg,
+    rgba(224, 74, 58, 0.65) 325deg,
+    rgba(242, 169, 59, 0.45) 345deg,
+    transparent 360deg
+  );
+  animation: sl-beam-spin 9s linear infinite;
+  pointer-events: none;
+}
+.sl-beam-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: 13px;
+  background: linear-gradient(170deg, rgba(16, 15, 14, 0.96) 0%, rgba(9, 9, 8, 0.99) 100%);
+  backdrop-filter: blur(16px);
+}
+
+/* Liquid shimmer progress bar */
+.sl-bar-fill {
+  position: relative;
+  overflow: hidden;
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sl-bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  animation: sl-bar-sweep 2.8s ease-in-out infinite;
+}
+
+/* Pipeline traveling energy beam */
+.sl-energy-track {
+  position: relative;
+  overflow: hidden;
+}
+.sl-energy-track::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), rgba(224, 74, 58, 0.85), transparent);
+  animation: sl-energy-travel 2.6s ease-in-out infinite;
+}
+
+/* Smooth accordion drawer */
+.sl-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sl-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.sl-accordion > div {
+  overflow: hidden;
+}
+
+/* Architectural dot-grid backdrop */
+.sl-dot-grid {
+  background-image: radial-gradient(rgba(242, 239, 233, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Miniature Hard-Hat Worker Mascot */
+.sl-worker-btn {
+  animation: sl-worker-bob 3.6s ease-in-out infinite;
+}
+.sl-worker-btn:hover .sl-worker-hat {
+  animation: sl-hat-nod 0.55s ease-in-out;
+}
+.sl-worker-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sl-worker-blink 5.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-portal-rise,
+  .sl-beam-frame::before,
+  .sl-bar-fill::after,
+  .sl-energy-track::after,
+  .sl-worker-btn,
+  .sl-worker-eyes,
+  .sl-worker-btn:hover .sl-worker-hat {
+    animation: none !important;
+  }
+  .sl-bar-fill,
+  .sl-accordion,
+  .sl-glow-tile,
+  .sl-spotlight-card {
+    transition: none !important;
+  }
+}
