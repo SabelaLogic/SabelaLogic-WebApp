@@ -19,6 +19,20 @@
 - [Sabela Desk Guides](https://suite.sabelalogic.co.za/)
 - [Gumroad Store](https://sabelalogic.gumroad.com)
 
+## Digital products (Gumroad)
+- [WhatsApp Booking + Paystack Deposits for WordPress (ZAR)](https://sabelalogic.gumroad.com/l/efgvub)
+- [n8n Lead Follow-up Pack: Consent-First WhatsApp & Sheets Workflows (POPIA notes)](https://sabelalogic.gumroad.com/l/tuvtes)
+- [Next.js + Paystack in a Weekend: Mini-Course with Starter & Solution Repos](https://sabelalogic.gumroad.com/l/zmbcgg)
+- [Audit Pitch Swipe File for Developers: 20 Honest Outreach Templates + Sample Report](https://sabelalogic.gumroad.com/l/xkpfxn)
+- [Understand Any GitHub Repo in 1 Hour (PDF Guide + Worksheet)](https://sabelalogic.gumroad.com/l/epcyzi)
+- [Rebuild Open Source for a Niche: Licence-Safe Product Playbook (PDF + Templates)](https://sabelalogic.gumroad.com/l/muxhya)
+- [What to Build, Issue #1 (Oct 2026): GitHub Trends & 18 Repos to Watch](https://sabelalogic.gumroad.com/l/nitvvr)
+- [ShipCheck: Stop Asset Rejections. Check a Whole Folder of .blend Files in One Click](https://sabelalogic.gumroad.com/l/uqdhtv)
+- [Salon Social Media Kit: 30 Editable Post & Story Designs + 60 Captions + 30-Day Plan](https://sabelalogic.gumroad.com/l/xkjtv)
+- [SA Salon Business Bundle](https://sabelalogic.gumroad.com/l/qukmrb)
+- [Freelance Dev Client-Getter Bundle](https://sabelalogic.gumroad.com/l/juszd)
+- [Build & Sell in SA Bundle](https://sabelalogic.gumroad.com/l/luxli)
+
 ## Contact
 - WhatsApp: +27 66 147 2774
 - Email: lunga@sabelalogic.co.za

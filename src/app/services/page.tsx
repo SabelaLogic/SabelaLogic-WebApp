@@ -7,6 +7,7 @@ import { AccentText } from "@/components/marketing/AccentText";
 import { LiveDot } from "@/components/marketing/LiveDot";
 import { PaystackDepositButton } from "@/components/monetization/PaystackDepositButton";
 import { GUMROAD_BASE, SERVICE_OFFERS } from "@/lib/monetization/config";
+import { GUMROAD_PRODUCTS } from "@/lib/monetization/gumroad-products";
 import { FaqList, StepList } from "@/components/marketing/FaqList";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqJsonLd } from "@/lib/structured-data";
@@ -136,6 +137,38 @@ export default function ServicesPage() {
               Start a build →
             </Link>
           </p>
+        </section>
+
+
+        <section id="digital-products" className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(40px,5vw,64px)]">
+          <div className="mx-auto max-w-[1000px]">
+            <h2 className="mb-3 font-display text-[clamp(20px,2.6vw,26px)] font-semibold tracking-[-0.01em]">
+              Digital products and templates
+            </h2>
+            <p className="mb-6 max-w-[62ch] text-[13px] leading-[1.75] text-bone-dim">
+              Prefer to do it yourself? These guides, templates, workflows and kits are sold on the{" "}
+              <a href="https://sabelalogic.gumroad.com" target="_blank" rel="noopener" className="text-signal underline-offset-4 hover:underline">
+                SabelaLogic Gumroad store
+              </a>
+              .
+            </p>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-px border border-hairline bg-hairline">
+              {GUMROAD_PRODUCTS.map((product) => (
+                <a
+                  key={product.slug}
+                  href={`${GUMROAD_BASE}${product.slug}`}
+                  target="_blank"
+                  rel="noopener"
+                  className="sl-card-hover flex flex-col gap-3 bg-ink px-5 py-6"
+                >
+                  <span className="text-[10.5px] tracking-[0.16em] text-signal">{product.group.toUpperCase()}</span>
+                  <span className="font-display text-[18px] font-semibold leading-[1.25]">{product.title}</span>
+                  <span className="text-[12.5px] leading-[1.7] text-bone-dim">{product.summary}</span>
+                  <span className="mt-auto text-[12px] text-signal">View on Gumroad →</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(40px,5vw,64px)]">

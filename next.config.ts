@@ -14,7 +14,21 @@ const nextConfig: NextConfig = {
   // They already carry a canonical to the apex, but an explicit noindex keeps
   // them out of the index entirely so Google never weighs them as duplicates.
   async headers() {
+    const securityHeaders = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+      { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+    ];
     return [
+      // Pages rendered by the Worker. Static files (/_next/static/*, images,
+      // favicon) are served by the Cloudflare assets layer and get the same
+      // headers from public/_headers, which also sets the immutable cache.
+      { source: "/:path*", headers: securityHeaders },
+      {
+        source: "/_next/static/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
       ...[".*\\.workers\\.dev", ".*\\.pages\\.dev"].map((host) => ({
         source: "/:path*",
         has: [{ type: "host" as const, value: host }],
