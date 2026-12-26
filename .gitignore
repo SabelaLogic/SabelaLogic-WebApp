@@ -45,3 +45,6 @@ next-env.d.ts
 .wrangler/
 cloudflare-env.d.ts
 .dev.vars
+
+# IndexNow private key copy (the public/<key>.txt file is intentionally public)
+.indexnow_key
