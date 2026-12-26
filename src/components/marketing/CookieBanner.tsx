@@ -38,30 +38,30 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label="Cookie notice"
-      className="fixed inset-x-0 bottom-3.5 z-[70] mx-auto flex w-[calc(100%-28px)] max-w-[480px] flex-col gap-3.5 rounded-[2px] border border-hairline bg-ink-raised p-[18px] font-mono transition-all duration-300 ease-out sm:flex-row sm:items-center sm:justify-between"
+      className="fixed bottom-3.5 left-3.5 z-[55] flex max-w-[min(360px,calc(100vw-28px))] items-center gap-3 rounded-full border border-hairline bg-ink-raised/92 px-3.5 py-2 font-mono backdrop-blur-[14px] transition-all duration-300 ease-out"
       style={{
-        boxShadow: "rgba(0,0,0,0.55) 0 10px 30px 4px",
+        boxShadow: "rgba(0,0,0,0.6) 0 8px 24px 2px",
         opacity: entered ? 1 : 0,
-        transform: entered ? "translateY(0)" : "translateY(16px)",
+        transform: entered ? "translateY(0)" : "translateY(14px)",
       }}
     >
-      <p className="m-0 text-[12px] leading-[1.65] text-bone-dim">
-        This site uses cookies for basic analytics only — nothing sold, nothing tracked across other sites.
+      <p className="m-0 text-[10.5px] leading-[1.35] text-bone-dim">
+        Basic analytics only — nothing sold.
       </p>
-      <div className="flex shrink-0 items-center gap-2.5">
+      <div className="flex shrink-0 items-center gap-1.5">
         <button
           type="button"
           onClick={() => dismiss("declined")}
-          className="rounded-[2px] border border-hairline px-3.5 py-2 text-[11px] tracking-[0.06em] text-grey hover:border-hairline-hover hover:text-bone"
+          className="cursor-pointer rounded-full border border-hairline px-2.5 py-1 text-[10px] tracking-[0.06em] text-grey transition-colors hover:border-hairline-hover hover:text-bone"
         >
-          DECLINE
+          NO
         </button>
         <button
           type="button"
           onClick={() => dismiss("accepted")}
-          className="sl-btn-outline rounded-[2px] border border-signal px-3.5 py-2 text-[11px] font-bold tracking-[0.06em] text-signal"
+          className="cursor-pointer rounded-full border border-signal bg-signal/15 px-2.5 py-1 text-[10px] font-bold tracking-[0.06em] text-signal transition-colors hover:bg-signal hover:text-ink"
         >
-          ACCEPT
+          OK
         </button>
       </div>
     </div>

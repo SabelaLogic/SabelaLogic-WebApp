@@ -11,12 +11,6 @@ const BrandCanvas = dynamic(() => import("./BrandScene").then((m) => m.BrandCanv
 
 type PinMode = "before" | "pinned" | "after";
 
-/**
- * Manual scroll-pin instead of CSS `position: sticky` — the page root wraps
- * everything in `overflow-x-hidden`, which breaks sticky's containing-block
- * lookup for descendants. Fixed/absolute positioning driven by scroll
- * position sidesteps that entirely.
- */
 function usePinMode(sectionRef: React.RefObject<HTMLElement | null>) {
   const [mode, setMode] = useState<PinMode>("before");
 
@@ -53,17 +47,40 @@ export function BrandShowcase() {
         : "absolute inset-x-0 top-0 h-screen w-full";
 
   return (
-    <section id="showcase" ref={sectionRef} className="relative h-[220vh] border-b border-hairline bg-ink">
+    <section
+      id="showcase"
+      ref={sectionRef}
+      className="relative h-[145vh] border-b border-hairline bg-ink"
+    >
       <div className={`${stageClass} overflow-hidden`}>
+        {/* Subtle atmospheric radial depth glow behind the 3D stage */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 46% 52% at 70% 50%, rgba(224,74,58,0.12) 0%, rgba(242,169,59,0.05) 42%, transparent 74%)",
+          }}
+        />
         <BrandCanvas sectionRef={sectionRef} />
-        <div className="pointer-events-none relative mx-auto flex h-full max-w-[1180px] flex-col justify-center px-[clamp(16px,4vw,48px)]">
-          <div className="mb-3.5 flex items-center gap-2 text-[11px] tracking-[0.22em] text-signal">
-            <LiveDot />
-            IN THREE DIMENSIONS
+
+        {/* Dedicated left editorial stage on desktop, clean top stage on mobile — zero overlap with 3D monolith */}
+        <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-[1180px] flex-col justify-start px-[clamp(16px,4vw,48px)] pt-24 md:justify-center md:pt-0">
+          <div className="max-w-[460px]">
+            <div className="mb-3.5 flex items-center gap-2 text-[11px] tracking-[0.22em] text-signal">
+              <LiveDot />
+              IN THREE DIMENSIONS
+            </div>
+            <h2 className="mb-4 max-w-[14ch] font-display text-[clamp(30px,4.4vw,54px)] leading-[1.03] font-extrabold tracking-[-0.025em]">
+              <AccentText text="Built from parts, scroll by scroll." />
+            </h2>
+            <p
+              className="m-0 max-w-[38ch] text-[13.5px] leading-[1.72] text-bone-dim"
+              style={{ textWrap: "pretty" }}
+            >
+              Every storefront, booking flow, and payment step is engineered to
+              lock together into one calm, dependable system.
+            </p>
           </div>
-          <h2 className="max-w-[18ch] font-display text-[clamp(28px,4.4vw,52px)] leading-[1.04] font-extrabold tracking-[-0.025em]">
-            <AccentText text="Built from parts, scroll by scroll." />
-          </h2>
         </div>
       </div>
     </section>

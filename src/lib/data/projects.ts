@@ -33,7 +33,7 @@ export const PROJECTS: Project[] = [
     kind: "Dealership storefront & inventory",
     status: "LIVE",
     summary:
-      "Vehicle inventory and showroom site for a working Bloemfontein dealership, served from a Cloudflare Worker with listings in D1 and photography in R2 object storage. Every push to main auto-deploys through GitHub Actions — stock can be updated from a phone.",
+      "Live vehicle inventory and digital showroom for a working Bloemfontein dealership, built so the sales floor can publish real stock and on-lot photography straight from a phone.",
     stack: ["Cloudflare Workers", "D1", "R2", "GitHub Actions"],
     href: "https://autoshowbloemfontein.co.za",
     hrefLabel: "autoshowbloemfontein.co.za",
@@ -48,7 +48,7 @@ export const PROJECTS: Project[] = [
     kind: "Leadership development app",
     status: "LIVE",
     summary:
-      "Companion application for AWM leadership programmes, deployed to Firebase hosting in March 2026 and serving live.",
+      "Live companion web application for AWM leadership programmes, giving delegates mobile access to schedules, notes, and programme materials.",
     stack: ["React", "Firebase Hosting"],
     href: "https://awm-leadership-companion.web.app",
     hrefLabel: "awm-leadership-companion.web.app",

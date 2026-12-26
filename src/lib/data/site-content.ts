@@ -9,7 +9,7 @@ import type {
 } from "@/lib/types";
 
 export const HERO_STATS = [
-  { v: "12", k: "PROJECTS IN THE ESTATE" },
+  { v: "16", k: "LIVE BUILDS & CLIENT SYSTEMS" },
   { v: "48h", k: "LANDING PAGE, LIVE" },
   { v: "10", k: "DAYS TO A WORKING MVP" },
   { v: "1", k: "PERSON YOU DEAL WITH" },
