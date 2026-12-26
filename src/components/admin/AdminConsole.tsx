@@ -6,6 +6,24 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { computePortalStats, type PortalProject, type PortalWorkstream } from "@/lib/portal-data";
 
+export interface AdminBlueprintLead {
+  id: string;
+  reference_code: string;
+  business_name: string;
+  contact_name: string;
+  whatsapp: string;
+  email: string;
+  industry_preset: string;
+  modules_json: string;
+  estimate_zar: number;
+  kickoff_zar: number;
+  timeline_label: string;
+  notes: string;
+  paystack_reference: string | null;
+  paystack_status: string;
+  created_at: string;
+}
+
 export interface AdminCustomer {
   id: string;
   email: string;
@@ -33,16 +51,19 @@ export function AdminConsole({
   initialCustomers,
   initialProjects,
   initialWorkstreams,
+  initialBlueprintLeads = [],
 }: {
   adminName: string;
   initialCustomers: AdminCustomer[];
   initialProjects: PortalProject[];
   initialWorkstreams: PortalWorkstream[];
+  initialBlueprintLeads?: AdminBlueprintLead[];
 }) {
   const router = useRouter();
   const [customers, setCustomers] = useState<AdminCustomer[]>(initialCustomers);
   const [projects, setProjects] = useState<PortalProject[]>(initialProjects);
   const [workstreams, setWorkstreams] = useState<PortalWorkstream[]>(initialWorkstreams);
+  const [blueprintLeads] = useState<AdminBlueprintLead[]>(initialBlueprintLeads);
 
   const clientList = useMemo(
     () => customers.filter((c) => c.role !== "admin"),
@@ -902,6 +923,75 @@ export function AdminConsole({
             </section>
           </>
         )}
+        {/* Recent Blueprint Leads from Live System Configurator */}
+        <section className="mt-10 rounded-[14px] border border-hairline bg-ink-raised p-5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
+            <div>
+              <div className="font-mono text-[10px] tracking-[0.18em] text-signal">
+                LIVE SYSTEM CONFIGURATOR
+              </div>
+              <h2 className="mt-0.5 font-display text-[20px] font-bold text-bone">
+                Recent Blueprint Leads ({blueprintLeads.length})
+              </h2>
+            </div>
+            <span className="font-mono text-[10.5px] text-grey">Read-only · Latest 20 submissions</span>
+          </div>
+
+          {blueprintLeads.length === 0 ? (
+            <p className="py-4 text-[13px] text-grey">
+              No blueprint submissions yet. Leads from the homepage and /start-a-build configurator will appear here.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              {blueprintLeads.map((lead) => {
+                let mods: string[] = [];
+                try {
+                  const parsed = JSON.parse(lead.modules_json);
+                  if (Array.isArray(parsed)) mods = parsed.map(String);
+                } catch {
+                  mods = [];
+                }
+                const isPaid = lead.paystack_status === "paid";
+                return (
+                  <div
+                    key={lead.id}
+                    className="rounded-[10px] border border-hairline bg-ink/80 p-4 text-[12.5px]"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-semibold text-bone">
+                        {lead.reference_code} · {lead.business_name}
+                      </span>
+                      <span
+                        className={
+                          "rounded-full border px-2.5 py-0.5 font-mono text-[9.5px] font-semibold tracking-[0.08em] " +
+                          (isPaid
+                            ? "border-emerald/50 bg-emerald/15 text-emerald"
+                            : "border-amber/40 bg-amber/12 text-amber")
+                        }
+                      >
+                        {isPaid ? "KICKOFF PAID" : "AWAITING KICKOFF"}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 text-bone-dim">
+                      {lead.contact_name} · {lead.whatsapp} · {lead.email}
+                    </div>
+                    <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                      <span className="font-semibold text-bone">
+                        R{Math.round(lead.estimate_zar).toLocaleString("en-ZA")}
+                      </span>
+                      <span className="text-grey">· {lead.timeline_label}</span>
+                      <span className="text-grey">· {mods.join(", ")}</span>
+                    </div>
+                    {lead.notes && (
+                      <p className="mt-1.5 text-[11.5px] text-grey">&ldquo;{lead.notes}&rdquo;</p>
+                    )}
+                    <div className="mt-2 font-mono text-[10px] text-grey-dark">{lead.created_at}</div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
       </main>
     </div>
   );

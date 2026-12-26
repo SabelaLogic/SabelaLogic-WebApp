@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { getDb } from "@/lib/db";
 import { getCustomerFromSession, isAdmin, SESSION_COOKIE } from "@/lib/auth";
 import type { PortalProject, PortalWorkstream } from "@/lib/portal-data";
-import { AdminConsole, type AdminCustomer } from "@/components/admin/AdminConsole";
+import { AdminConsole, type AdminBlueprintLead, type AdminCustomer } from "@/components/admin/AdminConsole";
 
 export const metadata: Metadata = {
   title: "Admin Console — Sabela Logic Portal Engine",
@@ -20,7 +20,7 @@ export default async function AdminPage() {
   if (!customer) redirect("/login");
   if (!isAdmin(customer)) redirect("/portal");
 
-  const [customersRes, projectsRes, workstreamsRes] = await Promise.all([
+  const [customersRes, projectsRes, workstreamsRes, blueprintLeadsRes] = await Promise.all([
     db
       .prepare(
         "SELECT id, email, name, role, phone, onboarding_accepted, onboarding_accepted_at, created_at FROM customers ORDER BY created_at DESC",
@@ -32,6 +32,12 @@ export default async function AdminPage() {
         "SELECT id, project_id, name, status, percent_complete, invoice_status, phase, stage_date, summary, deliverable_url, sort_order, review_requested_at, updated_at FROM workstreams ORDER BY sort_order ASC, rowid ASC",
       )
       .all<PortalWorkstream>(),
+    db
+      .prepare(
+        "SELECT id, reference_code, business_name, contact_name, whatsapp, email, industry_preset, modules_json, estimate_zar, kickoff_zar, timeline_label, notes, paystack_reference, paystack_status, created_at FROM blueprint_leads ORDER BY created_at DESC LIMIT 20",
+      )
+      .all<AdminBlueprintLead>()
+      .catch(() => ({ results: [] as AdminBlueprintLead[] })),
   ]);
 
   return (
@@ -40,6 +46,7 @@ export default async function AdminPage() {
       initialCustomers={customersRes.results ?? []}
       initialProjects={projectsRes.results ?? []}
       initialWorkstreams={workstreamsRes.results ?? []}
+      initialBlueprintLeads={blueprintLeadsRes.results ?? []}
     />
   );
 }

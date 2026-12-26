@@ -1116,3 +1116,267 @@ textarea::placeholder {
     transition: none !important;
   }
 }
+
+/* ============================================================================
+   Live System Configurator — Uiverse-inspired Holo Toggles, Glow Frame & Map
+   ============================================================================ */
+
+.sl-cfg-stage {
+  position: relative;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(224, 74, 58, 0.42) 0%,
+    rgba(242, 169, 59, 0.22) 38%,
+    rgba(52, 211, 153, 0.32) 72%,
+    rgba(224, 74, 58, 0.24) 100%
+  );
+  box-shadow:
+    0 24px 70px -28px rgba(0, 0, 0, 0.9),
+    0 0 42px -18px rgba(224, 74, 58, 0.26);
+}
+
+.sl-cfg-stage-inner {
+  position: relative;
+  border-radius: 15px;
+  background:
+    radial-gradient(640px circle at 84% 12%, rgba(224, 74, 58, 0.08), transparent 62%),
+    radial-gradient(520px circle at 16% 88%, rgba(52, 211, 153, 0.06), transparent 60%),
+    #0b0a0a;
+  overflow: hidden;
+}
+
+.sl-cfg-module-card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--color-hairline);
+  background: linear-gradient(180deg, rgba(20, 18, 18, 0.95) 0%, rgba(12, 11, 11, 0.98) 100%);
+  padding: 14px 16px;
+  text-align: left;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    background-color 220ms ease;
+}
+
+.sl-cfg-module-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-hairline-hover);
+}
+
+.sl-cfg-module-card[data-active="true"] {
+  border-color: rgba(224, 74, 58, 0.52);
+  background: linear-gradient(135deg, rgba(28, 17, 16, 0.94) 0%, rgba(13, 12, 12, 0.98) 65%);
+  box-shadow:
+    0 12px 30px -18px rgba(224, 74, 58, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.sl-cfg-module-card[data-active="true"][data-accent="emerald"] {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: linear-gradient(135deg, rgba(13, 25, 21, 0.94) 0%, rgba(12, 12, 12, 0.98) 65%);
+  box-shadow:
+    0 12px 30px -18px rgba(52, 211, 153, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.sl-cfg-module-card[data-active="true"][data-accent="amber"] {
+  border-color: rgba(242, 169, 59, 0.48);
+  background: linear-gradient(135deg, rgba(27, 21, 12, 0.94) 0%, rgba(12, 12, 12, 0.98) 65%);
+  box-shadow:
+    0 12px 30px -18px rgba(242, 169, 59, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Tactile Uiverse Holo Toggle Switch */
+.sl-holo-track {
+  position: relative;
+  display: inline-flex;
+  height: 30px;
+  width: 58px;
+  flex-shrink: 0;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, #090909 0%, #161414 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  transition: border-color 260ms ease, box-shadow 260ms ease, background 260ms ease;
+}
+
+.sl-holo-track[data-on="true"] {
+  border-color: rgba(52, 211, 153, 0.6);
+  background: linear-gradient(180deg, rgba(16, 44, 34, 0.95) 0%, rgba(10, 26, 20, 0.98) 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    0 0 16px rgba(52, 211, 153, 0.32);
+}
+
+.sl-holo-track[data-on="true"][data-accent="signal"] {
+  border-color: rgba(224, 74, 58, 0.68);
+  background: linear-gradient(180deg, rgba(56, 20, 16, 0.95) 0%, rgba(30, 12, 10, 0.98) 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    0 0 16px rgba(224, 74, 58, 0.38);
+}
+
+.sl-holo-track[data-on="true"][data-accent="amber"] {
+  border-color: rgba(242, 169, 59, 0.65);
+  background: linear-gradient(180deg, rgba(52, 36, 12, 0.95) 0%, rgba(28, 20, 8, 0.98) 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.65),
+    0 0 16px rgba(242, 169, 59, 0.34);
+}
+
+.sl-holo-thumb {
+  position: relative;
+  display: flex;
+  height: 22px;
+  width: 22px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  transform: translateX(3px);
+  background: radial-gradient(circle at 35% 30%, #3a3634 0%, #1c1a19 70%, #100f0e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1), background 260ms ease, box-shadow 260ms ease;
+}
+
+.sl-holo-track[data-on="true"] .sl-holo-thumb {
+  transform: translateX(31px);
+  background: radial-gradient(circle at 35% 30%, #d1fae5 0%, #34d399 55%, #059669 100%);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
+}
+
+.sl-holo-track[data-on="true"][data-accent="signal"] .sl-holo-thumb {
+  background: radial-gradient(circle at 35% 30%, #fee2e2 0%, #e04a3a 55%, #b91c1c 100%);
+  box-shadow: 0 0 12px rgba(224, 74, 58, 0.9);
+}
+
+.sl-holo-track[data-on="true"][data-accent="amber"] .sl-holo-thumb {
+  background: radial-gradient(circle at 35% 30%, #fef3c7 0%, #f2a93b 55%, #b45309 100%);
+  box-shadow: 0 0 12px rgba(242, 169, 59, 0.85);
+}
+
+.sl-holo-core {
+  height: 7px;
+  width: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  transition: background 240ms ease, transform 240ms ease;
+}
+
+.sl-holo-track[data-on="true"] .sl-holo-core {
+  background: #ffffff;
+  transform: scale(1.1);
+}
+
+/* SVG System Map animated energy pulses */
+@keyframes sl-energy-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sl-core-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sl-node-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.09);
+  }
+}
+
+.sl-map-wire-active {
+  stroke-dasharray: 6 6;
+  animation: sl-energy-flow 1.15s linear infinite;
+}
+
+.sl-map-core-orbit {
+  transform-origin: 280px 160px;
+  animation: sl-core-orbit 18s linear infinite;
+}
+
+.sl-map-node-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sl-node-pulse 2.6s ease-in-out infinite;
+}
+
+/* Glowing Uiverse Primary CTA */
+.sl-cfg-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e04a3a 0%, #f0705c 52%, #e04a3a 100%);
+  background-size: 180% 180%;
+  color: #080807;
+  font-weight: 700;
+  box-shadow:
+    0 12px 28px -10px rgba(224, 74, 58, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    background-position 320ms ease;
+}
+
+.sl-cfg-cta:hover {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+  box-shadow:
+    0 18px 36px -10px rgba(240, 112, 92, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.sl-cfg-cta:active {
+  transform: translateY(0);
+}
+
+.sl-cfg-cta:disabled {
+  opacity: 0.45;
+  transform: none;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-map-wire-active,
+  .sl-map-core-orbit,
+  .sl-map-node-halo {
+    animation: none !important;
+  }
+  .sl-cfg-module-card,
+  .sl-holo-thumb,
+  .sl-cfg-cta {
+    transition: none !important;
+  }
+}

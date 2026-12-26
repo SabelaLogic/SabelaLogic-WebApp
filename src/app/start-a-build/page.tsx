@@ -14,9 +14,9 @@ import { START_A_BUILD_FAQS, START_A_BUILD_STEPS } from "@/lib/data/page-content
 import { SERVICES, SLA } from "@/lib/data/site-content";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Start a Build: Get a Fixed Quote in 24 Hours — Sabela Logic",
+  title: "Start a Build: Live System Configurator & Quote — SabelaLogic",
   description:
-    "Describe what you want built, get an instant architecture plan, then send the brief for a fixed quote and delivery date within 24 hours.",
+    "Configure your website, WhatsApp bot, bookings, Paystack checkout or client portal live, see your ZAR estimate and delivery timeline, and lock your build slot.",
   path: "/start-a-build",
 });
 
@@ -32,30 +32,31 @@ export default function StartABuildPage() {
       />
       <Nav />
       <main id="main-content">
-        <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">
-          <div className="mx-auto max-w-[1000px]">
+        <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] pb-[clamp(28px,4vw,44px)] pt-[clamp(48px,6vw,80px)]">
+          <div className="mx-auto max-w-[1180px]">
             <div className="mb-3.5 flex items-center gap-2 text-[11px] tracking-[0.22em] text-signal">
               <LiveDot />
               START A BUILD
             </div>
-            <h1 className="mb-5 max-w-[24ch] font-display text-[clamp(30px,4.8vw,56px)] font-extrabold leading-[1.04] tracking-[-0.025em]">
-              <AccentText text="Two steps. Leave with a plan and a quote in motion." />
+            <h1 className="mb-4 max-w-[24ch] font-display text-[clamp(30px,4.8vw,56px)] font-extrabold leading-[1.04] tracking-[-0.025em]">
+              <AccentText text="Configure your system. Lock your slot in minutes." />
             </h1>
-            <p className="max-w-[62ch] text-[14px] leading-[1.75] text-bone-dim" style={{ textWrap: "pretty" }}>
-              Describe it below and get an instant architecture plan — stack, data model, risky parts, schedule.
-              Then send the brief through and you&rsquo;ll have a fixed quote and delivery date back within 24
-              hours.
+            <p className="max-w-[64ch] text-[14px] leading-[1.75] text-bone-dim" style={{ textWrap: "pretty" }}>
+              Pick an industry preset or toggle individual modules below to see your live system map, ZAR
+              estimate, and turnaround window. Generate your blueprint immediately — or send a custom brief
+              straight through below.
             </p>
           </div>
         </section>
-        <GeneratorSection eyebrow="STEP 1 / DESCRIBE IT" />
-        <ContactSection eyebrow="STEP 2 / SEND THE BRIEF" />
+
+        <GeneratorSection eyebrow="STEP 1 / LIVE SYSTEM CONFIGURATOR" compactHeader />
+        <ContactSection eyebrow="STEP 2 / OR SEND A CUSTOM BRIEF" />
 
         <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(40px,5vw,64px)]">
           <div className="mx-auto flex max-w-[1000px] flex-col gap-12">
             <div>
               <h2 className="mb-5 font-display text-[clamp(20px,2.6vw,26px)] font-semibold tracking-[-0.01em]">
-                What happens after you send the brief
+                What happens after you generate a blueprint
               </h2>
               <StepList steps={START_A_BUILD_STEPS} />
             </div>
@@ -75,33 +76,29 @@ export default function StartABuildPage() {
                   </thead>
                   <tbody>
                     {SERVICES.map((s) => (
-                      <tr key={s.name} className="border-b border-hairline align-top">
-                        <td className="py-3 pr-4">
-                          <span className="font-semibold text-bone">{s.name}</span>
-                          <br />
-                          <span className="text-[12px]">{s.body}</span>
-                        </td>
-                        <td className="py-3 pr-4 whitespace-nowrap">{s.time}</td>
-                        <td className="py-3 whitespace-nowrap">{s.price}</td>
+                      <tr key={s.name} className="border-b border-hairline/60">
+                        <td className="py-3 pr-4 font-medium text-bone">{s.name}</td>
+                        <td className="py-3 pr-4 text-grey">{s.time}</td>
+                        <td className="py-3 text-bone">{s.price}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p className="mt-4 mb-0 text-[12px] text-grey">
-                Turnaround is quoted from brief acceptance.{" "}
-                {SLA.filter((s) => s.what === "Bug fixes").map((s) => `${s.what}: ${s.time.toLowerCase()} — ${s.note}`)}
+              <p className="mt-4 text-[12px] text-grey">
+                Turnaround targets: {SLA.map((s) => `${s.time} ${s.what.toLowerCase()}`).join(" · ")}.{" "}
+                <Link href="/services" className="text-signal underline-offset-4 hover:underline">
+                  See full service details →
+                </Link>
               </p>
             </div>
 
-            <FaqList faqs={START_A_BUILD_FAQS} />
-
-            <p className="m-0 text-[12px] text-grey">
-              Need a small, defined setup instead?{" "}
-              <Link href="/services" className="text-signal underline-offset-4 hover:underline">
-                See the fixed-price services →
-              </Link>
-            </p>
+            <div>
+              <h2 className="mb-5 font-display text-[clamp(20px,2.6vw,26px)] font-semibold tracking-[-0.01em]">
+                Common questions
+              </h2>
+              <FaqList faqs={START_A_BUILD_FAQS} />
+            </div>
           </div>
         </section>
       </main>
