@@ -283,16 +283,16 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     head: "SITE",
     links: [
-      { label: "Work", href: "/#work" },
-      { label: "Case study", href: "/#proof" },
-      { label: "Process", href: "/#process" },
-      { label: "Architecture generator", href: "/#generator" },
+      { label: "Work", href: "/work" },
+      { label: "Systems & Pricing", href: "/systems" },
+      { label: "Client Portal", href: "/portal" },
+      { label: "Build Lab", href: "/start-a-build" },
       { label: "Blog", href: "/blog" },
       { label: "Workshop tools", href: "/workshop" },
       { label: "Fixed-price services", href: "/services" },
       { label: "Team", href: "/team" },
       { label: "Start a build", href: "/start-a-build" },
-      { label: "Contact", href: "/#contact" },
+      { label: "Contact", href: "/start-a-build#contact" },
     ],
   },
   {

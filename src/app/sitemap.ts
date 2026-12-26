@@ -26,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     page("/", 1, "weekly"),
+    page("/work", 0.9, "weekly"),
+    page("/systems", 0.9, "weekly"),
     page("/workshop", 0.9, "weekly"),
     ...WORKSHOP_TOOLS.map((tool) => entry(toolPath(tool), WORKSHOP_TOOLS_UPDATED, 0.8)),
     page("/services", 0.8),

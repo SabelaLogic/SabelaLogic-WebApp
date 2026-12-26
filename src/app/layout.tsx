@@ -4,6 +4,7 @@ import { BackToTop } from "@/components/marketing/BackToTop";
 import { CookieBanner } from "@/components/marketing/CookieBanner";
 import { AmbientAudio } from "@/components/marketing/AmbientAudio";
 import { SiteForemanHelper } from "@/components/marketing/SiteForemanHelper";
+import { StudioExperience } from "@/components/studio/StudioExperience";
 import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE, organizationJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import "./globals.css";
@@ -70,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       className={[newsreader.variable, plexMono.variable, plexSans.variable, "h-full"].join(" ")}
     >
-      <body className="min-h-full text-bone">
+      <body className="min-h-full overflow-x-clip bg-ink text-bone">
         <JsonLd data={organizationJsonLd()} />
         <div className="master-backdrop" aria-hidden="true" />
         <a
@@ -79,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        {children}
+        <StudioExperience>{children}</StudioExperience>
         <BackToTop />
         <CookieBanner />
         <SiteForemanHelper />

@@ -23,6 +23,15 @@
   --color-green: #4ade80;
   --color-emerald: #34d399;
 
+  /* Compatible warm-light offset palette (high-contrast chalk & obsidian) */
+  --color-chalk: #f4efe6;
+  --color-chalk-raised: #ece5d8;
+  --color-chalk-surface: #fbf8f2;
+  --color-chalk-hairline: #d6cdbc;
+  --color-chalk-ink: #11100e;
+  --color-chalk-muted: #4b463f;
+  --color-chalk-signal: #c23627;
+
   /* Visualizer palette (distinct product surface) */
   --color-viz-ink: #07080a;
   --color-viz-hairline: #16181c;
@@ -1379,4 +1388,73 @@ textarea::placeholder {
   .sl-cfg-cta {
     transition: none !important;
   }
+}
+
+/* ---------- Studio Redesign: Lenis, Cursor, Honeycomb & Swiper ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.sl-hex-tile {
+  clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  will-change: transform, opacity;
+}
+
+.sl-cursor-ring,
+.sl-cursor-dot {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  border-radius: 9999px;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+
+.sl-swiper-coverflow {
+  padding-top: 24px !important;
+  padding-bottom: 52px !important;
+}
+.sl-swiper-coverflow .swiper-pagination-bullet {
+  background: rgba(242, 239, 233, 0.35);
+  opacity: 1;
+  width: 8px;
+  height: 8px;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+.sl-swiper-coverflow .swiper-pagination-bullet-active {
+  background: #e04a3a;
+  width: 24px;
+  border-radius: 9999px;
+}
+
+/* ---------- Tactile Surface Textures (Warm Chalk & Deep Obsidian) ---------- */
+.sl-texture-chalk {
+  position: relative;
+  background-color: var(--color-chalk);
+  color: var(--color-chalk-ink);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 10%, rgba(255, 252, 245, 0.88), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 88% 85%, rgba(214, 200, 178, 0.44), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+.sl-texture-obsidian {
+  position: relative;
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(242, 239, 233, 0.045) 1px, transparent 0),
+    radial-gradient(ellipse 70% 50% at 80% 15%, rgba(224, 74, 58, 0.065), transparent 62%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 32px 32px, 100% 100%, 200px 200px;
 }

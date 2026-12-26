@@ -10,6 +10,8 @@
  */
 export const PAGE_UPDATED: Record<string, string> = {
   "/": "2026-12-26",
+  "/work": "2026-12-26",
+  "/systems": "2026-12-26",
   "/workshop": "2026-12-26",
   "/services": "2026-12-26",
   "/start-a-build": "2026-12-26",

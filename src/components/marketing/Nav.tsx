@@ -2,27 +2,40 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-const NAV_LINKS = [
-  { href: "/#work", label: "WORK" },
-  { href: "/#proof", label: "PROOF" },
-  { href: "/#process", label: "PROCESS" },
-  { href: "/#services", label: "SERVICES" },
-  { href: "/#contact", label: "CONTACT" },
-  { href: "/blog", label: "BLOG" },
-  { href: "/workshop", label: "WORKSHOP" },
+const PRIMARY_TABS = [
+  { href: "/", label: "STUDIO" },
+  { href: "/work", label: "WORK" },
+  { href: "/systems", label: "SYSTEMS" },
+  { href: "/start-a-build", label: "BUILD LAB" },
+  { href: "/portal", label: "PORTAL" },
+];
+
+const SECONDARY_MOBILE_LINKS = [
+  { href: "/workshop", label: "FREE TOOLS" },
+  { href: "/blog", label: "JOURNAL" },
   { href: "/team", label: "TEAM" },
-  { href: "/portal", label: "TRACK YOUR PROJECT" },
 ];
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(href + "/");
+  };
 
   return (
-    <header className="sticky top-0 z-50 bg-ink/86 backdrop-blur-[14px]">
-      <div className="flex h-[58px] items-center justify-between gap-6 border-b border-hairline px-[clamp(16px,4vw,48px)]">
-        <Link href="/" className="flex items-center gap-[11px] text-bone" onClick={() => setOpen(false)}>
+    <header className="sticky top-0 z-50 border-b border-hairline/90 bg-ink/88 backdrop-blur-[16px]">
+      <div className="mx-auto flex h-[62px] max-w-[1360px] items-center justify-between gap-6 px-[clamp(16px,4vw,48px)]">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-[11px] text-bone"
+          onClick={() => setOpen(false)}
+        >
           <Image
             src="/brand/monogram.png"
             alt="Sabela Logic"
@@ -37,28 +50,38 @@ export function Nav() {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-[clamp(12px,2.2vw,30px)] font-mono text-[11.5px] tracking-[0.1em] md:flex"
+          className="hidden items-center gap-1 rounded-full border border-hairline/80 bg-ink-raised/80 p-1 font-mono text-[11px] tracking-[0.12em] md:flex"
         >
-          {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="sl-nav-link">
-              {link.label}
-            </Link>
-          ))}
-          <Link href="/login" className="sl-signin flex items-center gap-2 rounded-[2px] px-3.5 py-1.5">
+          {PRIMARY_TABS.map((tab) => {
+            const active = isActive(tab.href);
+            return (
+              <Link
+                key={tab.href}
+                href={tab.href}
+                aria-current={active ? "page" : undefined}
+                className={[
+                  "rounded-full px-4 py-1.5 transition-colors duration-200",
+                  active ? "bg-bone font-semibold text-ink" : "text-bone-dim hover:text-bone",
+                ].join(" ")}
+              >
+                {tab.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="hidden items-center gap-3 font-mono text-[11px] tracking-[0.1em] md:flex">
+          <Link href="/login" className="sl-signin flex items-center gap-2 rounded-[2px] px-3.5 py-2">
             <span className="sl-signin-dot" />
             SIGN IN
           </Link>
           <Link
             href="/start-a-build"
-            className="sl-btn-outline flex items-center gap-[7px] rounded-[2px] border border-signal px-3.5 py-1.5 text-signal"
+            className="sl-submit flex items-center gap-2 rounded-[2px] bg-signal px-4 py-2 font-semibold text-ink"
           >
             START A BUILD
           </Link>
-          <a href="/sabelalogicai" className="sl-ai-btn">
-            <span className="sl-ai-dot" />
-            SABELALOGICAI
-          </a>
-        </nav>
+        </div>
 
         <button
           type="button"
@@ -66,7 +89,7 @@ export function Nav() {
           aria-expanded={open}
           aria-controls="mobile-nav-panel"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-9 w-9 flex-col items-center justify-center gap-[5px] rounded-[2px] border border-hairline md:hidden"
+          className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-[2px] border border-hairline md:hidden"
         >
           <span
             className="h-px w-[18px] bg-bone transition-transform duration-200"
@@ -91,21 +114,35 @@ export function Nav() {
         style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
       >
         <div className="overflow-hidden">
-          <div className="flex flex-col gap-1 px-[clamp(16px,4vw,48px)] py-4 font-mono text-[13px] tracking-[0.08em]">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-hairline-soft py-3 text-bone-dim"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div className="flex flex-col gap-1 px-[clamp(16px,4vw,48px)] py-4 font-mono text-[13px] tracking-[0.09em]">
+            {PRIMARY_TABS.map((tab) => {
+              const active = isActive(tab.href);
+              return (
+                <Link
+                  key={tab.href}
+                  href={tab.href}
+                  onClick={() => setOpen(false)}
+                  className={[
+                    "flex items-center justify-between border-b border-hairline-soft py-3.5",
+                    active ? "font-semibold text-bone" : "text-bone-dim",
+                  ].join(" ")}
+                >
+                  <span>{tab.label}</span>
+                  {active && <span className="h-1.5 w-1.5 rounded-full bg-signal" />}
+                </Link>
+              );
+            })}
+            <div className="mt-2 flex flex-wrap gap-4 py-2 text-[11px] text-grey">
+              {SECONDARY_MOBILE_LINKS.map((lk) => (
+                <Link key={lk.href} href={lk.href} onClick={() => setOpen(false)} className="py-1 hover:text-bone">
+                  {lk.label}
+                </Link>
+              ))}
+            </div>
             <Link
               href="/login"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2 border-b border-hairline-soft py-3 text-bone-dim"
+              className="flex items-center gap-2 border-t border-hairline-soft py-3.5 text-bone-dim"
             >
               <span className="sl-signin-dot" />
               SIGN IN
@@ -113,18 +150,10 @@ export function Nav() {
             <Link
               href="/start-a-build"
               onClick={() => setOpen(false)}
-              className="mt-3 flex items-center justify-center gap-[7px] rounded-[2px] border border-signal bg-signal px-3.5 py-3 font-bold text-ink"
+              className="mt-2 flex items-center justify-center rounded-[2px] bg-signal px-4 py-3.5 font-bold text-ink"
             >
               START A BUILD
             </Link>
-            <a
-              href="/sabelalogicai"
-              onClick={() => setOpen(false)}
-              className="sl-ai-btn mt-3 justify-center py-3"
-            >
-              <span className="sl-ai-dot" />
-              SABELALOGICAI
-            </a>
           </div>
         </div>
       </nav>
