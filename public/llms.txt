@@ -1,0 +1,25 @@
+# SabelaLogic
+
+> SabelaLogic (also written Sabela Logic) is a web, app and software development studio run by Lunga Xhamela in Bloemfontein, Free State, South Africa. Started in 2024. It builds custom websites, web apps, client portals and WhatsApp-first business automation for South African businesses, with fixed quotes in rand.
+
+## Services
+- [Web, app & software development services](https://sabelalogic.co.za/services): fixed-price setups, deposits and what each includes
+- [Web development in Bloemfontein](https://sabelalogic.co.za/services/web-development-bloemfontein): business websites, from 48-hour landing pages to full multi-page brand sites
+- [App development in South Africa](https://sabelalogic.co.za/services/app-development-south-africa): custom web apps, client portals, booking engines and payment-ready MVPs
+- [Software and business automation in South Africa](https://sabelalogic.co.za/services/software-and-automation-south-africa): WhatsApp-first automation for missed calls, follow-ups, bookings and invoices
+- [Start a build](https://sabelalogic.co.za/start-a-build): send a brief and receive a fixed quote within 24 hours
+
+## Main site
+- [Home](https://sabelalogic.co.za/): recent client builds and how projects are delivered
+- [About Lunga Xhamela](https://sabelalogic.co.za/team): founder and builder
+- [Blog](https://sabelalogic.co.za/blog): guides on websites, apps, payments and automation for South African businesses
+- [Free workshop tools](https://sabelalogic.co.za/workshop): browser-based PDF, image and text tools
+
+## Guides and store
+- [Sabela Desk Guides](https://suite.sabelalogic.co.za/)
+- [Gumroad Store](https://sabelalogic.gumroad.com)
+
+## Contact
+- WhatsApp: +27 66 147 2774
+- Email: lunga@sabelalogic.co.za
+- Location: Bloemfontein, Free State, South Africa

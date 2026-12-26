@@ -103,6 +103,7 @@ export interface NarrationEvent {
 export interface BlogPost {
   slug: string;
   title: string;
+  seoTitle?: string;
   excerpt: string;
   date: string;
   readTime: string;

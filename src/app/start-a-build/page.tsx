@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { Nav } from "@/components/marketing/Nav";
 import { Footer } from "@/components/marketing/Footer";
 import { GeneratorSection } from "@/components/marketing/GeneratorSection";
@@ -24,6 +24,12 @@ export default function StartABuildPage() {
   return (
     <div className="max-w-full overflow-x-hidden bg-ink font-mono text-bone">
       <JsonLd data={faqJsonLd(START_A_BUILD_FAQS)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Start a Build", path: "/start-a-build" },
+        ])}
+      />
       <Nav />
       <main id="main-content">
         <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">

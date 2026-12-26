@@ -4,7 +4,8 @@ import { BackToTop } from "@/components/marketing/BackToTop";
 import { CookieBanner } from "@/components/marketing/CookieBanner";
 import { AmbientAudio } from "@/components/marketing/AmbientAudio";
 import { SiteForemanHelper } from "@/components/marketing/SiteForemanHelper";
-import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE, organizationJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -26,9 +27,9 @@ const plexSans = IBM_Plex_Sans({
   weight: ["300", "400", "500", "600"],
 });
 
-const DEFAULT_TITLE = "Sabela Logic — Systems that ship";
+const DEFAULT_TITLE = "SabelaLogic | Web, App & Software Development in Bloemfontein";
 const DEFAULT_DESCRIPTION =
-  "I build software that carries real weight — payments that clear, one-time PINs that arrive, databases at the edge, deploy pipelines that run without me.";
+  "Custom websites, web apps and business automation built in Bloemfontein for South African businesses. Fast turnaround, clear ZAR pricing and WhatsApp support.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={[newsreader.variable, plexMono.variable, plexSans.variable, "h-full"].join(" ")}
     >
       <body className="min-h-full text-bone">
+        <JsonLd data={organizationJsonLd()} />
         <div className="master-backdrop" aria-hidden="true" />
         <a
           href="#main-content"

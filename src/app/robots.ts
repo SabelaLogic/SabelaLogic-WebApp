@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // Client-only and API surfaces — nothing there for search engines.
-        disallow: ["/svc/", "/portal", "/acceptance", "/login"],
+        disallow: ["/svc/", "/portal", "/admin", "/acceptance", "/login"],
       },
     ],
     // No `host:` line — it's a Yandex-only directive Google ignores; the

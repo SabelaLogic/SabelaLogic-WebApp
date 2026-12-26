@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { Nav } from "@/components/marketing/Nav";
 import { Footer } from "@/components/marketing/Footer";
 import { AccentText } from "@/components/marketing/AccentText";
@@ -11,11 +11,12 @@ import { FaqList, StepList } from "@/components/marketing/FaqList";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqJsonLd } from "@/lib/structured-data";
 import { SERVICES_FAQS, SERVICES_STEPS } from "@/lib/data/page-content";
+import { LANDING_PAGES } from "@/lib/data/landing-pages";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Fixed-Price Setup Services — Sabela Logic",
+  title: "Web, App & Software Development Services | SabelaLogic",
   description:
-    "Fixed-price, pay-first setups: WhatsApp booking with Paystack on WordPress, n8n lead follow-up automation, and Next.js + Paystack integration.",
+    "Web, app and software development services from Bloemfontein for South African businesses, with clear fixed ZAR pricing, Paystack deposits and WhatsApp help.",
   path: "/services",
 });
 
@@ -25,6 +26,27 @@ export default function ServicesPage() {
   return (
     <div className="max-w-full overflow-x-hidden bg-ink font-mono text-bone">
       <JsonLd data={faqJsonLd(SERVICES_FAQS)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: "Web, App & Software Development Services",
+          description:
+            "Fixed-price web development, app development, software and business automation for South African businesses, built from Bloemfontein.",
+          path: "/services",
+          serviceType: "Web, App & Software Development",
+          offers: [
+            { name: "Landing page (48 hours)", priceZar: 6500, path: "/services/web-development-bloemfontein" },
+            { name: "Full website (7 days)", priceZar: 18000, path: "/services/web-development-bloemfontein" },
+            { name: "Web app MVP (10 days)", priceZar: 80000, path: "/services/app-development-south-africa" },
+            { name: "Automation & AI", priceZar: 7500, path: "/services/software-and-automation-south-africa" },
+          ],
+        })}
+      />
       <Nav />
       <main id="main-content">
         <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">
@@ -40,6 +62,36 @@ export default function ServicesPage() {
               Three setups with a defined scope. Pay the deposit through Paystack, and I&rsquo;ll email you to
               collect access details and agree a start date. The balance is due on handover. Prices are in South
               African rand; Paystack converts for international cards.
+            </p>
+          </div>
+        </section>
+
+        <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(40px,5vw,64px)]">
+          <div className="mx-auto max-w-[1000px]">
+            <h2 className="mb-3 font-display text-[clamp(20px,2.6vw,26px)] font-semibold tracking-[-0.01em]">
+              Web, app and software development
+            </h2>
+            <p className="mb-6 max-w-[62ch] text-[13px] leading-[1.75] text-bone-dim">
+              Three focused ways to work with SabelaLogic from Bloemfontein, each with recent builds, what is included and answers to common questions.
+            </p>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-px border border-hairline bg-hairline">
+              {LANDING_PAGES.map((lp) => (
+                <Link key={lp.slug} href={lp.path} className="sl-card-hover flex flex-col gap-3 bg-ink px-5 py-6">
+                  <span className="text-[10.5px] tracking-[0.16em] text-signal">{lp.eyebrow}</span>
+                  <span className="font-display text-[20px] font-semibold leading-[1.2]">{lp.serviceName}</span>
+                  <span className="text-[12px] text-bone-dim">See the work and details →</span>
+                </Link>
+              ))}
+            </div>
+            <p className="mt-6 text-[12px] text-grey">
+              Guides and templates:{" "}
+              <a href="https://suite.sabelalogic.co.za/" target="_blank" rel="noopener" className="text-signal underline-offset-4 hover:underline">
+                Sabela Desk Guides
+              </a>{" "}
+              ·{" "}
+              <a href="https://sabelalogic.gumroad.com" target="_blank" rel="noopener" className="text-signal underline-offset-4 hover:underline">
+                Gumroad Store
+              </a>
             </p>
           </div>
         </section>
@@ -100,7 +152,7 @@ export default function ServicesPage() {
               <Link href="/workshop" className="text-signal underline-offset-4 hover:underline">
                 Browse the Workshop tools →
               </Link>{" "}
-              · <a href="/refund.html" className="text-signal underline-offset-4 hover:underline">Refund policy</a>
+              · <a href="/refund" className="text-signal underline-offset-4 hover:underline">Refund policy</a>
             </p>
           </div>
         </section>

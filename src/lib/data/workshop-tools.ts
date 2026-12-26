@@ -26,7 +26,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     description: "Paste text, get an instant word, character, sentence and reading-time count.",
     tag: "TEXT",
     heading: "Word Counter & Character Counter",
-    seoTitle: "Word Counter & Character Counter – Free Online",
+    seoTitle: "Word Counter & Character Counter – Free",
     seoDescription:
       "Count words, characters, sentences and reading time instantly. Free, no signup — your text never leaves your browser.",
     category: "UtilitiesApplication",
@@ -54,7 +54,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     description: "Drag in a JPG, PNG or WebP and compress it on your own device — nothing is ever uploaded.",
     tag: "IMAGE",
     heading: "Image Compressor — JPG, PNG & WebP",
-    seoTitle: "Image Compressor – Compress JPG, PNG & WebP Free",
+    seoTitle: "Image Compressor – JPG, PNG & WebP Free",
     seoDescription:
       "Reduce image file size in seconds with an adjustable quality slider. Free, no signup — images are compressed on your device, never uploaded.",
     category: "MultimediaApplication",
@@ -83,7 +83,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
       "Get an instant score across simplicity, navigation, performance and accessibility — the same framework used to audit this site.",
     tag: "SCAN",
     heading: "Website UX Analyzer",
-    seoTitle: "Website UX Analyzer – Free UX & Accessibility Check",
+    seoTitle: "Free Website UX & Accessibility Checker",
     seoDescription:
       "Paste any URL for an instant score across simplicity, navigation, performance and accessibility, with plain-English findings. Free, no signup.",
     category: "DeveloperApplication",
@@ -97,7 +97,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     description: "Drop in several PDFs, put them in order, and download a single merged file. Nothing is uploaded.",
     tag: "PDF",
     heading: "Merge PDF Files",
-    seoTitle: "Merge PDF Online Free – Combine PDFs, No Upload",
+    seoTitle: "Merge PDF Online Free – Combine PDFs",
     seoDescription:
       "Combine multiple PDF files into one in your browser. Reorder files, then download. Free, no signup, no watermark — PDFs never leave your device.",
     category: "UtilitiesApplication",
@@ -111,7 +111,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     description: "Pull out the pages you need into a new PDF, or split every page into its own file, on your own device.",
     tag: "PDF",
     heading: "Split PDF & Extract Pages",
-    seoTitle: "Split PDF Online Free – Extract Pages, No Upload",
+    seoTitle: "Split PDF Online Free – Extract Pages",
     seoDescription:
       "Extract page ranges from a PDF or split every page into separate files (ZIP). Free, no signup, and your PDF never leaves your browser.",
     category: "UtilitiesApplication",
@@ -139,7 +139,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     description: "Turn iPhone HEIC/HEIF photos into JPG or PNG files that open everywhere — in batches, on your own device.",
     tag: "IMAGE",
     heading: "HEIC to JPG Converter",
-    seoTitle: "HEIC to JPG Converter – Free, Batch, No Upload",
+    seoTitle: "HEIC to JPG Converter – Free & Private",
     seoDescription:
       "Convert iPhone HEIC photos to JPG or PNG in your browser, many at once. Free, no signup — your photos are never uploaded to a server.",
     category: "MultimediaApplication",
@@ -153,7 +153,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     description: "Convert images between JPG, PNG and WebP (plus GIF, BMP and AVIF input) in batches, without uploading anything.",
     tag: "IMAGE",
     heading: "Image Converter — JPG, PNG & WebP",
-    seoTitle: "Image Converter – WebP to PNG, PNG to JPG & More",
+    seoTitle: "Image Converter – WebP, PNG & JPG Free",
     seoDescription:
       "Convert images between JPG, PNG and WebP in your browser: WebP to PNG, PNG to JPG, JPG to WebP and more. Free, batch, nothing uploaded.",
     category: "MultimediaApplication",
@@ -167,7 +167,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     description: "Resize images to exact pixels, a percentage, or ready-made sizes for Instagram, YouTube, LinkedIn and passport photos.",
     tag: "IMAGE",
     heading: "Resize Image Online",
-    seoTitle: "Resize Image Online Free – Pixels, % & Social Sizes",
+    seoTitle: "Resize Image – Pixels, % & Social Sizes",
     seoDescription:
       "Resize images to exact pixel dimensions, by percentage, or to Instagram, YouTube and passport presets. Free, batch — never uploaded.",
     category: "MultimediaApplication",
@@ -181,7 +181,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     description: "Shrink a photo to under 20, 50, 100 or 200 KB (or any size) for upload forms and job or visa portals.",
     tag: "IMAGE",
     heading: "Compress Image to 20KB, 50KB, 100KB or Any Size",
-    seoTitle: "Compress Image to 50KB, 100KB or Any Size – Free",
+    seoTitle: "Compress Image to 50KB or 100KB – Free",
     seoDescription:
       "Reduce a JPG or photo to an exact target size like 20KB, 50KB or 100KB for online forms. Keeps the best quality possible. Free, no upload.",
     category: "MultimediaApplication",
@@ -195,7 +195,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     description: "Make QR codes for links, Wi-Fi logins, WhatsApp chats and email, with your own colours. Download PNG or SVG.",
     tag: "UTILITY",
     heading: "Free QR Code Generator",
-    seoTitle: "QR Code Generator – Free, No Expiry, PNG & SVG",
+    seoTitle: "QR Code Generator – Free PNG & SVG",
     seoDescription:
       "Create QR codes for URLs, Wi-Fi, WhatsApp and email with custom colours. Download high-res PNG or vector SVG. Free, no signup, never expires.",
     category: "UtilitiesApplication",
@@ -223,7 +223,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     description: "Switch text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case and more in one click.",
     tag: "TEXT",
     heading: "Case Converter",
-    seoTitle: "Case Converter – Uppercase, Lowercase, Title Case",
+    seoTitle: "Case Converter – Upper, Lower, Title",
     seoDescription:
       "Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case or kebab-case instantly. Free, runs in your browser.",
     category: "UtilitiesApplication",
@@ -251,7 +251,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     description: "Encode text or files to Base64 (or a data URI) and decode Base64 back to text or a file, with URL-safe support.",
     tag: "CODE",
     heading: "Base64 Encode & Decode",
-    seoTitle: "Base64 Decode & Encode Online – Text and Files",
+    seoTitle: "Base64 Decode & Encode – Text & Files",
     seoDescription:
       "Encode or decode Base64 instantly, including UTF-8 text, Base64URL and files to data URIs. Free, no signup — your data stays in your browser.",
     category: "DeveloperApplication",
@@ -265,7 +265,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     description: "Turn CSV into clean JSON or flatten JSON into a spreadsheet-ready CSV, with delimiter detection and Excel-friendly output.",
     tag: "CODE",
     heading: "CSV to JSON & JSON to CSV Converter",
-    seoTitle: "CSV to JSON Converter (and JSON to CSV) – Free",
+    seoTitle: "CSV to JSON & JSON to CSV Converter",
     seoDescription:
       "Convert CSV to JSON or JSON to CSV in your browser. Auto-detects delimiters, handles quotes, flattens nested JSON. Free — data never uploaded.",
     category: "DeveloperApplication",

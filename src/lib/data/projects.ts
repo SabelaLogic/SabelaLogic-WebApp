@@ -37,7 +37,7 @@ export const PROJECTS: Project[] = [
     stack: ["Cloudflare Workers", "D1", "R2", "GitHub Actions"],
     href: "https://autoshowbloemfontein.co.za",
     hrefLabel: "autoshowbloemfontein.co.za",
-    href2: "/autoshow-live-build.html",
+    href2: "/autoshow-live-build",
     href2Label: "WALK THE BUILD",
     image: "/brand/autoshow-live-trim.webp",
     slotHint: "Drop an AutoShow showroom screenshot",

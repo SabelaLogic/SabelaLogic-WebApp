@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata, personJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import Image from "next/image";
 import { Nav } from "@/components/marketing/Nav";
 import { Footer } from "@/components/marketing/Footer";
@@ -9,14 +10,22 @@ import { AccentText } from "@/components/marketing/AccentText";
 import { LiveDot } from "@/components/marketing/LiveDot";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Team — Sabela Logic",
-  description: "Sabela Logic is built by one operator, with specialists brought in per build where the job needs it.",
+  title: "Meet Lunga Xhamela — Founder & Builder | SabelaLogic",
+  description:
+    "Meet Lunga Xhamela, founder and software developer behind SabelaLogic in Bloemfontein, building websites, web apps and automation since 2024.",
   path: "/team",
 });
 
 export default function TeamPage() {
   return (
     <div className="max-w-full overflow-x-hidden bg-ink font-mono text-bone">
+      <JsonLd data={personJsonLd()} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Team", path: "/team" },
+        ])}
+      />
       <Nav />
       <main id="main-content">
         <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">

@@ -4,6 +4,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "cost-of-the-paper-sign-in-book",
     title: "The Cost of Not Digitising: What a Paper Sign-In Book Really Costs You",
+    seoTitle: "The Cost of a Paper Sign-In Book | Sabela Logic",
     excerpt:
       "A visitor book feels free. It isn't — it's a slow leak of time, leads and trust that most businesses only notice once someone else has already fixed it.",
     date: "2 SEP 2026",
@@ -20,6 +21,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "why-your-business-needs-otp-not-just-a-password",
     title: "Why Your Business Needs an SMS One-Time PIN, Not Just a Password",
+    seoTitle: "Why Your Business Needs an SMS One-Time PIN",
     excerpt:
       "Passwords protect accounts nobody wanted to create in the first place. An OTP protects the one thing your customer actually cares about: that it's really them.",
     date: "18 AUG 2026",

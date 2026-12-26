@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!post) return { title: "Sabela Logic" };
   return pageMetadata({
     // Long post titles already fill the ~60-char SERP width; skip the brand suffix there.
-    title: post.title.length > 55 ? post.title : `${post.title} — Sabela Logic`,
+    title: post.seoTitle ?? (post.title.length > 55 ? post.title : `${post.title} — Sabela Logic`),
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     ogType: "article",

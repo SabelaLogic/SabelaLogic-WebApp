@@ -7,17 +7,34 @@ import { BlogCTA } from "@/components/marketing/BlogCTA";
 import { BLOG_POSTS } from "@/lib/data/blog-content";
 import { AccentText } from "@/components/marketing/AccentText";
 import { LiveDot } from "@/components/marketing/LiveDot";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, collectionJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Blog — Sabela Logic",
-  description: "Practical reads on where software and automation actually pay off for South African businesses.",
+  title: "Web, App & Automation Guides for SA Businesses | SabelaLogic",
+  description:
+    "Practical guides on websites, web apps, payments and WhatsApp automation for South African businesses, written by a Bloemfontein software developer.",
   path: "/blog",
 });
 
 export default function BlogIndex() {
   return (
     <div className="max-w-full overflow-x-hidden bg-ink font-mono text-bone">
+      <JsonLd
+        data={collectionJsonLd({
+          name: "Web, App & Automation Guides for SA Businesses",
+          description:
+            "Practical guides on websites, web apps, payments and WhatsApp automation for South African businesses.",
+          path: "/blog",
+          items: BLOG_POSTS.map((post) => ({ name: post.title, path: "/blog/" + post.slug })),
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+        ])}
+      />
       <Nav />
       <main id="main-content">
         <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">

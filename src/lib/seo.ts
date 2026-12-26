@@ -73,30 +73,200 @@ export function toolMetadata(tool: WorkshopTool): Metadata {
   });
 }
 
+export const BUSINESS_PHONE = "+27 66 147 2774";
+export const BUSINESS_EMAIL = "lunga@sabelalogic.co.za";
+
+/** Profiles that verifiably belong to SabelaLogic or its founder. */
+export const SAME_AS = [
+  "https://suite.sabelalogic.co.za/",
+  "https://sabelalogic.gumroad.com",
+  "https://github.com/SabelaLogic",
+  "https://huggingface.co/SabelaLogic",
+  "https://www.linkedin.com/in/lunga-xhamela",
+];
+
+const AREA_SERVED = [
+  { "@type": "City", name: "Bloemfontein" },
+  { "@type": "State", name: "Free State" },
+  { "@type": "Country", name: "South Africa" },
+];
+
+/**
+ * Site-wide business entity, aligned with a Bloemfontein service-area Google
+ * Business Profile: same name, phone, email, locality and service area.
+ */
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: SITE_NAME,
+        "@type": ["ProfessionalService", "Organization"],
+        "@id": SITE_URL + "/#organization",
+        name: "SabelaLogic",
+        alternateName: ["Sabela Logic", "SABELA.LOGIC"],
         url: absoluteUrl("/"),
         logo: absoluteUrl("/brand/lockup.png"),
+        image: absoluteUrl("/brand/lockup.png"),
         description:
-          "Software, automation and AI systems built end to end for clients anywhere in the world, plus free browser-based tools.",
-        founder: { "@type": "Person", name: "Lunga Xhamela" },
-        areaServed: "Worldwide",
+          "Web, app and software development studio run by Lunga Xhamela in Bloemfontein, Free State. Custom websites, web apps and business automation for South African businesses.",
+        telephone: BUSINESS_PHONE,
+        email: BUSINESS_EMAIL,
+        foundingDate: "2024",
+        founder: { "@id": SITE_URL + "/team#lunga" },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Bloemfontein",
+          addressRegion: "Free State",
+          addressCountry: "ZA",
+        },
+        areaServed: AREA_SERVED,
+        priceRange: "ZAR",
+        knowsAbout: [
+          "Web Development",
+          "App Development",
+          "Software Development",
+          "Business Automation",
+          "WhatsApp Booking Systems",
+          "Online Payment Integration",
+        ],
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          telephone: BUSINESS_PHONE,
+          email: BUSINESS_EMAIL,
+          areaServed: "ZA",
+          availableLanguage: ["English"],
+        },
+        sameAs: SAME_AS,
+      },
+      {
+        "@type": "Person",
+        "@id": SITE_URL + "/team#lunga",
+        name: "Lunga Xhamela",
+        jobTitle: "Founder & Software Developer",
+        url: absoluteUrl("/team"),
+        worksFor: { "@id": SITE_URL + "/#organization" },
+        sameAs: ["https://www.linkedin.com/in/lunga-xhamela"],
       },
       {
         "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        name: SITE_NAME,
+        "@id": SITE_URL + "/#website",
+        name: "SabelaLogic",
+        alternateName: ["Sabela Logic", "SABELA.LOGIC"],
         url: absoluteUrl("/"),
         inLanguage: "en",
-        publisher: { "@id": `${SITE_URL}/#organization` },
+        publisher: { "@id": SITE_URL + "/#organization" },
       },
     ],
+  };
+}
+
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+/** BreadcrumbList JSON-LD. Pass crumbs from Home down to the current page. */
+export function breadcrumbJsonLd(crumbs: Crumb[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: absoluteUrl(c.path),
+    })),
+  };
+}
+
+export function personJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": SITE_URL + "/team#lunga",
+    name: "Lunga Xhamela",
+    jobTitle: "Founder & Software Developer",
+    url: absoluteUrl("/team"),
+    image: absoluteUrl("/team/lunga-portrait.webp"),
+    description:
+      "Founder of SabelaLogic, a web, app and software development studio in Bloemfontein, Free State, started in 2024.",
+    worksFor: { "@id": SITE_URL + "/#organization" },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Bloemfontein",
+      addressRegion: "Free State",
+      addressCountry: "ZA",
+    },
+    knowsAbout: ["Web Development", "App Development", "Software Development", "Business Automation"],
+    sameAs: ["https://www.linkedin.com/in/lunga-xhamela", "https://github.com/SabelaLogic"],
+  };
+}
+
+export interface ServiceLdInput {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+  offers?: { name: string; priceZar: number; path?: string }[];
+}
+
+/** Service JSON-LD (optionally with ZAR Offers) provided by the SabelaLogic business entity. */
+export function serviceJsonLd({ name, description, path, serviceType, offers }: ServiceLdInput) {
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": url + "#service",
+    name,
+    description,
+    url,
+    serviceType,
+    provider: { "@id": SITE_URL + "/#organization" },
+    areaServed: AREA_SERVED,
+    ...(offers && offers.length
+      ? {
+          offers: offers.map((o) => ({
+            "@type": "Offer",
+            name: o.name,
+            price: String(o.priceZar),
+            priceCurrency: "ZAR",
+            url: absoluteUrl(o.path ?? path),
+            availability: "https://schema.org/InStock",
+          })),
+        }
+      : {}),
+  };
+}
+
+/** CollectionPage + ItemList JSON-LD for index pages such as /workshop and /blog. */
+export function collectionJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  items: { name: string; path: string }[];
+}) {
+  const url = absoluteUrl(input.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": url + "#collection",
+    name: input.name,
+    description: input.description,
+    url,
+    inLanguage: "en",
+    isPartOf: { "@id": SITE_URL + "/#website" },
+    publisher: { "@id": SITE_URL + "/#organization" },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: input.items.length,
+      itemListElement: input.items.map((it, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: it.name,
+        url: absoluteUrl(it.path),
+      })),
+    },
   };
 }
 

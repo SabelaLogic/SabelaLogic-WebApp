@@ -5,12 +5,13 @@ import { Footer } from "@/components/marketing/Footer";
 import { WORKSHOP_TOOLS } from "@/lib/data/workshop-tools";
 import { AccentText } from "@/components/marketing/AccentText";
 import { LiveDot } from "@/components/marketing/LiveDot";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, collectionJsonLd, pageMetadata, toolPath } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   title: "Free Online Tools – Private, No Upload | Sabela Logic",
   description:
-    "Free browser-based tools: merge and split PDF, PDF to JPG, HEIC to JPG, image resizer, QR code generator, password generator and more. No signup, nothing uploaded.",
+    "Free browser tools: merge and split PDF, PDF to JPG, HEIC to JPG, image resizer, QR codes, password generator and more. No signup, nothing uploaded.",
   path: "/workshop",
   ogImage: "/og/workshop",
 });
@@ -26,6 +27,21 @@ const TOOL_GROUPS = [
 export default function WorkshopIndex() {
   return (
     <div className="max-w-full overflow-x-hidden bg-ink font-mono text-bone">
+      <JsonLd
+        data={collectionJsonLd({
+          name: "Free Online Tools – Private, No Upload",
+          description:
+            "Free browser-based PDF, image, text and developer tools. No signup, and files never leave your device.",
+          path: "/workshop",
+          items: WORKSHOP_TOOLS.map((tool) => ({ name: tool.name, path: toolPath(tool) })),
+        })}
+      />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Workshop Tools", path: "/workshop" },
+        ])}
+      />
       <Nav />
       <main id="main-content">
         <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">

@@ -52,7 +52,7 @@ export const CASES: CaseStudy[] = [
       "Real stock, real prices, real lot — six vehicles, each with a photo taken on-site rather than stock imagery. The site can be updated from a phone.",
     href: "https://autoshowbloemfontein.co.za",
     cta: "VIEW THE LIVE SITE",
-    href2: "/autoshow-live-build.html",
+    href2: "/autoshow-live-build",
     cta2: "WALK THE BUILD",
   },
   {
@@ -277,7 +277,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: "AWM Leadership Companion", href: "https://awm-leadership-companion.web.app" },
       { label: "AutoShow Dealer OS", href: "https://autoshowbloemfontein.co.za" },
-      { label: "SabelaLogicAI", href: "/sabelalogicai.html" },
+      { label: "SabelaLogicAI", href: "/sabelalogicai" },
     ],
   },
   {
@@ -311,12 +311,28 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
+    head: "SPECIALTIES",
+    links: [
+      { label: "Web Development Bloemfontein", href: "/services/web-development-bloemfontein" },
+      { label: "App Development South Africa", href: "/services/app-development-south-africa" },
+      { label: "Software & Automation", href: "/services/software-and-automation-south-africa" },
+      { label: "All services", href: "/services" },
+    ],
+  },
+  {
+    head: "GUIDES & STORE",
+    links: [
+      { label: "Sabela Desk Guides", href: "https://suite.sabelalogic.co.za/" },
+      { label: "Gumroad Store", href: "https://sabelalogic.gumroad.com" },
+    ],
+  },
+  {
     head: "LEGAL",
     links: [
-      { label: "Terms", href: "/terms.html" },
-      { label: "Privacy", href: "/privacy.html" },
-      { label: "Refund Policy", href: "/refund.html" },
-      { label: "Contact", href: "/contact.html" },
+      { label: "Terms", href: "/terms" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Refund Policy", href: "/refund" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];

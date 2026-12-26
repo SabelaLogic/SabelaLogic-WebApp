@@ -15,7 +15,7 @@ export function Footer() {
             className="block h-[140px] w-[117px] self-start"
           />
           <span className="max-w-[30ch] text-[11.5px] leading-[1.8] text-grey">
-            Based in South Africa. Building for clients worldwide.
+            Based in Bloemfontein, Free State. Building for clients across South Africa.
             <br />
             Systems, software and AI — built by one person, end to end.
           </span>
@@ -27,8 +27,13 @@ export function Footer() {
               {col.links.map((lk) =>
                 // Static .html files aren't Next.js routes, so Link's client-side
                 // router can't resolve them — a real navigation is correct here.
-                lk.href.endsWith(".html") ? (
-                  <a key={lk.label} href={lk.href} className="text-[12px] text-bone-dim hover:text-signal">
+                lk.href.endsWith(".html") || lk.href.startsWith("http") ? (
+                  <a
+                    key={lk.label}
+                    href={lk.href}
+                    className="text-[12px] text-bone-dim hover:text-signal"
+                    {...(lk.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+                  >
                     {lk.label}
                   </a>
                 ) : (

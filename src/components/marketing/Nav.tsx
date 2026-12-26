@@ -54,7 +54,7 @@ export function Nav() {
           >
             START A BUILD
           </Link>
-          <a href="/sabelalogicai.html" className="sl-ai-btn">
+          <a href="/sabelalogicai" className="sl-ai-btn">
             <span className="sl-ai-dot" />
             SABELALOGICAI
           </a>
@@ -118,7 +118,7 @@ export function Nav() {
               START A BUILD
             </Link>
             <a
-              href="/sabelalogicai.html"
+              href="/sabelalogicai"
               onClick={() => setOpen(false)}
               className="sl-ai-btn mt-3 justify-center py-3"
             >
