@@ -28,7 +28,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     heading: "Word Counter & Character Counter",
     seoTitle: "Word Counter & Character Counter – Free",
     seoDescription:
-      "Count words, characters, sentences and reading time instantly. Free, no signup — your text never leaves your browser.",
+      "Count words, characters, sentences and reading time instantly online. Free, no signup — your text never leaves your browser.",
     category: "UtilitiesApplication",
     features: ["Word count", "Character count", "Sentence count", "Reading time estimate"],
     runsInBrowser: true,
@@ -70,7 +70,7 @@ export const WORKSHOP_TOOLS: WorkshopTool[] = [
     heading: "Image to PDF Converter",
     seoTitle: "Image to PDF – Convert JPG & PNG to PDF Free",
     seoDescription:
-      "Combine one or more JPG or PNG images into a single PDF. Free, no signup, no watermark — files never leave your device.",
+      "Combine one or more JPG or PNG images into a single PDF in your browser. Free, no signup, no watermark — files never leave your device.",
     category: "UtilitiesApplication",
     features: ["Convert JPG and PNG to PDF", "Combine multiple images into one PDF", "No watermark", "No upload"],
     runsInBrowser: true,

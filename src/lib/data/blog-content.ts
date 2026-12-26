@@ -23,7 +23,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Why Your Business Needs an SMS One-Time PIN, Not Just a Password",
     seoTitle: "Why Your Business Needs an SMS One-Time PIN",
     excerpt:
-      "Passwords protect accounts nobody wanted to create in the first place. An OTP protects the one thing your customer actually cares about: that it's really them.",
+      "Passwords protect accounts nobody wanted to create in the first place. An OTP protects the one thing your customer cares about: that it's really them.",
     date: "18 AUG 2026",
     readTime: "3 MIN READ",
     tag: "SECURITY",
@@ -70,7 +70,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "no-account-managers-solo-operator-model",
     title: "Meet the Builder: Why Sabela Logic Has No Account Managers",
     excerpt:
-      "Every layer between you and the person writing your code is a place your requirements can get lost. We removed the layers instead of hiring around the problem.",
+      "Every layer between you and the person writing your code is a place your requirements can get lost. We removed the layers instead of hiring around them.",
     date: "9 JUL 2026",
     readTime: "3 MIN READ",
     tag: "SABELA LOGIC",
