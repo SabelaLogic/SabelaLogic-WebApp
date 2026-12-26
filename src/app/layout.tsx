@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
-import { Newsreader, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import {
+  Newsreader,
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  Syne,
+  Cormorant_Garamond,
+  Bricolage_Grotesque,
+  Space_Grotesk,
+} from "next/font/google";
 import { BackToTop } from "@/components/marketing/BackToTop";
 import { CookieBanner } from "@/components/marketing/CookieBanner";
 import { AmbientAudio } from "@/components/marketing/AmbientAudio";
@@ -26,6 +34,28 @@ const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
+});
+
+const syne = Syne({
+  variable: "--font-syne",
+  subsets: ["latin"],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space",
+  subsets: ["latin"],
 });
 
 const DEFAULT_TITLE = "SabelaLogic | Web, App & Software Development in Bloemfontein";
@@ -69,7 +99,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={[newsreader.variable, plexMono.variable, plexSans.variable, "h-full"].join(" ")}
+      className={[
+        newsreader.variable,
+        plexMono.variable,
+        plexSans.variable,
+        syne.variable,
+        cormorant.variable,
+        bricolage.variable,
+        spaceGrotesk.variable,
+        "h-full",
+      ].join(" ")}
     >
       <body className="min-h-full overflow-x-clip bg-ink text-bone">
         <JsonLd data={organizationJsonLd()} />

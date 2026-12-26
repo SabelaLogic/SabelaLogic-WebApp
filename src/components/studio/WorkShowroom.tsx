@@ -18,6 +18,8 @@ import {
   type WorkCategory,
 } from "@/lib/data/studio-catalog";
 import { TiltCard } from "@/components/studio/TiltCard";
+import { DeviceMockupStage } from "@/components/studio/DeviceMockupStage";
+import { PerspectiveSplitFlip, ElasticBounceHeading, CinematicMaskLine } from "@/components/studio/KineticTypography";
 import {
   DepthOfFieldParallaxBridge,
   HoneycombHexLiftBridge,
@@ -30,7 +32,6 @@ export function WorkShowroom() {
   const [clients, setClients] = useState<ShowroomClient[]>(SHOWROOM_CLIENTS);
   const [flagships, setFlagships] = useState<FlagshipOutcome[]>(FLAGSHIP_OUTCOMES);
 
-  // Hydrate live from backend /svc/work route
   useEffect(() => {
     let active = true;
     fetch("/svc/work")
@@ -53,18 +54,23 @@ export function WorkShowroom() {
 
   return (
     <>
-      {/* ROOM 01: DARK — EDITORIAL HEADER & SWIPER 3D COVERFLOW */}
-      <section className="sl-texture-obsidian pb-20 pt-16 sm:pb-28 sm:pt-24">
-        <div className="mx-auto max-w-[1320px] px-[clamp(16px,4vw,48px)]">
-          <div className="max-w-[680px]">
+      {/* ROOM 01: DARK — EDITORIAL HEADER & SWIPER 3D COVERFLOW WITH LAPTOP + MOBILE MOCKUPS (Cormorant Garamond) */}
+      <section className="sl-texture-obsidian relative overflow-hidden pb-20 pt-16 sm:pb-28 sm:pt-24">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.14]">
+          <Image src="/hero/bg-3.webp" alt="" fill sizes="100vw" className="object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/70 to-ink" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[1320px] px-[clamp(16px,4vw,48px)]">
+          <div className="max-w-[700px]">
             <span className="font-mono text-[11px] tracking-[0.18em] text-signal">
               CLIENT SHOWROOM · LIVE PRODUCTION BUILDS
             </span>
-            <h1 className="mt-4 font-display text-[clamp(40px,5.6vw,72px)] font-normal leading-[1.04] tracking-[-0.025em] text-bone">
-              Real businesses. Live systems.
+            <h1 className="mt-4 font-cormorant text-[clamp(44px,6vw,80px)] font-medium italic leading-[1.01] tracking-[-0.02em] text-bone">
+              <PerspectiveSplitFlip lines={["Real businesses.", "Live systems."]} />
             </h1>
             <p className="mt-5 max-w-[50ch] font-sans text-[16px] leading-[1.7] text-bone-dim">
-              Drag or swipe through active South African client platforms — each designed around how their customers actually browse, book, and pay.
+              Drag or swipe through active South African client platforms — rendered live across desktop and mobile.
             </p>
           </div>
 
@@ -78,7 +84,7 @@ export function WorkShowroom() {
               loop
               autoplay={{ delay: 4800, disableOnInteraction: true }}
               coverflowEffect={{
-                rotate: 22,
+                rotate: 20,
                 stretch: 0,
                 depth: 150,
                 modifier: 1.1,
@@ -88,26 +94,21 @@ export function WorkShowroom() {
               className="sl-swiper-coverflow"
             >
               {clients.map((client) => (
-                <SwiperSlide
-                  key={client.id}
-                  className="!w-[86vw] max-w-[560px]"
-                >
-                  <div className="overflow-hidden rounded-[6px] border border-hairline-hover/80 bg-ink-raised shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-hairline">
-                      <Image
-                        src={client.desktopImage}
-                        alt={client.name}
-                        fill
-                        sizes="(max-width: 768px) 86vw, 560px"
-                        className="object-cover object-top"
-                      />
-                    </div>
-                    <div className="p-6 sm:p-7">
+                <SwiperSlide key={client.id} className="!w-[88vw] max-w-[580px]">
+                  <div className="group overflow-hidden rounded-[6px] border border-hairline-hover/80 bg-ink-raised shadow-[0_28px_70px_rgba(0,0,0,0.75)]">
+                    <DeviceMockupStage
+                      desktopImage={client.desktopImage}
+                      mobileImage={client.mobileImage}
+                      alt={client.name}
+                      accent={client.accent}
+                      theme="dark"
+                    />
+                    <div className="border-t border-hairline p-6 sm:p-7">
                       <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] tracking-[0.15em] text-grey">
                         <span>{client.industry.toUpperCase()}</span>
                         <span>{client.location}</span>
                       </div>
-                      <h2 className="mt-2.5 font-display text-[26px] font-normal text-bone">
+                      <h2 className="mt-2.5 font-cormorant text-[30px] font-semibold text-bone">
                         {client.name}
                       </h2>
                       <p className="mt-2 font-sans text-[14.5px] leading-[1.65] text-bone-dim">
@@ -137,16 +138,16 @@ export function WorkShowroom() {
       {/* TRANSITION 1: DEPTH-OF-FIELD PARALLAX (DARK -> WARM CHALK) */}
       <DepthOfFieldParallaxBridge direction="dark-to-light" />
 
-      {/* ROOM 02: WARM LIGHT — FILTERABLE CLIENT ARCHIVE */}
+      {/* ROOM 02: WARM CHALK — FILTERABLE CLIENT ARCHIVE WITH MOCKUPS (Bricolage Grotesque) */}
       <section className="sl-texture-chalk py-24 sm:py-32">
         <div className="mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="font-mono text-[11px] font-medium tracking-[0.18em] text-chalk-signal">
+              <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-chalk-signal">
                 CURATED ARCHIVE
               </span>
-              <h2 className="mt-3 font-display text-[clamp(30px,4vw,48px)] font-normal leading-[1.08] text-chalk-ink">
-                Filter by industry.
+              <h2 className="mt-3 font-bricolage text-[clamp(32px,4.2vw,52px)] font-bold leading-[1.06] tracking-[-0.03em] text-chalk-ink">
+                <ElasticBounceHeading text="Filter by industry." />
               </h2>
             </div>
 
@@ -188,23 +189,21 @@ export function WorkShowroom() {
                   <TiltCard
                     maxTilt={6}
                     maxGlare={0.1}
-                    className="flex h-full flex-col overflow-hidden rounded-[4px] border border-chalk-hairline bg-chalk-surface shadow-[0_12px_32px_rgba(17,16,14,0.06)]"
+                    className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-chalk-hairline bg-chalk-surface shadow-[0_18px_40px_rgba(17,16,14,0.09)]"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-chalk-hairline">
-                      <Image
-                        src={client.desktopImage}
-                        alt={client.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover object-top"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col p-7">
+                    <DeviceMockupStage
+                      desktopImage={client.desktopImage}
+                      mobileImage={client.mobileImage}
+                      alt={client.name}
+                      accent={client.accent}
+                      theme="light"
+                    />
+                    <div className="flex flex-1 flex-col border-t border-chalk-hairline p-7">
                       <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] tracking-[0.14em] text-chalk-muted">
                         <span>{client.category.toUpperCase()}</span>
                         <span>{client.location}</span>
                       </div>
-                      <h3 className="mt-2.5 font-display text-[28px] font-normal leading-tight text-chalk-ink">
+                      <h3 className="mt-2.5 font-bricolage text-[28px] font-bold leading-tight tracking-[-0.02em] text-chalk-ink">
                         {client.name}
                       </h3>
                       <p className="mt-3 font-sans text-[15px] leading-[1.7] text-chalk-muted">
@@ -250,28 +249,33 @@ export function WorkShowroom() {
       {/* TRANSITION 2: 3D HONEYCOMB HEX-TILE LIFT (WARM CHALK -> DEEP OBSIDIAN) */}
       <HoneycombHexLiftBridge direction="light-to-dark" />
 
-      {/* ROOM 03: DEEP DARK — FLAGSHIP CASE OUTCOMES & DIRECT CTA */}
-      <section className="sl-texture-obsidian py-24 sm:py-32">
-        <div className="mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
+      {/* ROOM 03: DEEP DARK — FLAGSHIP CASE OUTCOMES (Space Grotesk + Atmospheric Backdrop) */}
+      <section className="sl-texture-obsidian relative overflow-hidden py-24 sm:py-32">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.1]">
+          <Image src="/hero/dragon.webp" alt="" fill sizes="100vw" className="object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/80 to-ink" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
           <span className="font-mono text-[11px] tracking-[0.18em] text-amber">
             FLAGSHIP PLATFORMS
           </span>
-          <h2 className="mt-3 font-display text-[clamp(30px,4vw,48px)] font-normal leading-[1.08] text-bone">
-            Systems built to run real operations.
+          <h2 className="mt-3 font-space text-[clamp(30px,4vw,48px)] font-bold leading-[1.08] tracking-[-0.025em] text-bone">
+            <CinematicMaskLine lines={["Systems built to run real operations."]} />
           </h2>
 
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {flagships.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-col justify-between rounded-[4px] border border-hairline bg-ink-raised/90 p-7"
+                className="flex flex-col justify-between rounded-[6px] border border-hairline bg-ink-raised/92 p-7 shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.16em]">
                     <span className="text-grey">{item.tag}</span>
                     <span style={{ color: item.tone }}>{item.status}</span>
                   </div>
-                  <h3 className="mt-4 font-display text-[26px] font-normal leading-tight text-bone">
+                  <h3 className="mt-4 font-space text-[24px] font-bold leading-tight text-bone">
                     {item.name}
                   </h3>
                   <p className="mt-4 font-sans text-[14.5px] leading-[1.7] text-bone-dim">
@@ -296,9 +300,9 @@ export function WorkShowroom() {
             ))}
           </div>
 
-          <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[4px] border border-hairline-hover bg-ink-raised/90 p-8 sm:flex-row sm:items-center sm:p-10">
+          <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[6px] border border-hairline-hover bg-ink-raised/92 p-8 sm:flex-row sm:items-center sm:p-10">
             <div>
-              <h3 className="font-display text-[clamp(24px,3vw,34px)] font-normal text-bone">
+              <h3 className="font-space text-[clamp(24px,3vw,34px)] font-bold text-bone">
                 Ready to put your business on this wall?
               </h3>
               <p className="mt-2 font-sans text-[15px] text-bone-dim">
