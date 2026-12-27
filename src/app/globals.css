@@ -1727,3 +1727,109 @@ html.lenis body {
   .wm-diag-left { rotate: 32deg; }
   .wm-diag-right { rotate: -32deg; }
 }
+
+/* Pass 10: on phones and tablets the decorative fields get their own
+   full-width band of open space at the top of their section, so lines,
+   columns, blocks, rails and mirrored diagonals move across the whole
+   width instead of hiding in the side margins. Height is reserved in CSS
+   from the first paint, so nothing shifts. Desktop keeps the overlay. */
+@media (max-width: 1023px) {
+  .wm-field,
+  .wm-field[data-wm-field] {
+    position: relative;
+    inset: auto;
+    z-index: 3;
+    display: block;
+    height: 168px;
+    margin: 0 0 36px;
+    overflow: hidden;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  section[class*="px-[clamp"] > .wm-field {
+    margin-left: calc(-1 * clamp(16px, 4vw, 48px));
+    margin-right: calc(-1 * clamp(16px, 4vw, 48px));
+  }
+  .wm-tone-dark .wm-shape { --wm-c: rgba(242, 239, 233, 0.78); --wm-a: rgba(236, 92, 72, 0.95); }
+  .wm-tone-light .wm-shape { --wm-c: rgba(28, 24, 20, 0.62); --wm-a: rgba(168, 62, 24, 0.92); }
+  .wm-field::before,
+  .wm-field::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--wm-c);
+    opacity: 0.3;
+  }
+  .wm-tone-dark.wm-field::before, .wm-tone-dark.wm-field::after { --wm-c: rgba(242, 239, 233, 0.78); }
+  .wm-tone-light.wm-field::before, .wm-tone-light.wm-field::after { --wm-c: rgba(28, 24, 20, 0.62); }
+  .wm-field::before { top: 0; }
+  .wm-field::after { bottom: 0; }
+
+  /* glide lines: dashed parallel rules with a marker, so sideways travel reads clearly */
+  .wm-hline {
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--wm-c) 0 34px, transparent 34px 52px);
+  }
+  .wm-hline:nth-of-type(3n) { height: 4px; background: repeating-linear-gradient(90deg, var(--wm-a) 0 34px, transparent 34px 52px); }
+  .wm-hline:nth-of-type(even) { background: repeating-linear-gradient(90deg, var(--wm-c) 0 18px, transparent 18px 30px); }
+  .wm-hline::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    width: 11px;
+    height: 11px;
+    background: var(--wm-a);
+    rotate: 45deg;
+  }
+  .wm-hline:nth-of-type(odd)::after { left: 22%; }
+  .wm-hline:nth-of-type(even)::after { right: 22%; background: var(--wm-c); }
+
+  /* scrub columns spread across the full width */
+  .wm-column { top: 6% !important; height: 88% !important; width: 3px; right: auto; }
+  .wm-column:nth-of-type(odd) { width: 5px; }
+  .wm-column:nth-of-type(1) { left: 10%; }
+  .wm-column:nth-of-type(2) { left: 30%; }
+  .wm-column:nth-of-type(3) { left: 50%; }
+  .wm-column:nth-of-type(4) { left: 70%; }
+  .wm-column:nth-of-type(5) { left: 90%; }
+  .wm-column::after {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 50%;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--wm-a);
+  }
+  .wm-column:nth-of-type(even)::after { background: var(--wm-c); }
+
+  /* parallax blocks spread across the band */
+  .wm-block { border-width: 2px; opacity: 1; }
+  .wm-field[data-wm-field="parallax-blocks"] .wm-block:nth-of-type(1) { left: 4% !important; top: 14% !important; bottom: auto !important; width: 84px; height: 84px; }
+  .wm-field[data-wm-field="parallax-blocks"] .wm-block:nth-of-type(2) { right: auto !important; left: 34% !important; top: 40% !important; bottom: auto !important; width: 120px; height: 60px; }
+  .wm-field[data-wm-field="parallax-blocks"] .wm-block:nth-of-type(3) { left: 70% !important; top: 8% !important; bottom: auto !important; width: 60px; height: 110px; }
+  .wm-field[data-wm-field="parallax-blocks"] .wm-block:nth-of-type(4) { right: auto !important; left: 86% !important; top: 52% !important; bottom: auto !important; width: 44px; height: 44px; rotate: 45deg; }
+  .wm-field[data-wm-field="drift-blocks"] .wm-block:nth-of-type(1) { left: 8% !important; top: 30% !important; bottom: auto !important; width: 70px; height: 70px; }
+  .wm-field[data-wm-field="drift-blocks"] .wm-block:nth-of-type(2) { right: auto !important; left: 40% !important; top: 18% !important; bottom: auto !important; width: 120px; height: 56px; }
+  .wm-field[data-wm-field="drift-blocks"] .wm-block:nth-of-type(3) { right: auto !important; left: 78% !important; top: 36% !important; bottom: auto !important; width: 60px; height: 60px; rotate: 45deg; }
+
+  /* mirrored diagonals: left half and right half form mirrored chevrons */
+  .wm-diag { width: 44%; height: 3px; background: linear-gradient(90deg, transparent, var(--wm-c) 30%, var(--wm-c) 70%, transparent); }
+  .wm-diag:nth-of-type(4n + 1) { height: 4px; background: linear-gradient(90deg, transparent, var(--wm-a) 30%, var(--wm-a) 70%, transparent); }
+  .wm-diag-left { left: 4% !important; }
+  .wm-diag-right { right: 4% !important; }
+  .wm-diag-left:nth-of-type(1), .wm-diag-right:nth-of-type(2) { top: 8% !important; }
+  .wm-diag-left:nth-of-type(3), .wm-diag-right:nth-of-type(4) { top: 32% !important; }
+  .wm-diag-left:nth-of-type(5), .wm-diag-right:nth-of-type(6) { top: 56% !important; }
+  .wm-diag-left:nth-of-type(7), .wm-diag-right:nth-of-type(8) { top: 80% !important; }
+
+  /* staggered rails: tall bars rising from a baseline */
+  .wm-rail { height: 124px; width: 5px; background: var(--wm-c); bottom: 14px; }
+  .wm-rail:nth-of-type(3n) { width: 7px; background: var(--wm-a); }
+  .wm-field[data-wm-field="stagger-rails"]::after { bottom: 12px; opacity: 0.6; height: 2px; }
+
+  .wm-pressed { scale: 0.9; }
+}

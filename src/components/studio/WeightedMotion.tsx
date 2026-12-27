@@ -68,7 +68,12 @@ export function WeightedMotion() {
     const hosts = new Set<HTMLElement>();
     main.querySelectorAll<HTMLElement>("[data-wm]").forEach((el) => {
       const kind = el.getAttribute("data-wm") as Kind;
-      const host = (el.closest("section") as HTMLElement | null) || main;
+      // decorative shapes follow their own band, so their motion plays out
+      // while the band itself is on screen (on phones the band is a short strip)
+      const host =
+        (el.closest(".wm-field") as HTMLElement | null) ||
+        (el.closest("section") as HTMLElement | null) ||
+        main;
       items.push({
         el,
         kind,
@@ -159,7 +164,7 @@ export function WeightedMotion() {
         switch (it.kind) {
           case "glide": {
             const dir = it.i % 2 === 0 ? 1 : -1;
-            const x = vN * 70 * amp * dir * (1 + it.i * 0.08);
+            const x = vN * (coarse ? 110 : 70) * amp * dir * (1 + it.i * 0.08);
             write(it, `${x.toFixed(2)}px 0`);
             break;
           }
@@ -168,8 +173,8 @@ export function WeightedMotion() {
             it.cur += (target - it.cur) * kS * 1.4;
             if (Math.abs(target - it.cur) < 0.002) it.cur = target;
             else moving = true;
-            const x = it.cur * 16 * amp;
-            const sk = it.cur * -3.2 * amp;
+            const x = it.cur * (coarse ? 36 : 16) * amp;
+            const sk = it.cur * (coarse ? -5.5 : -3.2) * amp;
             write(it, it.cur === 0 ? "" : `${x.toFixed(2)}px 0|${sk.toFixed(2)}deg`);
             break;
           }
@@ -178,8 +183,8 @@ export function WeightedMotion() {
             it.cur += (target - it.cur) * kS;
             if (Math.abs(target - it.cur) < 0.002) it.cur = target;
             else moving = true;
-            const yy = it.cur * -10 * amp;
-            const x = it.cur * -6 * amp;
+            const yy = it.cur * (coarse ? -18 : -10) * amp;
+            const x = it.cur * (coarse ? -14 : -6) * amp;
             write(it, it.cur === 0 ? "" : `${x.toFixed(2)}px ${yy.toFixed(2)}px`);
             break;
           }
@@ -189,7 +194,7 @@ export function WeightedMotion() {
             if (Math.abs(target - it.cur) < 0.001) it.cur = target;
             else moving = true;
             const dir = it.i % 2 === 0 ? 1 : -1;
-            const yy = it.cur * 120 * amp * dir;
+            const yy = it.cur * (coarse ? 46 : 120 * amp) * dir;
             write(it, `0 ${yy.toFixed(2)}px`);
             break;
           }
@@ -207,7 +212,7 @@ export function WeightedMotion() {
             it.cur += (target - it.cur) * kS * 1.6;
             if (Math.abs(target - it.cur) < 0.001) it.cur = target;
             else moving = true;
-            const d = it.cur * 110 * amp * it.side;
+            const d = it.cur * (coarse ? 64 : 110 * amp) * it.side;
             write(it, `${d.toFixed(2)}px ${(d * 0.6).toFixed(2)}px`);
             break;
           }
@@ -218,8 +223,8 @@ export function WeightedMotion() {
             it.cur += (target - it.cur) * kS * 1.6;
             if (Math.abs(target - it.cur) < 0.001) it.cur = target;
             else moving = true;
-            const yy = (1 - it.cur) * 140 * amp * (it.i % 2 === 0 ? 1 : -1);
-            const sx = 0.25 + 0.75 * it.cur;
+            const yy = (1 - it.cur) * (coarse ? 26 : 140 * amp) * (coarse ? 1 : it.i % 2 === 0 ? 1 : -1);
+            const sx = (coarse ? 0.3 : 0.25) + (coarse ? 0.7 : 0.75) * it.cur;
             write(it, `0 ${yy.toFixed(2)}px||1 ${sx.toFixed(3)}`);
             break;
           }
