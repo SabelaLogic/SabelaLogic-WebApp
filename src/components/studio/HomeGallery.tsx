@@ -10,6 +10,7 @@ import { SHOWROOM_CLIENTS } from "@/lib/data/studio-catalog";
 import { FOUNDATION_LEAKS, PORTFOLIO_METRICS, ROI_PROOF_ROWS } from "@/lib/data/portfolio-builds";
 import { ShaderPortraitCanvas } from "@/components/studio/ShaderPortraitCanvas";
 import dynamic from "next/dynamic";
+import { DeferredMount } from "@/components/studio/DeferredMount";
 const LuminousTrailCanvas = dynamic(() => import("@/components/studio/LuminousDepthStage").then((m) => m.LuminousTrailCanvas), { ssr: false });
 const SculpturalStage3D = dynamic(() => import("@/components/studio/SculpturalStage3D").then((m) => m.SculpturalStage3D), { ssr: false });
 import { TypedOutcome } from "@/components/studio/TypedOutcome";
@@ -160,6 +161,8 @@ export function HomeGallery() {
         </div>
       </section>
 
+      {/* Everything below the hero is laid out and painted only as it nears the screen. */}
+      <div className="sl-below-fold">
       {/* TRANSITION 1: ATMOSPHERIC DISSOLVE (DARK -> WARM CHALK) */}
       <AtmosphericDissolveBridge direction="dark-to-light" />
 
@@ -170,8 +173,9 @@ export function HomeGallery() {
           className="pointer-events-none absolute -inset-y-20 inset-x-0 opacity-[0.1] mix-blend-multiply"
         >
           <picture>
+            <source media="(max-width: 640px)" srcSet="/hero/bg-2-mobile.avif" type="image/avif" />
             <source media="(max-width: 640px)" srcSet="/hero/bg-2-mobile.webp" type="image/webp" />
-            <img src="/hero/bg-2.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-center grayscale contrast-125" />
+            <img src="/hero/bg-2.webp" alt="" width={1100} height={616} loading="lazy" decoding="async" className="h-full w-full object-cover object-center grayscale contrast-125" />
           </picture>
         </ParallaxLayer>
         <ParallaxLayer
@@ -262,8 +266,9 @@ export function HomeGallery() {
       <section className="sl-texture-obsidian relative overflow-hidden py-24 sm:py-36">
         <ParallaxLayer speed={-18} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.15]">
           <picture>
+            <source media="(max-width: 640px)" srcSet="/hero/bg-3-mobile.avif" type="image/avif" />
             <source media="(max-width: 640px)" srcSet="/hero/bg-3-mobile.webp" type="image/webp" />
-            <img src="/hero/bg-3.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-center" />
+            <img src="/hero/bg-3.webp" alt="" width={1100} height={616} loading="lazy" decoding="async" className="h-full w-full object-cover object-center" />
           </picture>
           <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/60 to-ink" />
         </ParallaxLayer>
@@ -372,7 +377,9 @@ export function HomeGallery() {
         id="games-spotlight"
         className="relative flex min-h-[640px] items-center overflow-hidden border-y border-hairline bg-[#08070a] py-24 sm:min-h-[700px] sm:py-32"
       >
-        <LuminousTrailCanvas density="dense" />
+        <DeferredMount>
+          <LuminousTrailCanvas density="dense" />
+        </DeferredMount>
         <div className="relative z-10 mx-auto w-full max-w-[1260px] px-[clamp(16px,4vw,48px)]">
           <div className="max-w-[780px]">
             <span className="inline-block rounded-full border border-signal/35 bg-ink/60 px-3.5 py-1 font-mono text-[10.5px] font-semibold tracking-[0.2em] text-signal backdrop-blur-sm">
@@ -453,7 +460,9 @@ export function HomeGallery() {
       {/* SILO 04: WARM CHALK — DOORWAYS & ROI PROOF (Fraunces + ScrollColourShiftHeading + Deep Teal) */}
       <section className="sl-texture-chalk relative overflow-hidden py-24 sm:py-36">
         <ParallaxLayer speed={-18} className="pointer-events-none absolute -inset-y-12 inset-x-0">
-          <BouncyFlatShapes variant="chalk" />
+          <DeferredMount>
+            <BouncyFlatShapes variant="chalk" />
+          </DeferredMount>
         </ParallaxLayer>
         <ParallaxLayer
           speed={24}
@@ -639,6 +648,7 @@ export function HomeGallery() {
           </div>
         </div>
       </section>
+      </div>
     </>
   );
 }

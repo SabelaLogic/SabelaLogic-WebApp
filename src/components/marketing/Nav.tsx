@@ -37,7 +37,7 @@ export function Nav() {
           onClick={() => setOpen(false)}
         >
           <Image
-            src="/brand/monogram.png"
+            src="/brand/monogram-sm.webp"
             alt="Sabela Logic"
             width={18}
             height={28}

@@ -36,10 +36,13 @@ export function ShaderPortraitCanvas({
         style={{ transform: hovered ? "scale(1.045)" : "scale(1.01)" }}
       >
         <picture>
-          <source media="(max-width: 640px)" srcSet="/hero/bg-4-mobile.webp" type="image/webp" />
+          <source media="(max-width: 640px)" srcSet="/hero/bg-4-mobile.avif" type="image/avif" />
+            <source media="(max-width: 640px)" srcSet="/hero/bg-4-mobile.webp" type="image/webp" />
           <img
             src="/hero/bg-4.webp"
             alt=""
+            width={1360}
+            height={1238}
             fetchPriority="high"
             decoding="async"
             className="h-full w-full object-cover object-[72%_center] sm:object-[64%_center]"

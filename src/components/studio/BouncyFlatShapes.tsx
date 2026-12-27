@@ -9,6 +9,7 @@ export function BouncyFlatShapes({ variant = "chalk" }: { variant?: "chalk" | "d
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* 1. Stretchy crimson flat capsule — top right */}
       <motion.div
+        tabIndex={-1}
         className="pointer-events-auto absolute right-[6%] top-[10%] h-14 w-36 cursor-pointer rounded-full sm:h-16 sm:w-44"
         style={{ backgroundColor: isChalk ? "#e04a3a" : "rgba(224,74,58,0.85)" }}
         animate={{
@@ -28,6 +29,7 @@ export function BouncyFlatShapes({ variant = "chalk" }: { variant?: "chalk" | "d
 
       {/* 2. Bouncy ochre/amber disc — left mid */}
       <motion.div
+        tabIndex={-1}
         className="pointer-events-auto absolute left-[3%] top-[34%] h-20 w-20 cursor-pointer rounded-full sm:h-24 sm:w-24"
         style={{ backgroundColor: "#f2a93b" }}
         animate={{
@@ -46,6 +48,7 @@ export function BouncyFlatShapes({ variant = "chalk" }: { variant?: "chalk" | "d
 
       {/* 3. Emerald organic stretched arch pill — bottom right */}
       <motion.div
+        tabIndex={-1}
         className="pointer-events-auto absolute bottom-[8%] right-[12%] h-12 w-28 cursor-pointer rounded-[28px] sm:h-14 sm:w-36"
         style={{ backgroundColor: isChalk ? "#22a06b" : "#34d399" }}
         animate={{
@@ -63,6 +66,7 @@ export function BouncyFlatShapes({ variant = "chalk" }: { variant?: "chalk" | "d
 
       {/* 4. Flat obsidian / chalk graphic half-disc — bottom left */}
       <motion.div
+        tabIndex={-1}
         className="pointer-events-auto hidden cursor-pointer rounded-t-full sm:block sm:h-16 sm:w-32"
         style={{
           position: "absolute",

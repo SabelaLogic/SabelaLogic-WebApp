@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/brand/monogram.png", type: "image/png" },
+      { url: "/brand/monogram-sm.webp", type: "image/webp" },
     ],
     shortcut: "/favicon.ico",
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],

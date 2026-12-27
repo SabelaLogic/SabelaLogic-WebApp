@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 
 interface DeviceMockupStageProps {
   desktopImage: string;
@@ -9,6 +8,14 @@ interface DeviceMockupStageProps {
   accent?: string;
   theme?: "dark" | "light";
   compact?: boolean;
+}
+
+// Client screenshots ship a smaller "-sm" copy beside the full-size file.
+// Offering both lets phones download the copy that matches the mockup size.
+function smallVariant(src: string, fullWidth: number): string | undefined {
+  if (!src.startsWith("/clients/") || !src.endsWith(".webp") || src.endsWith("-sm.webp")) return undefined;
+  const smallWidth = fullWidth === 1100 ? 640 : 300;
+  return `${src.slice(0, -5)}-sm.webp ${smallWidth}w, ${src} ${fullWidth}w`;
 }
 
 export function DeviceMockupStage({
@@ -53,12 +60,14 @@ export function DeviceMockupStage({
           <div className="mx-auto mb-[4px] h-[3px] w-[3px] rounded-full bg-[#3f3c39]" />
           {/* Laptop Screen */}
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-ink">
-            <Image
+            <img
               src={desktopImage}
+              srcSet={smallVariant(desktopImage, 1100)}
               alt={alt + " desktop view"}
-              fill
+              loading="lazy"
+              decoding="async"
               sizes="(max-width: 768px) 85vw, 440px"
-              className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+              className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
             />
             {/* Subtle diagonal glass reflection */}
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(125deg,rgba(255,255,255,0.1)_0%,transparent_38%,transparent_100%)]" />
@@ -75,12 +84,14 @@ export function DeviceMockupStage({
           {/* Dynamic pill notch */}
           <div className="pointer-events-none absolute left-1/2 top-[6px] z-20 h-[4px] w-[26%] -translate-x-1/2 rounded-full bg-[#090908]" />
           <div className="relative aspect-[9/19] w-full overflow-hidden rounded-[10px] bg-ink">
-            <Image
+            <img
               src={mobileImage}
+              srcSet={smallVariant(mobileImage, 480)}
               alt={alt + " mobile view"}
-              fill
+              loading="lazy"
+              decoding="async"
               sizes="110px"
-              className="object-cover object-top"
+              className="absolute inset-0 h-full w-full object-cover object-top"
             />
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(130deg,rgba(255,255,255,0.14)_0%,transparent_42%)]" />
           </div>
