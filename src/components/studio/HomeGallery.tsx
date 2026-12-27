@@ -364,82 +364,85 @@ export function HomeGallery() {
             ))}
           </div>
 
-          {/* Branded Games & Live Products Spotlight (with red glowing particles & light trails behind headline) */}
-          <div id="games-spotlight" className="relative mt-16 overflow-hidden rounded-[8px] border border-hairline bg-ink-raised/85 p-7 sm:p-10">
-            <LuminousTrailCanvas density="normal" />
-            <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <div className="max-w-[640px]">
-                <span className="inline-block font-mono text-[10.5px] font-semibold tracking-[0.18em] text-signal">
-                  BRANDED GAMES · APPS · STORE
-                </span>
-                <h3 className="mt-2.5 font-syne text-[clamp(24px,3.2vw,38px)] font-extrabold leading-[1.08] tracking-[-0.02em] text-bone">
-                  Playable brand games &amp; <span className="text-signal">live products</span> shipped by the studio.
-                </h3>
-                <p className="mt-2.5 font-sans text-[14.5px] leading-[1.68] text-bone-dim">
-                  From Brand Blast custom games and ShiftSmart driver earnings to Repair3D Pro, LLM Council, and ready-to-use templates.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3 font-mono text-[11px] font-semibold tracking-[0.11em]">
-                <Link
-                  href="/work#branded-games"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] bg-signal px-5 py-2.5 text-ink transition-opacity hover:opacity-90"
-                >
-                  BRANDED GAMES
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                  href="/work#product-builds"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] border border-hairline bg-ink/80 px-5 py-2.5 text-bone transition-colors hover:border-amber hover:text-amber"
-                >
-                  ALL APPS &amp; BUILDS
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-                <Link
-                  href="/services#digital-products"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[3px] border border-hairline bg-ink/80 px-5 py-2.5 text-bone-dim transition-colors hover:border-signal hover:text-bone"
-                >
-                  DIGITAL STORE
-                </Link>
-              </div>
+        </div>
+      </section>
+
+      {/* SILO 03B: FULL-WIDTH LUSION-INSPIRED STAGE — GLOWING RED PARTICLES & FLOWING LIGHT TRAILS */}
+      <section
+        id="games-spotlight"
+        className="relative flex min-h-[640px] items-center overflow-hidden border-y border-hairline bg-[#08070a] py-24 sm:min-h-[700px] sm:py-32"
+      >
+        <LuminousTrailCanvas density="dense" />
+        <div className="relative z-10 mx-auto w-full max-w-[1260px] px-[clamp(16px,4vw,48px)]">
+          <div className="max-w-[780px]">
+            <span className="inline-block rounded-full border border-signal/35 bg-ink/60 px-3.5 py-1 font-mono text-[10.5px] font-semibold tracking-[0.2em] text-signal backdrop-blur-sm">
+              BRANDED GAMES · LIVE APPS · DIGITAL STORE
+            </span>
+            <h2 className="mt-5 font-syne text-[clamp(36px,5.4vw,68px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-bone drop-shadow-[0_6px_32px_rgba(0,0,0,0.75)]">
+              Playable brand games &amp; <span className="bg-gradient-to-r from-[#fff6e0] via-[#f6b94c] to-[#ffd98a] bg-clip-text text-transparent drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)]">live products</span> shipped by the studio.
+            </h2>
+            <p className="mt-5 max-w-[56ch] font-sans text-[16px] leading-[1.7] text-bone/85">
+              From Brand Blast custom business games and ShiftSmart driver earnings to Repair3D Pro, LLM Council, and ready-to-use digital kits.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3 font-mono text-[11px] font-semibold tracking-[0.12em]">
+              <Link
+                href="/work#branded-games"
+                className="inline-flex min-h-[46px] items-center gap-1.5 rounded-[3px] bg-signal px-6 py-3 text-ink shadow-[0_0_28px_rgba(224,74,58,0.45)] transition-opacity hover:opacity-90"
+              >
+                EXPLORE BRANDED GAMES
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/work#product-builds"
+                className="inline-flex min-h-[46px] items-center gap-1.5 rounded-[3px] border border-white/20 bg-ink/65 px-5 py-3 text-bone backdrop-blur-md transition-colors hover:border-amber hover:text-amber"
+              >
+                ALL APPS &amp; BUILDS
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/services#digital-products"
+                className="inline-flex min-h-[46px] items-center gap-1.5 rounded-[3px] border border-white/15 bg-ink/60 px-5 py-3 text-bone-dim backdrop-blur-md transition-colors hover:border-signal hover:text-bone"
+              >
+                DIGITAL STORE
+              </Link>
             </div>
-            <div className="relative z-10 mt-6 grid gap-3 border-t border-hairline pt-5 sm:grid-cols-3">
-              <a
-                href="https://brand-blast.pages.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-[4px] border border-hairline/70 bg-ink/75 px-4 py-3 transition-colors hover:border-signal"
-              >
-                <div>
-                  <div className="font-syne text-[15px] font-bold text-bone group-hover:text-signal">Brand Blast</div>
-                  <div className="font-sans text-[12px] text-bone-dim">Custom branded games for businesses</div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-grey group-hover:text-signal" />
-              </a>
-              <a
-                href="https://shiftsmart.sabelalogic.workers.dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-[4px] border border-hairline/70 bg-ink/75 px-4 py-3 transition-colors hover:border-signal"
-              >
-                <div>
-                  <div className="font-syne text-[15px] font-bold text-bone group-hover:text-signal">ShiftSmart</div>
-                  <div className="font-sans text-[12px] text-bone-dim">Driver shift heatmap &amp; dead-zone finder</div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-grey group-hover:text-signal" />
-              </a>
-              <a
-                href="https://repair3d.sabelalogic.co.za"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-[4px] border border-hairline/70 bg-ink/75 px-4 py-3 transition-colors hover:border-signal"
-              >
-                <div>
-                  <div className="font-syne text-[15px] font-bold text-bone group-hover:text-signal">Repair3D Pro</div>
-                  <div className="font-sans text-[12px] text-bone-dim">Interactive 3D device repair &amp; booking</div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-grey group-hover:text-signal" />
-              </a>
-            </div>
+          </div>
+
+          <div className="mt-14 grid gap-4 border-t border-white/12 pt-7 sm:grid-cols-3">
+            <a
+              href="https://brand-blast.pages.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between rounded-[6px] border border-white/12 bg-ink/60 px-5 py-4 backdrop-blur-md transition-colors hover:border-signal"
+            >
+              <div>
+                <div className="font-syne text-[16px] font-bold text-bone group-hover:text-signal">Brand Blast</div>
+                <div className="mt-0.5 font-sans text-[12.5px] text-bone-dim">Custom playable games for businesses</div>
+              </div>
+              <ArrowUpRight className="h-4 w-4 text-signal" />
+            </a>
+            <a
+              href="https://shiftsmart.sabelalogic.workers.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between rounded-[6px] border border-white/12 bg-ink/60 px-5 py-4 backdrop-blur-md transition-colors hover:border-amber"
+            >
+              <div>
+                <div className="font-syne text-[16px] font-bold text-bone group-hover:text-amber">ShiftSmart</div>
+                <div className="mt-0.5 font-sans text-[12.5px] text-bone-dim">Bolt &amp; e-hailing driver earnings map</div>
+              </div>
+              <ArrowUpRight className="h-4 w-4 text-amber" />
+            </a>
+            <Link
+              href="/services#digital-products"
+              className="group flex items-center justify-between rounded-[6px] border border-white/12 bg-ink/60 px-5 py-4 backdrop-blur-md transition-colors hover:border-signal"
+            >
+              <div>
+                <div className="font-syne text-[16px] font-bold text-bone group-hover:text-signal">Gumroad Store</div>
+                <div className="mt-0.5 font-sans text-[12.5px] text-bone-dim">19 templates, playbooks &amp; developer tools</div>
+              </div>
+              <ArrowUpRight className="h-4 w-4 text-signal" />
+            </Link>
           </div>
         </div>
       </section>

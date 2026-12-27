@@ -454,66 +454,91 @@ export function SystemsStudio() {
       {/* TRANSITION 4: ATMOSPHERIC DISSOLVE (WARM CHALK -> DEEP OBSIDIAN) */}
       <AtmosphericDissolveBridge direction="light-to-dark" />
 
-      {/* SILO 04B: DEEP OBSIDIAN — LIVE PRODUCTS & OPERATIONAL APPS (Scroll-driven 3D wireframe depth corridor) */}
-      <section id="product-suite" className="sl-texture-obsidian relative overflow-hidden border-b border-hairline py-24 sm:py-32">
-        <DepthCorridorCanvas />
-        <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      {/* SILO 04B: IGLOO INC-INSPIRED STICKY 3D WORLD — LIVE PRODUCTS & OPERATIONAL APPS */}
+      <section id="product-suite" className="relative border-b border-hairline bg-[#04060a]">
+        {/* Sticky full-viewport glowing 3D world you travel through as you scroll */}
+        <div className="pointer-events-none sticky top-0 h-[100svh] w-full overflow-hidden">
+          <DepthCorridorCanvas />
+        </div>
+
+        {/* Staggered editorial product journey overlaid with wide-open center corridor */}
+        <div className="relative z-10 -mt-[100svh] mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)] pb-32 pt-24 sm:pt-32">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-[680px]">
-              <span className="inline-block font-mono text-[11px] tracking-[0.2em] text-signal">
-                [ 04B · LIVE PRODUCTS &amp; OPERATIONAL APPS ]
+              <span className="inline-block rounded-full border border-sky-400/30 bg-[#07111f]/75 px-3.5 py-1 font-mono text-[10.5px] font-semibold tracking-[0.2em] text-sky-300 backdrop-blur-sm">
+                [ 04B · LIVE PRODUCT SUITE ]
               </span>
-              <h2 className="mt-3 font-space text-[clamp(30px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.025em] text-bone">
-                Tools built in-house for <span className="text-amber">drivers, teams &amp; studios.</span>
+              <h2 className="mt-4 font-space text-[clamp(30px,4.4vw,54px)] font-bold leading-[1.06] tracking-[-0.025em] text-bone drop-shadow-[0_6px_28px_rgba(0,0,0,0.8)]">
+                Operational apps built for <span className="text-amber">drivers, teams &amp; studios.</span>
               </h2>
+              <p className="mt-3 max-w-[54ch] font-sans text-[15px] leading-[1.7] text-bone/80">
+                Scroll through the live product suite — every build runs in production with clean interfaces and practical automation.
+              </p>
             </div>
-            <Link href="/work#product-builds" className="font-mono text-[11px] tracking-[0.14em] text-bone-dim hover:text-signal">
-              SEE ALL BUILDS →
+            <Link
+              href="/work#product-builds"
+              className="inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-[3px] border border-sky-400/30 bg-[#081322]/75 px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.14em] text-bone backdrop-blur-md transition-colors hover:border-amber hover:text-amber md:self-end"
+            >
+              SEE ALL BUILDS
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {SYSTEM_PRODUCT_BUILDS.map((item) => (
-              <div key={item.id} className="sl-glow-card">
-                <article className="sl-glow-card-inner flex flex-col overflow-hidden">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-hairline bg-ink">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 768px) 100vw, 380px"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.14em]">
-                      <span className="text-grey">{item.category}</span>
-                      <span className={item.status === "LIVE" ? "font-semibold text-signal" : "text-amber"}>
-                        {item.status}
-                      </span>
-                    </div>
-                    <h3 className="mt-2 font-space text-[20px] font-bold text-bone">{item.name}</h3>
-                    <p className="mt-2 flex-1 font-sans text-[13.5px] leading-[1.65] text-bone-dim">
-                      {item.summary}
-                    </p>
-                    {item.href && (
-                      <div className="mt-4 border-t border-hairline pt-3">
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.1em] text-signal hover:underline"
-                        >
-                          {item.hrefLabel || "OPEN LIVE"}
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
+          {/* Staggered left/right floating cards keep the central 3D portal horizon wide open */}
+          <div className="mt-20 space-y-12 sm:mt-24 sm:space-y-20">
+            {SYSTEM_PRODUCT_BUILDS.map((item, idx) => {
+              const alignRight = idx % 2 === 1;
+              return (
+                <div
+                  id={`product-${item.id}`}
+                  key={item.id}
+                  className={[
+                    "w-full md:w-[46%] lg:w-[43%]",
+                    alignRight ? "md:ml-auto" : "md:mr-auto",
+                  ].join(" ")}
+                >
+                  <div className="sl-glow-card group">
+                    <article className="flex flex-col overflow-hidden rounded-[9px] bg-[#080c15]/82 backdrop-blur-md">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#060910]">
+                        <Image
+                          src={item.image}
+                          alt={`${item.name} — ${item.category.toLowerCase()} by SabelaLogic`}
+                          fill
+                          loading="lazy"
+                          sizes="(max-width: 768px) 100vw, 480px"
+                          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
                       </div>
-                    )}
+                      <div className="flex flex-1 flex-col p-6">
+                        <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.14em]">
+                          <span className="text-sky-300/90">{item.category}</span>
+                          <span className={item.status === "LIVE" ? "font-semibold text-signal" : "text-amber"}>
+                            {item.status}
+                          </span>
+                        </div>
+                        <h3 className="mt-2 font-space text-[22px] font-bold text-bone">{item.name}</h3>
+                        <p className="mt-2 flex-1 font-sans text-[14px] leading-[1.68] text-bone-dim">
+                          {item.summary}
+                        </p>
+                        {item.href && (
+                          <div className="mt-4 border-t border-white/10 pt-3.5">
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.1em] text-signal hover:underline"
+                            >
+                              {item.hrefLabel || "OPEN LIVE"}
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    </article>
                   </div>
-                </article>
-              </div>
-            ))}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

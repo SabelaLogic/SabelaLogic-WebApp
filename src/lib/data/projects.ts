@@ -63,7 +63,7 @@ export const PROJECTS: Project[] = [
       "Log shifts on your phone, see a weekly rand-per-hour heatmap by area, spot dead zones to avoid, and plan higher-earning hours.",
     stack: ["Hourly Heatmap", "Area Rankings", "Offline-First"],
     href: "https://shiftsmart.sabelalogic.workers.dev",
-    hrefLabel: "shiftsmart.sabelalogic.workers.dev",
+    hrefLabel: "Open ShiftSmart",
     image: "/builds/shiftsmart.webp",
   },
   {
@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
       "Interactive 3D repair showcase and booking desk that lets customers inspect device faults and schedule workshop repairs online.",
     stack: ["3D Viewer", "Online Booking", "Workshop Desk"],
     href: "https://repair3d.sabelalogic.co.za",
-    hrefLabel: "repair3d.sabelalogic.co.za",
+    hrefLabel: "Open Repair3D Pro",
     image: "/builds/repair3d-pro.webp",
   },
   {
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
       "Puts any business or product idea in front of five specialist perspectives, anonymises peer review, and synthesises one clear verdict — with a companion Android app.",
     stack: ["Web App", "Android Companion", "Multi-Model Review"],
     href: "https://llm-council.sabelalogic.workers.dev",
-    hrefLabel: "llm-council.sabelalogic.workers.dev",
+    hrefLabel: "Open LLM Council",
     image: "/builds/llm-council.webp",
   },
   {
@@ -93,20 +93,22 @@ export const PROJECTS: Project[] = [
     kind: "Voice & chat assistant",
     status: "LIVE",
     summary:
-      "Live browser assistant paired with our Android ambient-orb companion app for hands-free voice chat, read-aloud responses, and creative tools.",
+      "Live browser assistant paired with our Android companion app for hands-free voice chat, read-aloud responses, and creative tools.",
     stack: ["Web Assistant", "Android App", "Voice & Chat"],
     href: "/sabelalogicai",
     hrefLabel: "Open SabelaLogic AI",
     image: "/builds/sabelalogic-ai-android.webp",
+    frame: "phone",
   },
   {
-    name: "My Mag (Scout Pi)",
+    name: "My Mag",
     kind: "Customer loyalty & repair app",
     status: "SHIPPING",
     summary:
-      "Mobile customer app built for Bloemfontein Mag Repairs (unified from the Scout Pi and My Mag builds): send a rim photo for a quote, track repair progress, and earn workshop points.",
+      "Mobile customer app built for Bloemfontein Mag Repairs: send a rim photo for a quote, track repair progress, and earn workshop points.",
     stack: ["Android & Web", "Job Tracking", "Loyalty Points"],
     image: "/builds/my-mag.webp",
+    frame: "phone",
   },
   {
     name: "Sabela Studio",

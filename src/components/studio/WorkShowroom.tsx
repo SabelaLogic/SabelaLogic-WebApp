@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { BuildMediaFrame } from "@/components/studio/BuildMediaFrame";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -286,12 +287,8 @@ export function WorkShowroom() {
       <HoneycombHexLiftBridge direction="light-to-dark" />
 
       {/* SILO 03: DEEP OBSIDIAN — FLAGSHIP SYSTEMS (Chakra Petch + ScrambleDecodeHeading + Emerald) */}
-      <section className="sl-texture-obsidian relative overflow-hidden py-24 sm:py-32">
+      <section id="flagship-systems" className="relative overflow-hidden bg-[#04070d] py-28 sm:py-40">
         <NocturneForestCanvas />
-        <ParallaxLayer speed={-22} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.1]">
-          <Image src="/hero/bg-2.webp" alt="" fill loading="lazy" sizes="100vw" className="object-cover object-center" />
-          <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/75 to-ink" />
-        </ParallaxLayer>
         <ParallaxLayer
           speed={28}
           className="pointer-events-none absolute right-6 top-10 select-none font-chakra text-[170px] font-semibold leading-none text-emerald/[0.06] sm:text-[240px]"
@@ -300,25 +297,27 @@ export function WorkShowroom() {
         </ParallaxLayer>
 
         <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
-          <div className="max-w-[740px]">
-            <span className="inline-block font-mono text-[11px] tracking-[0.2em] text-emerald">
-              [ 02 · FLAGSHIP SYSTEMS &amp; AUTOMATION BUILDS ]
-            </span>
-            <ScrambleDecodeHeading
-              as="h2"
-              text="Custom platforms, intake engines, and agency tools."
-              highlightWord="intake"
-              highlightClass="text-emerald"
-              className="mt-3 font-chakra text-[clamp(32px,4.3vw,54px)] font-semibold leading-[1.06] tracking-[-0.02em] text-bone"
-            />
+          <div className="flex min-h-[46vh] flex-col justify-end pb-14 pt-10 sm:min-h-[48vh] sm:pb-20">
+            <div className="max-w-[740px]">
+              <span className="inline-block rounded-full border border-sky-400/30 bg-[#071324]/65 px-3.5 py-1 font-mono text-[10.5px] tracking-[0.2em] text-sky-300 backdrop-blur-sm">
+                [ 02 · FLAGSHIP SYSTEMS &amp; AUTOMATION BUILDS ]
+              </span>
+              <ScrambleDecodeHeading
+                as="h2"
+                text="Custom platforms, intake engines, and agency tools."
+                highlightWord="intake"
+                highlightClass="text-sky-300"
+                className="mt-4 font-chakra text-[clamp(32px,4.5vw,56px)] font-semibold leading-[1.05] tracking-[-0.02em] text-bone drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)]"
+              />
+            </div>
           </div>
 
           {/* Original 3 Flagships (AutoShow Dealer OS, Redeemed & Rising, Sabela Estates) */}
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
             {FLAGSHIP_OUTCOMES.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-col justify-between rounded-[6px] border border-hairline bg-ink-raised/92 p-7 shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
+                className="flex flex-col justify-between rounded-[6px] border border-sky-400/15 bg-[#080d17]/78 p-7 shadow-[0_18px_40px_rgba(0,0,0,0.5)] backdrop-blur-md"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] tracking-[0.14em]">
@@ -549,23 +548,21 @@ export function WorkShowroom() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {/* Prominent Bruno Simon-inspired 3D Car Arena */}
+          <InteractiveDriveArena />
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             {BRANDED_GAMES.map((game) => (
-              <div key={game.id} className="sl-glow-card">
+              <div id={`game-${game.id}`} key={game.id} className="sl-glow-card group scroll-mt-24">
                 <article className="sl-glow-card-inner flex flex-col overflow-hidden">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-hairline bg-ink">
-                    <Image
-                      src={game.image}
-                      alt={game.name}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 768px) 100vw, 560px"
-                      className="object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
-                    />
-                    <span className="absolute left-3 top-3 rounded-full border border-hairline bg-ink/85 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-amber backdrop-blur-sm">
-                      {game.status}
-                    </span>
-                  </div>
+                  <BuildMediaFrame
+                    src={game.image}
+                    alt={`${game.name} — ${game.badge.toLowerCase()} by SabelaLogic`}
+                    frame={game.frame || "landscape"}
+                    tone="dark"
+                    badge={game.status}
+                    aspectClass="aspect-[16/10]"
+                  />
                   <div className="flex flex-1 flex-col p-6">
                     <span className="font-mono text-[10.5px] tracking-[0.16em] text-signal">
                       {game.badge}
@@ -596,14 +593,14 @@ export function WorkShowroom() {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-bone-dim transition-colors hover:text-amber"
                           >
-                            {game.href2Label}
+                            {game.href2Label || "TRY DEMO"}
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </a>
                         )}
                       </div>
                     ) : (
-                      <div className="mt-5 border-t border-hairline pt-4 font-mono text-[10.5px] tracking-[0.12em] text-grey">
-                        CUSTOM CLIENT BUILD · PRIVATE DISTRIBUTION
+                      <div className="mt-5 border-t border-hairline pt-4 font-mono text-[10.5px] tracking-[0.12em] text-bone-dim">
+                        Built for Bloemfontein Mag Repairs
                       </div>
                     )}
                   </div>
@@ -611,8 +608,6 @@ export function WorkShowroom() {
               </div>
             ))}
           </div>
-
-          <InteractiveDriveArena />
         </div>
       </section>
 
@@ -670,23 +665,41 @@ export function WorkShowroom() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visibleArchive.map((proj) => (
+          <div className="sl-weightless-stage mt-14 grid items-start gap-x-9 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-11 lg:gap-y-16">
+            {visibleArchive.map((proj, idx) => {
+              const colOffset =
+                idx % 3 === 1
+                  ? "lg:mt-10"
+                  : idx % 3 === 2
+                    ? "lg:mt-4"
+                    : "";
+              const floatClass = proj.image
+                ? idx % 3 === 0
+                  ? "sl-weightless-card"
+                  : idx % 3 === 1
+                    ? "sl-weightless-card-alt"
+                    : "sl-weightless-card-tilt"
+                : "shadow-[0_14px_32px_rgba(17,16,14,0.07)]";
+              return (
               <article
+                id={`build-${proj.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}
                 key={proj.name}
-                className="flex flex-col justify-between overflow-hidden rounded-[6px] border border-chalk-hairline bg-chalk-surface shadow-[0_12px_28px_rgba(17,16,14,0.06)] transition-transform duration-500 ease-out hover:-translate-y-1.5"
+                style={proj.image ? { animationDelay: `${(idx % 5) * -1.6}s` } : undefined}
+                className={[
+                  "group flex flex-col justify-between overflow-hidden rounded-[10px] border border-chalk-hairline bg-chalk-surface/96 transition-colors hover:border-[#4338ca]/60",
+                  colOffset,
+                  floatClass,
+                ].join(" ")}
               >
                 {proj.image ? (
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-chalk-hairline bg-ink">
-                    <Image
-                      src={proj.image}
-                      alt={proj.name}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 768px) 100vw, 400px"
-                      className="object-cover object-top"
-                    />
-                  </div>
+                  <BuildMediaFrame
+                    src={proj.image}
+                    alt={`${proj.name} — ${proj.kind} by SabelaLogic`}
+                    frame={proj.frame || "landscape"}
+                    tone="chalk"
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    aspectClass="aspect-[16/10]"
+                  />
                 ) : (
                   <div className="flex items-center justify-between border-b border-chalk-hairline bg-chalk px-5 py-3.5">
                     <span className="font-mono text-[10px] tracking-[0.14em] text-chalk-muted">
@@ -747,7 +760,8 @@ export function WorkShowroom() {
                   )}
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
           <PhysicsChipsStage
             tone="chalk"

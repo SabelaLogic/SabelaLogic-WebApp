@@ -1567,3 +1567,51 @@ html.lenis body {
     transform: none;
   }
 }
+
+/* ---------- Lacoste-inspired weightless floating product mockups ---------- */
+@keyframes slWeightlessDriftA {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotate(-1.1deg) rotateX(2deg) rotateY(-2deg); }
+  50% { transform: translate3d(0, -16px, 14px) rotate(0.9deg) rotateX(-2.2deg) rotateY(2.2deg); }
+}
+@keyframes slWeightlessDriftB {
+  0%, 100% { transform: translate3d(0, -10px, 10px) rotate(1.1deg) rotateX(-2deg) rotateY(2deg); }
+  50% { transform: translate3d(0, 10px, 0) rotate(-0.9deg) rotateX(2.2deg) rotateY(-2.2deg); }
+}
+@keyframes slWeightlessDriftC {
+  0%, 100% { transform: translate3d(0, -4px, 6px) rotate(-0.7deg) rotateX(1.5deg) rotateY(2.4deg); }
+  50% { transform: translate3d(0, -18px, 16px) rotate(1.2deg) rotateX(-2deg) rotateY(-1.8deg); }
+}
+.sl-weightless-stage {
+  perspective: 1100px;
+}
+.sl-weightless-card {
+  will-change: transform;
+  transform-style: preserve-3d;
+  animation: slWeightlessDriftA 7.4s ease-in-out infinite;
+  box-shadow: 0 22px 44px rgba(17, 19, 26, 0.11), 0 4px 14px rgba(17, 19, 26, 0.06);
+}
+.sl-weightless-card-alt {
+  will-change: transform;
+  transform-style: preserve-3d;
+  animation: slWeightlessDriftB 8.4s ease-in-out infinite;
+  box-shadow: 0 28px 54px rgba(17, 19, 26, 0.14), 0 8px 20px rgba(17, 19, 26, 0.07);
+}
+.sl-weightless-card-tilt {
+  will-change: transform;
+  transform-style: preserve-3d;
+  animation: slWeightlessDriftC 7.8s ease-in-out infinite;
+  box-shadow: 0 28px 54px rgba(17, 19, 26, 0.14), 0 8px 20px rgba(17, 19, 26, 0.07);
+}
+.sl-weightless-card:hover,
+.sl-weightless-card-alt:hover,
+.sl-weightless-card-tilt:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl-weightless-card,
+  .sl-weightless-card-alt,
+  .sl-weightless-card-tilt {
+    animation: none;
+    transform: none;
+  }
+}

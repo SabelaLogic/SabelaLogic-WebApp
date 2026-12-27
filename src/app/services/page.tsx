@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, gumroadCatalogJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { Nav } from "@/components/marketing/Nav";
 import { Footer } from "@/components/marketing/Footer";
 import { AccentText } from "@/components/marketing/AccentText";
@@ -16,9 +16,9 @@ import { SERVICES_FAQS, SERVICES_STEPS } from "@/lib/data/page-content";
 import { LANDING_PAGES } from "@/lib/data/landing-pages";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Web, App & Software Development Services | SabelaLogic",
+  title: "Web, App, Branded Games & Digital Store (ZAR) | SabelaLogic",
   description:
-    "Web, app and software development services from Bloemfontein for South African businesses, with clear fixed ZAR pricing, Paystack deposits and WhatsApp help.",
+    "Fixed-price web & app development from Bloemfontein, Brand Blast custom business games, and 19 Gumroad templates, salon kits & developer tools priced in South African rand.",
   path: "/services",
 });
 
@@ -46,9 +46,11 @@ export default function ServicesPage() {
             { name: "Full website (7 days)", priceZar: 18000, path: "/services/web-development-bloemfontein" },
             { name: "Web app MVP (10 days)", priceZar: 80000, path: "/services/app-development-south-africa" },
             { name: "Automation & AI", priceZar: 7500, path: "/services/software-and-automation-south-africa" },
+            { name: "Brand Blast — Custom Branded Game", priceZar: 4999, path: "/services#branded-games-service" },
           ],
         })}
       />
+      <JsonLd data={gumroadCatalogJsonLd(GUMROAD_PRODUCTS, GUMROAD_BASE)} />
       <Nav />
       <main id="main-content">
         <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">
@@ -186,22 +188,34 @@ export default function ServicesPage() {
             <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-px border border-hairline bg-hairline">
               {GUMROAD_PRODUCTS.map((product) => (
                 <a
+                  id={`gumroad-${product.slug}`}
                   key={product.slug}
                   href={`${GUMROAD_BASE}${product.slug}`}
                   target="_blank"
                   rel="noopener"
                   className="sl-card-hover flex flex-col gap-3 bg-ink px-5 py-6"
                 >
-                  {product.image && (
-                    <div className="relative mb-1 aspect-[16/9] w-full overflow-hidden rounded-[4px] border border-hairline bg-ink-raised">
+                  {product.image ? (
+                    <div className="relative mb-1 aspect-[16/9] w-full overflow-hidden rounded-[4px] border border-hairline bg-[#0c0e14]">
                       <Image
                         src={product.image}
-                        alt={product.title}
+                        alt={`${product.title} — SabelaLogic ${product.group.toLowerCase()} cover`}
                         fill
                         loading="lazy"
                         sizes="(max-width: 768px) 100vw, 320px"
                         className="object-contain bg-[#0c0e14]"
                       />
+                    </div>
+                  ) : (
+                    <div className="relative mb-1 flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-[4px] border border-hairline bg-[radial-gradient(circle_at_84%_16%,rgba(224,74,58,0.22),transparent_56%),linear-gradient(145deg,#131620_0%,#0b0d13_100%)] p-3.5">
+                      <div className="flex items-center justify-between font-mono text-[9.5px] tracking-[0.16em] text-bone-dim">
+                        <span>SABELALOGIC</span>
+                        <span className="text-amber">{product.group.toUpperCase()}</span>
+                      </div>
+                      <span className="font-display text-[14.5px] font-semibold leading-[1.25] text-bone line-clamp-2">
+                        {product.title}
+                      </span>
+                      <span className="h-[2px] w-9 bg-signal/80" />
                     </div>
                   )}
                   <div className="flex items-center justify-between gap-2">

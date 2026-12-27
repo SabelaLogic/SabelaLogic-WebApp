@@ -372,6 +372,101 @@ export function systemsCatalogJsonLd(items: { name: string; description: string;
   };
 }
 
+
+/** ItemList of VideoGame & SoftwareApplication items for branded games and live apps. */
+export function gamesAndAppsJsonLd(input: {
+  pagePath: string;
+  listName: string;
+  games?: { id: string; name: string; description: string; url?: string; image?: string; genre?: string }[];
+  apps?: { id: string; name: string; description: string; url?: string; image?: string; category?: string }[];
+}) {
+  const base = absoluteUrl(input.pagePath);
+  const items: Record<string, unknown>[] = [];
+  for (const g of input.games ?? []) {
+    items.push({
+      "@type": "VideoGame",
+      "@id": `${base}#game-${g.id}`,
+      name: g.name,
+      description: g.description,
+      url: g.url || `${base}#game-${g.id}`,
+      ...(g.image ? { image: absoluteUrl(g.image) } : {}),
+      genre: g.genre || "Branded Casual Puzzle Game",
+      gamePlatform: ["Web Browser", "Mobile Web"],
+      playMode: "SinglePlayer",
+      inLanguage: "en-ZA",
+      author: { "@id": SITE_URL + "/#organization" },
+      publisher: { "@id": SITE_URL + "/#organization" },
+    });
+  }
+  for (const a of input.apps ?? []) {
+    items.push({
+      "@type": "SoftwareApplication",
+      "@id": `${base}#${a.id}`,
+      name: a.name,
+      description: a.description,
+      url: a.url || `${base}#${a.id}`,
+      ...(a.image ? { image: absoluteUrl(a.image) } : {}),
+      applicationCategory: a.category || "BusinessApplication",
+      operatingSystem: "Web, Android",
+      inLanguage: "en-ZA",
+      author: { "@id": SITE_URL + "/#organization" },
+      publisher: { "@id": SITE_URL + "/#organization" },
+    });
+  }
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": base + "#games-and-apps",
+    name: input.listName,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item,
+    })),
+  };
+}
+
+/** ItemList of Product entries for the Gumroad digital store using real ZAR prices only. */
+export function gumroadCatalogJsonLd(
+  products: { slug: string; title: string; summary: string; group: string; price: string; image?: string }[],
+  gumroadBase: string,
+) {
+  const pageUrl = absoluteUrl("/services");
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": pageUrl + "#digital-products-list",
+    name: "SabelaLogic Digital Products, Templates & Developer Tools (ZAR)",
+    numberOfItems: products.length,
+    itemListElement: products.map((p, idx) => {
+      const numericPrice = p.price.replace(/[^0-9.]/g, "");
+      const prodUrl = `${gumroadBase}${p.slug}`;
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Product",
+          "@id": `${pageUrl}#gumroad-${p.slug}`,
+          name: p.title,
+          description: p.summary,
+          category: p.group,
+          url: prodUrl,
+          ...(p.image ? { image: absoluteUrl(p.image) } : {}),
+          brand: { "@id": SITE_URL + "/#organization" },
+          offers: {
+            "@type": "Offer",
+            price: numericPrice,
+            priceCurrency: "ZAR",
+            availability: "https://schema.org/InStock",
+            url: prodUrl,
+          },
+        },
+      };
+    }),
+  };
+}
+
 /** Serialises JSON-LD safely for a <script> tag (escapes `<` so content can't close the tag). */
 export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");

@@ -74,6 +74,7 @@ export const GUMROAD_PRODUCTS: GumroadProduct[] = [
     summary: "Build a working rand checkout with verified webhooks and clean receipts in a weekend, with starter and finished repositories included.",
     group: "For developers",
     price: "ZAR 390.33",
+    image: "/builds/gumroad-zmbcgg.webp",
   },
   {
     slug: "epcyzi",
@@ -81,6 +82,7 @@ export const GUMROAD_PRODUCTS: GumroadProduct[] = [
     summary: "A repeatable 60-minute routine to read an unfamiliar codebase fast, with a worked example and printable audit worksheet.",
     group: "For developers",
     price: "ZAR 141.94",
+    image: "/builds/gumroad-epcyzi.webp",
   },
   {
     slug: "xkpfxn",
@@ -88,6 +90,7 @@ export const GUMROAD_PRODUCTS: GumroadProduct[] = [
     summary: "Twenty honest outreach templates across email, LinkedIn, and follow-ups, plus a sample 1-page codebase audit report.",
     group: "For developers",
     price: "ZAR 177.42",
+    image: "/builds/gumroad-xkpfxn.webp",
   },
   {
     slug: "muxhya",
@@ -95,6 +98,7 @@ export const GUMROAD_PRODUCTS: GumroadProduct[] = [
     summary: "A 12-page playbook on turning proven open-source projects into niche products legally, with a licence map and 5 decision templates.",
     group: "For developers",
     price: "ZAR 195.17",
+    image: "/builds/gumroad-muxhya.webp",
   },
   {
     slug: "nitvvr",
@@ -102,6 +106,7 @@ export const GUMROAD_PRODUCTS: GumroadProduct[] = [
     summary: "A 4-page report on 6 developer trends with build ideas, plus a watchlist of 18 GitHub repositories and the data behind every number.",
     group: "For developers",
     price: "ZAR 124.20",
+    image: "/builds/gumroad-nitvvr.webp",
   },
   {
     slug: "uqdhtv",
@@ -109,6 +114,7 @@ export const GUMROAD_PRODUCTS: GumroadProduct[] = [
     summary: "One-click preflight for Blender 4.2+: find the problems that get assets rejected, safe-fix them, and check a whole folder into one report.",
     group: "For developers",
     price: "ZAR 337.11",
+    image: "/builds/gumroad-uqdhtv.webp",
   },
   {
     slug: "zthdq",
@@ -123,6 +129,7 @@ export const GUMROAD_PRODUCTS: GumroadProduct[] = [
     summary: "Editable post and story templates for hair and beauty salons, with a 60-caption bank, hashtag sets, and a 30-day posting plan.",
     group: "Salon kits",
     price: "ZAR 177.42",
+    image: "/builds/gumroad-xkjtv.webp",
   },
   {
     slug: "qukmrb",
@@ -130,6 +137,7 @@ export const GUMROAD_PRODUCTS: GumroadProduct[] = [
     summary: "Booking site, WhatsApp booking with deposits, analytics dashboard, and a month of social content, all for one salon client.",
     group: "Salon kits",
     price: "ZAR 1,401.65",
+    image: "/builds/gumroad-qukmrb.webp",
   },
   {
     slug: "juszd",
@@ -137,6 +145,7 @@ export const GUMROAD_PRODUCTS: GumroadProduct[] = [
     summary: "Read a repository fast, score it, and pitch the audit to the client honestly.",
     group: "Bundles",
     price: "ZAR 443.56",
+    image: "/builds/gumroad-juszd.webp",
   },
   {
     slug: "luxli",
@@ -144,5 +153,6 @@ export const GUMROAD_PRODUCTS: GumroadProduct[] = [
     summary: "Find what to build, stay licence-safe, take rand payments, and model your numbers.",
     group: "Bundles",
     price: "ZAR 691.95",
+    image: "/builds/gumroad-luxli.webp",
   },
 ];

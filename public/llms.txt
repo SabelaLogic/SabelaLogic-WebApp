@@ -1,38 +1,56 @@
 # SabelaLogic
 
-> Web, app and software development & business automation infrastructure studio founded in 2024 by Lunga Xhamela in Bloemfontein, Free State, South Africa.
+> Web, app and software development, branded games & AI business automation studio founded in 2024 by Lunga Xhamela in Bloemfontein, Free State, South Africa.
 
-SabelaLogic builds custom websites, web applications, WhatsApp-first automation, and ZAR payment systems (Paystack, Yoco, Payfast) for South African businesses. Philosophy: Foundation First, then 20 specialist AI agent automations across Capture, Convert, Deliver, Collect, and Retain.
+SabelaLogic builds custom websites, web and Android apps, playable branded games for businesses, WhatsApp-first automation, and ZAR payment systems (Paystack, Yoco, Payfast) for South African businesses. Philosophy: Foundation First, then 20 specialist AI agent automations across Capture, Convert, Deliver, Collect, and Retain.
 
 ## Main pages
-- [Home](https://sabelalogic.co.za/): Web, app and software development in Bloemfontein, Foundation First overview, live client showcase (Ixololwethu Solutions, After 8 Salon, Ponza the Stylist, SMTD PC Solution) and ROI proof
-- [Work & Portfolio of Builds](https://sabelalogic.co.za/work): Live South African client websites, AutoShow Dealer OS, Harvey Road Auto Dealer Intake System, Redeemed & Rising Awards, Sabela Estates, Journey Visualizer, Dummy-Proof Lecture & Info Video System, and engineering archive (AWM Leadership Companion, Floorboard, Tender Response Assistant, QR Scan Tracker, Sabela Guardian, WhatsApp Automation Pipelines, Sabela Market, BIITEOTB)
-- [Systems & 20 AI Agents](https://sabelalogic.co.za/systems): Foundation First Infrastructure & 5 Revenue Leaks, all 20 AI Agent Automations across 5 phases, Deployment Playbook — 42 Doors (6 ZAR models), ROI Proof Table, and How I Work With Clients
+- [Home](https://sabelalogic.co.za/): Web, app, branded games and software development in Bloemfontein, Foundation First overview, live client showcase (Ixololwethu Solutions, After 8 Salon, Ponza the Stylist, SMTD PC Solution), spotlight builds, and ROI proof
+- [Work, Branded Games & Portfolio of Builds](https://sabelalogic.co.za/work): Live South African client websites, Flagship Systems (AutoShow Dealer OS, Harvey Road Auto Dealer Intake System, Redeemed & Rising Awards, Sabela Estates, Journey Visualizer, Dummy-Proof Lecture & Info Video System), Branded Games, and full product & engineering roster
+- [Systems, 20 AI Agents & Product Suite](https://sabelalogic.co.za/systems): Foundation First Infrastructure & 5 Revenue Leaks, all 20 AI Agent Automations across 5 phases, Deployment Playbook — 42 Doors (6 ZAR models), Live Product Suite (ShiftSmart, LLM Council, Sabela Flow, Sabela Studio, SkillGate), ROI Proof Table, and How I Work With Clients
 - [Start a Build](https://sabelalogic.co.za/start-a-build): Build Your ONE Generator (industry-specific starting agent recommender) + Live System Configurator with ZAR estimates and Paystack deposit
-- [Services](https://sabelalogic.co.za/services): Dedicated service landing pages for Web Development Bloemfontein, App Development South Africa, and Software & Automation South Africa
+- [Services & Digital Store](https://sabelalogic.co.za/services): Fixed-price web development Bloemfontein, app development South Africa, software & automation South Africa, Brand Blast custom branded games, and 19 Gumroad digital products in ZAR
 - [About Lunga Xhamela](https://sabelalogic.co.za/team): Solo architect and founder
 - [Blog](https://sabelalogic.co.za/blog): Guides on websites, apps, payments and automation for South African businesses
 - [Free workshop tools](https://sabelalogic.co.za/workshop): Browser-based PDF, image and text tools
+
+## Branded Games for Businesses
+- [Brand Blast](https://brand-blast.pages.dev) ([catalog](https://sabelalogic.co.za/work#game-brand-blast)): Custom playable mobile and browser games for shops, dealerships, and local campaigns — built to share on WhatsApp and drive repeat visits
+- [Spaza Shelf Sort](https://spaza-shelf-sort.pages.dev) ([itch.io](https://sabelalogic.itch.io/spaza-shelf-sort), [catalog](https://sabelalogic.co.za/work#game-spaza-shelf-sort)): Fast township shelf-sorting puzzle game playable in browser and mobile
+- [Showroom Shuffle](https://showroom-shuffle.pages.dev) ([catalog](https://sabelalogic.co.za/work#game-showroom-shuffle)): Playable car-dealership sorting game built to engage showroom visitors and prompt test-drive bookings
+- [Mag Rack Rush](https://sabelalogic.co.za/work#game-mag-rack-rush): Custom wheel-and-rim sorting game built for Bloemfontein Mag Repairs as a companion to their customer loyalty app
+
+## Live Products & Software Builds
+- [ShiftSmart](https://shiftsmart.sabelalogic.workers.dev) ([catalog](https://sabelalogic.co.za/work#build-shiftsmart)): Bolt and e-hailing driver earnings app with weekly rand-per-hour heatmaps, area rankings, and dead-zone avoidance
+- [Repair3D Pro](https://repair3d.sabelalogic.co.za) ([catalog](https://sabelalogic.co.za/work#build-repair3d-pro)): Interactive 3D device repair showcase and online workshop booking desk
+- [LLM Council](https://llm-council.sabelalogic.workers.dev) ([catalog](https://sabelalogic.co.za/work#build-llm-council)): Multi-model idea stress-testing tool (Web & Android) with anonymised peer review and unified verdict
+- [SabelaLogic AI](https://sabelalogic.co.za/sabelalogicai) ([catalog](https://sabelalogic.co.za/work#build-sabelalogic-ai-web-android)): Live browser voice & chat assistant paired with an Android companion app
+- [My Mag](https://sabelalogic.co.za/work#build-my-mag): Customer loyalty and rim-repair quoting app built for Bloemfontein Mag Repairs
+- [Sabela Studio](https://sabelalogic.co.za/work#build-sabela-studio): Private client rooms for African freelancers and agencies with monthly request credits and rand billing
+- [Sabela Flow](https://sabelalogic.co.za/work#build-sabela-flow): AI front office for local service businesses guiding enquiries from quote to invoicing and payment
+- [SkillGate](https://sabelalogic.co.za/work#build-skillgate): Structured security and quality review gate for AI agent skills
 
 ## Guides and store
 - [Sabela Desk Guides](https://suite.sabelalogic.co.za/)
 - [Gumroad Store](https://sabelalogic.gumroad.com)
 
-## Digital products (Gumroad)
-- [WhatsApp Booking + Paystack Deposits for WordPress (ZAR)](https://sabelalogic.gumroad.com/l/efgvub)
-- [n8n Lead Follow-up Pack: Consent-First WhatsApp & Sheets Workflows (POPIA notes)](https://sabelalogic.gumroad.com/l/tuvtes)
-- [Next.js + Paystack in a Weekend: Mini-Course with Starter & Solution Repos](https://sabelalogic.gumroad.com/l/zmbcgg)
-- [Audit Pitch Swipe File for Developers: 20 Honest Outreach Templates + Sample Report](https://sabelalogic.gumroad.com/l/xkpfxn)
-- [Understand Any GitHub Repo in 1 Hour (PDF Guide + Worksheet)](https://sabelalogic.gumroad.com/l/epcyzi)
-- [Rebuild Open Source for a Niche: Licence-Safe Product Playbook (PDF + Templates)](https://sabelalogic.gumroad.com/l/muxhya)
-- [What to Build, Issue #1 (Oct 2026): GitHub Trends & 18 Repos to Watch](https://sabelalogic.gumroad.com/l/nitvvr)
-- [ShipCheck: Stop Asset Rejections. Check a Whole Folder of .blend Files in One Click](https://sabelalogic.gumroad.com/l/uqdhtv)
-- [Salon Social Media Kit: 30 Editable Post & Story Designs + 60 Captions + 30-Day Plan](https://sabelalogic.gumroad.com/l/xkjtv)
-- [SA Salon Business Bundle](https://sabelalogic.gumroad.com/l/qukmrb)
-- [Freelance Dev Client-Getter Bundle](https://sabelalogic.gumroad.com/l/juszd)
-- [Build & Sell in SA Bundle](https://sabelalogic.gumroad.com/l/luxli)
-
-## Contact
-- WhatsApp: +27 66 147 2774
-- Email: lunga@sabelalogic.co.za
-- Location: Bloemfontein, Free State, South Africa
+## Digital products (Gumroad — real ZAR pricing)
+- [SA Booking Website Templates: Take Paystack Deposits & WhatsApp Bookings](https://sabelalogic.gumroad.com/l/wlzbx) — ZAR 691.95
+- [WhatsApp Booking + Paystack Deposits for WordPress (ZAR)](https://sabelalogic.gumroad.com/l/efgvub) — ZAR 337.11
+- [n8n Lead Follow-up Pack: Consent-First WhatsApp & Sheets Workflows (POPIA notes)](https://sabelalogic.gumroad.com/l/tuvtes) — ZAR 337.11
+- [Small-Business Finance Model: Cash Flow, Break-even & Scenario Planner (Excel + CSV + Guide)](https://sabelalogic.gumroad.com/l/sqtzv) — ZAR 195.17
+- [Freelance CRM for Notion: Clients, Quotes, Invoices & Project Tracker (SA & Rand-ready)](https://sabelalogic.gumroad.com/l/wrjjov) — ZAR 195.17
+- [Tokens to Figma: Import Design Tokens as Figma Styles & Variables](https://sabelalogic.gumroad.com/l/abpvni) — ZAR 195.17
+- [Repo Health Checker: Score Any Code Repo in One Command](https://sabelalogic.gumroad.com/l/nbopy) — ZAR 195.17
+- [Repo Opener: Open Any GitHub Repo in 5 Code Tools, One Click](https://sabelalogic.gumroad.com/l/peiebk) — ZAR 124.20
+- [Next.js + Paystack in a Weekend: Mini-Course with Starter & Solution Repos](https://sabelalogic.gumroad.com/l/zmbcgg) — ZAR 390.33
+- [Understand Any GitHub Repo in 1 Hour (PDF Guide + Worksheet)](https://sabelalogic.gumroad.com/l/epcyzi) — ZAR 141.94
+- [Audit Pitch Swipe File for Developers: 20 Honest Outreach Templates + Sample Report](https://sabelalogic.gumroad.com/l/xkpfxn) — ZAR 177.42
+- [Rebuild Open Source for a Niche: Licence-Safe Product Playbook (PDF + Templates)](https://sabelalogic.gumroad.com/l/muxhya) — ZAR 195.17
+- [What to Build, Issue #1 (Oct 2026): GitHub Trends & 18 Repos to Watch](https://sabelalogic.gumroad.com/l/nitvvr) — ZAR 124.20
+- [ShipCheck: Stop Asset Rejections. Check a Whole Folder of .blend Files in One Click](https://sabelalogic.gumroad.com/l/uqdhtv) — ZAR 337.11
+- [Salon Analytics Dashboard](https://sabelalogic.gumroad.com/l/zthdq) — ZAR 514.53
+- [Salon Social Media Kit: 30 Editable Post & Story Designs + 60 Captions + 30-Day Plan](https://sabelalogic.gumroad.com/l/xkjtv) — ZAR 177.42
+- [SA Salon Business Bundle](https://sabelalogic.gumroad.com/l/qukmrb) — ZAR 1,401.65
+- [Freelance Dev Client-Getter Bundle](https://sabelalogic.gumroad.com/l/juszd) — ZAR 443.56
+- [Build & Sell in SA Bundle](https://sabelalogic.gumroad.com/l/luxli) — ZAR 691.95

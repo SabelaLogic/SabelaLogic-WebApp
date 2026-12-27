@@ -538,6 +538,7 @@ export interface BrandedGameItem {
   status: "LIVE SERVICE" | "LIVE" | "CLIENT BUILD";
   summary: string;
   image: string;
+  frame?: "phone" | "landscape" | "contain";
   href?: string;
   hrefLabel?: string;
   href2?: string;
@@ -581,6 +582,7 @@ export const BRANDED_GAMES: BrandedGameItem[] = [
     summary:
       "Playable car-dealership sorting game built to keep showroom visitors engaged and prompt test-drive bookings.",
     image: "/builds/showroom-shuffle.webp",
+    frame: "phone",
     href: "https://showroom-shuffle.pages.dev",
     hrefLabel: "Play Live",
   },
@@ -592,6 +594,7 @@ export const BRANDED_GAMES: BrandedGameItem[] = [
     summary:
       "Custom wheel-and-rim sorting game built for Bloemfontein Mag Repairs as a companion to their customer loyalty app.",
     image: "/builds/mag-rack-rush.webp",
+    frame: "phone",
   },
 ];
 

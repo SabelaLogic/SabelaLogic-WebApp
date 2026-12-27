@@ -11,6 +11,7 @@ export interface Project {
   href2?: string;
   href2Label?: string;
   image?: string;
+  frame?: "phone" | "landscape" | "contain";
   slotHint?: string;
   flag?: boolean;
 }
