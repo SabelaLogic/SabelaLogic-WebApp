@@ -127,9 +127,13 @@ export function StudioExperience({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   useEffect(() => {
     if (!idleReady) return;
-    for (const href of ["/", "/work", "/systems", "/start-a-build"]) {
-      if (href !== pathname) router.prefetch(href);
-    }
+    // Start well after first paint so the prefetch does not compete with loading.
+    const timer = window.setTimeout(() => {
+      for (const href of ["/", "/work", "/systems", "/start-a-build"]) {
+        if (href !== pathname) router.prefetch(href);
+      }
+    }, 4000);
+    return () => window.clearTimeout(timer);
   }, [idleReady, pathname, router]);
 
   useEffect(() => {
