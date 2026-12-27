@@ -44,7 +44,7 @@ export function pageMetadata({
     openGraph: {
       type: ogType,
       siteName: SITE_NAME,
-      locale: "en",
+      locale: "en_ZA",
       url: path,
       title,
       description,
@@ -154,7 +154,7 @@ export function organizationJsonLd() {
         name: "SabelaLogic",
         alternateName: ["Sabela Logic", "SABELA.LOGIC"],
         url: absoluteUrl("/"),
-        inLanguage: "en",
+        inLanguage: "en-ZA",
         publisher: { "@id": SITE_URL + "/#organization" },
       },
     ],
@@ -254,7 +254,7 @@ export function collectionJsonLd(input: {
     name: input.name,
     description: input.description,
     url,
-    inLanguage: "en",
+    inLanguage: "en-ZA",
     isPartOf: { "@id": SITE_URL + "/#website" },
     publisher: { "@id": SITE_URL + "/#organization" },
     mainEntity: {
@@ -286,7 +286,7 @@ export function toolJsonLd(tool: WorkshopTool) {
         browserRequirements: "Requires JavaScript and a modern web browser",
         isAccessibleForFree: true,
         featureList: tool.features,
-        inLanguage: "en",
+        inLanguage: "en-ZA",
         image: absoluteUrl(`/og/${tool.slug}`),
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         publisher: { "@id": `${SITE_URL}/#organization`, "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
@@ -300,6 +300,75 @@ export function toolJsonLd(tool: WorkshopTool) {
         ],
       },
     ],
+  };
+}
+
+/** ItemList of CreativeWork items for /work matching visible builds. */
+export function workPortfolioJsonLd(items: { name: string; description: string; url?: string; category?: string }[]) {
+  const pageUrl = absoluteUrl("/work");
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": pageUrl + "#portfolio",
+    name: "SabelaLogic Client Work & Portfolio of Builds",
+    url: pageUrl,
+    inLanguage: "en-ZA",
+    isPartOf: { "@id": SITE_URL + "/#website" },
+    publisher: { "@id": SITE_URL + "/#organization" },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: items.length,
+      itemListElement: items.map((it, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: it.name,
+          description: it.description,
+          ...(it.url ? { url: it.url } : {}),
+          ...(it.category ? { genre: it.category } : {}),
+          creator: { "@id": SITE_URL + "/#organization" },
+        },
+      })),
+    },
+  };
+}
+
+/** Service + OfferCatalog JSON-LD for /systems matching visible engines and ZAR models. */
+export function systemsCatalogJsonLd(items: { name: string; description: string; priceLabel?: string }[]) {
+  const pageUrl = absoluteUrl("/systems");
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": pageUrl + "#systems",
+    name: "SabelaLogic Business Automation Infrastructure & 20 AI Agents",
+    description:
+      "Foundation First infrastructure, 20 specialist AI agent automations across Capture, Convert, Deliver, Collect and Retain, and transparent ZAR deployment models for South African businesses.",
+    url: pageUrl,
+    serviceType: "Web, App, Software Development & Business Automation",
+    provider: { "@id": SITE_URL + "/#organization" },
+    areaServed: AREA_SERVED,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "SabelaLogic Systems & ZAR Deployment Models",
+      itemListElement: items.map((it) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: it.name,
+          description: it.description,
+        },
+        ...(it.priceLabel
+          ? {
+              priceSpecification: {
+                "@type": "PriceSpecification",
+                priceCurrency: "ZAR",
+                description: it.priceLabel,
+              },
+            }
+          : {}),
+      })),
+    },
   };
 }
 

@@ -1,94 +1,102 @@
 "use client";
 
-import { useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import * as THREE from "three";
+import { useEffect, useRef } from "react";
 
-function ArchitecturalLineSculpture() {
-  const groupRef = useRef<THREE.Group | null>(null);
-  const innerRef = useRef<THREE.LineSegments | null>(null);
-  const ring1Ref = useRef<THREE.LineLoop | null>(null);
-  const ring2Ref = useRef<THREE.LineLoop | null>(null);
-  const ring3Ref = useRef<THREE.LineLoop | null>(null);
+/**
+ * Lightweight architectural wireframe linework centerpiece.
+ * Replaces heavy 3D runtime with crisp vector geometry and gentle pointer parallax.
+ */
+export function SculpturalStage3D() {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
 
-  const geometries = useMemo(() => {
-    const outerIco = new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.38, 0));
-    const innerOct = new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.86, 0));
-    const innerBox = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.12, 1.12, 1.12));
+  useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
 
-    const makeRing = (radius: number, segs = 128) => {
-      const pts: THREE.Vector3[] = [];
-      for (let i = 0; i < segs; i++) {
-        const a = (i / segs) * Math.PI * 2;
-        pts.push(new THREE.Vector3(Math.cos(a) * radius, Math.sin(a) * radius, 0));
-      }
-      return new THREE.BufferGeometry().setFromPoints(pts);
+    const el = wrapRef.current;
+    if (!el) return;
+
+    const onMove = (ev: PointerEvent) => {
+      if (ev.pointerType !== "mouse") return;
+      const rect = el.getBoundingClientRect();
+      const nx = ((ev.clientX - rect.left) / rect.width - 0.5) * 14;
+      const ny = ((ev.clientY - rect.top) / rect.height - 0.5) * -14;
+      el.style.setProperty("--rx", ny.toFixed(2) + "deg");
+      el.style.setProperty("--ry", nx.toFixed(2) + "deg");
+    };
+    const onLeave = () => {
+      el.style.setProperty("--rx", "0deg");
+      el.style.setProperty("--ry", "0deg");
     };
 
-    return {
-      outerIco,
-      innerOct,
-      innerBox,
-      ringGold: makeRing(1.92),
-      ringCrimson: makeRing(2.26),
-      ringBone: makeRing(1.64),
+    el.addEventListener("pointermove", onMove, { passive: true });
+    el.addEventListener("pointerleave", onLeave);
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 
-  useFrame((state, delta) => {
-    const t = state.clock.getElapsedTime();
-    if (groupRef.current) {
-      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, state.pointer.x * 0.45 + t * 0.14, delta * 2.2);
-      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, state.pointer.y * 0.35 + Math.sin(t * 0.25) * 0.18, delta * 2.2);
-    }
-    if (innerRef.current) {
-      innerRef.current.rotation.y -= delta * 0.32;
-      innerRef.current.rotation.z += delta * 0.2;
-    }
-    if (ring1Ref.current) {
-      ring1Ref.current.rotation.z -= delta * 0.24;
-      ring1Ref.current.rotation.x = Math.PI / 3 + Math.sin(t * 0.3) * 0.15;
-    }
-    if (ring2Ref.current) {
-      ring2Ref.current.rotation.y -= delta * 0.16;
-      ring2Ref.current.rotation.z += delta * 0.14;
-    }
-    if (ring3Ref.current) {
-      ring3Ref.current.rotation.x += delta * 0.18;
-    }
-  });
-
   return (
-    <group ref={groupRef}>
-      <lineSegments geometry={geometries.outerIco}>
-        <lineBasicMaterial color="#f2efe9" transparent opacity={0.42} />
-      </lineSegments>
-      <lineSegments geometry={geometries.innerBox} rotation={[0.4, 0.7, 0.2]}>
-        <lineBasicMaterial color="#f2a93b" transparent opacity={0.55} />
-      </lineSegments>
-      <lineSegments ref={innerRef} geometry={geometries.innerOct}>
-        <lineBasicMaterial color="#e04a3a" transparent opacity={0.85} />
-      </lineSegments>
+    <div
+      ref={wrapRef}
+      aria-hidden="true"
+      className="relative mx-auto flex h-[320px] w-full max-w-[460px] items-center justify-center sm:h-[400px]"
+      style={{ perspective: "900px" }}
+    >
+      <div
+        className="relative h-full w-full transition-transform duration-300 ease-out"
+        style={{
+          transform: "rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))",
+        }}
+      >
+        <svg viewBox="0 0 420 360" fill="none" className="h-full w-full overflow-visible">
+          <defs>
+            <linearGradient id="sl-wire-red" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#e04a3a" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#f2a93b" stopOpacity="0.85" />
+            </linearGradient>
+          </defs>
 
-      <lineLoop ref={ring1Ref} geometry={geometries.ringGold} rotation={[Math.PI / 3, 0.25, 0]}>
-        <lineBasicMaterial color="#f2a93b" transparent opacity={0.78} />
-      </lineLoop>
-      <lineLoop ref={ring2Ref} geometry={geometries.ringCrimson} rotation={[-Math.PI / 4, 0.55, 0.35]}>
-        <lineBasicMaterial color="#e04a3a" transparent opacity={0.82} />
-      </lineLoop>
-      <lineLoop ref={ring3Ref} geometry={geometries.ringBone} rotation={[Math.PI / 2, 0.1, 0.8]}>
-        <lineBasicMaterial color="#f2efe9" transparent opacity={0.22} />
-      </lineLoop>
-    </group>
-  );
-}
+          {/* Outer orbital calibration rings */}
+          <g className="origin-center animate-[spin_42s_linear_infinite]">
+            <circle cx="210" cy="180" r="142" stroke="#f2efe9" strokeOpacity="0.16" strokeWidth="1" strokeDasharray="4 8" />
+            <circle cx="210" cy="180" r="112" stroke="#f2a93b" strokeOpacity="0.32" strokeWidth="1" strokeDasharray="18 10" />
+            <circle cx="352" cy="180" r="3.5" fill="#e04a3a" />
+            <circle cx="68" cy="180" r="2.5" fill="#f2a93b" />
+          </g>
 
-export function SculpturalStage3D() {
-  return (
-    <div className="relative h-[320px] w-full sm:h-[380px] lg:h-[430px]" data-cursor="interactive">
-      <Canvas camera={{ position: [0, 0, 5.4], fov: 42 }} dpr={[1, 1.75]} gl={{ antialias: true, alpha: true }}>
-        <ArchitecturalLineSculpture />
-      </Canvas>
+          {/* Opposing architectural ellipse */}
+          <g className="origin-center animate-[spin_28s_linear_infinite_reverse]">
+            <ellipse cx="210" cy="180" rx="156" ry="58" transform="rotate(-22 210 180)" stroke="#e04a3a" strokeOpacity="0.48" strokeWidth="1.15" />
+            <ellipse cx="210" cy="180" rx="156" ry="58" transform="rotate(34 210 180)" stroke="#f2efe9" strokeOpacity="0.22" strokeWidth="1" />
+          </g>
+
+          {/* Isometric wireframe cube & internal meridian lines */}
+          <g stroke="url(#sl-wire-red)" strokeWidth="1.4" strokeLinejoin="round">
+            <polygon points="210,72 302,126 302,234 210,288 118,234 118,126" fill="#0d0c0c" fillOpacity="0.45" />
+            <polyline points="118,126 210,180 302,126" />
+            <line x1="210" y1="180" x2="210" y2="288" />
+            <polygon points="210,108 270,143 270,217 210,252 150,217 150,143" stroke="#f2efe9" strokeOpacity="0.35" strokeWidth="1" />
+            <line x1="210" y1="72" x2="210" y2="108" strokeOpacity="0.5" />
+            <line x1="302" y1="234" x2="270" y2="217" strokeOpacity="0.5" />
+            <line x1="118" y1="234" x2="150" y2="217" strokeOpacity="0.5" />
+          </g>
+
+          {/* Precision anchor nodes */}
+          <circle cx="210" cy="72" r="3" fill="#f2efe9" />
+          <circle cx="302" cy="126" r="3" fill="#f2a93b" />
+          <circle cx="118" cy="126" r="3" fill="#e04a3a" />
+          <circle cx="210" cy="180" r="4" fill="#e04a3a" />
+          <circle cx="210" cy="288" r="3" fill="#f2efe9" />
+
+          {/* Architectural crosshair guides */}
+          <line x1="40" y1="180" x2="88" y2="180" stroke="#f2efe9" strokeOpacity="0.2" strokeWidth="1" />
+          <line x1="332" y1="180" x2="380" y2="180" stroke="#f2efe9" strokeOpacity="0.2" strokeWidth="1" />
+          <line x1="210" y1="24" x2="210" y2="56" stroke="#f2efe9" strokeOpacity="0.2" strokeWidth="1" />
+          <line x1="210" y1="304" x2="210" y2="336" stroke="#f2efe9" strokeOpacity="0.2" strokeWidth="1" />
+        </svg>
+      </div>
     </div>
   );
 }

@@ -1,41 +1,25 @@
 import { NextResponse } from "next/server";
 import { FLAGSHIP_OUTCOMES, SHOWROOM_CLIENTS } from "@/lib/data/studio-catalog";
-import { getDb } from "@/lib/db";
+import { PROJECTS } from "@/lib/data/projects";
+import {
+  HARVEY_ROAD_BUILD,
+  JOURNEY_VISUALIZER_SHOWCASE,
+  LECTURE_VIDEO_SYSTEM,
+} from "@/lib/data/portfolio-builds";
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const category = searchParams.get("category") || "All";
-
-  const filteredClients =
-    category === "All"
-      ? SHOWROOM_CLIENTS
-      : SHOWROOM_CLIENTS.filter((c) => c.category.toLowerCase() === category.toLowerCase());
-
-  let activePortalProjects = 0;
-  try {
-    const db = await getDb();
-    if (db) {
-      const row = await db.prepare("SELECT COUNT(*) as count FROM projects").first<{ count: number }>();
-      activePortalProjects = Number(row?.count ?? 0);
-    }
-  } catch {
-    // Graceful fallback when local dev DB isn't seeded
-  }
-
+export async function GET() {
   return NextResponse.json(
     {
-      category,
-      categories: ["All", "Finance", "Beauty & Salon", "IT & Retail"],
-      clients: filteredClients,
+      clients: SHOWROOM_CLIENTS,
       flagships: FLAGSHIP_OUTCOMES,
-      stats: {
-        liveClientShowcases: SHOWROOM_CLIENTS.length,
-        activePortalProjects,
-      },
+      harveyRoad: HARVEY_ROAD_BUILD,
+      journeyVisualizer: JOURNEY_VISUALIZER_SHOWCASE,
+      lectureSystem: LECTURE_VIDEO_SYSTEM,
+      archive: PROJECTS,
     },
     {
       headers: {
-        "Cache-Control": "public, max-age=60, s-maxage=300",
+        "Cache-Control": "public, max-age=300, stale-while-revalidate=600",
       },
     },
   );

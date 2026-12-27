@@ -1,19 +1,18 @@
 # SabelaLogic
 
-> SabelaLogic (also written Sabela Logic) is a web, app and software development studio run by Lunga Xhamela in Bloemfontein, Free State, South Africa. Started in 2024. It builds custom websites, web apps, client portals and WhatsApp-first business automation for South African businesses, with fixed quotes in rand.
+> Web, app and software development & business automation infrastructure studio founded in 2024 by Lunga Xhamela in Bloemfontein, Free State, South Africa.
 
-## Services
-- [Web, app & software development services](https://sabelalogic.co.za/services): fixed-price setups, deposits and what each includes
-- [Web development in Bloemfontein](https://sabelalogic.co.za/services/web-development-bloemfontein): business websites, from 48-hour landing pages to full multi-page brand sites
-- [App development in South Africa](https://sabelalogic.co.za/services/app-development-south-africa): custom web apps, client portals, booking engines and payment-ready MVPs
-- [Software and business automation in South Africa](https://sabelalogic.co.za/services/software-and-automation-south-africa): WhatsApp-first automation for missed calls, follow-ups, bookings and invoices
-- [Start a build](https://sabelalogic.co.za/start-a-build): send a brief and receive a fixed quote within 24 hours
+SabelaLogic builds custom websites, web applications, WhatsApp-first automation, and ZAR payment systems (Paystack, Yoco, Payfast) for South African businesses. Philosophy: Foundation First, then 20 specialist AI agent automations across Capture, Convert, Deliver, Collect, and Retain.
 
-## Main site
-- [Home](https://sabelalogic.co.za/): recent client builds and how projects are delivered
-- [About Lunga Xhamela](https://sabelalogic.co.za/team): founder and builder
-- [Blog](https://sabelalogic.co.za/blog): guides on websites, apps, payments and automation for South African businesses
-- [Free workshop tools](https://sabelalogic.co.za/workshop): browser-based PDF, image and text tools
+## Main pages
+- [Home](https://sabelalogic.co.za/): Web, app and software development in Bloemfontein, Foundation First overview, live client showcase (Ixololwethu Solutions, After 8 Salon, Ponza the Stylist, SMTD PC Solution) and ROI proof
+- [Work & Portfolio of Builds](https://sabelalogic.co.za/work): Live South African client websites, AutoShow Dealer OS, Harvey Road Auto Dealer Intake System, Redeemed & Rising Awards, Sabela Estates, Journey Visualizer, Dummy-Proof Lecture & Info Video System, and engineering archive (AWM Leadership Companion, Floorboard, Tender Response Assistant, QR Scan Tracker, Sabela Guardian, WhatsApp Automation Pipelines, Sabela Market, BIITEOTB)
+- [Systems & 20 AI Agents](https://sabelalogic.co.za/systems): Foundation First Infrastructure & 5 Revenue Leaks, all 20 AI Agent Automations across 5 phases, Deployment Playbook — 42 Doors (6 ZAR models), ROI Proof Table, and How I Work With Clients
+- [Start a Build](https://sabelalogic.co.za/start-a-build): Build Your ONE Generator (industry-specific starting agent recommender) + Live System Configurator with ZAR estimates and Paystack deposit
+- [Services](https://sabelalogic.co.za/services): Dedicated service landing pages for Web Development Bloemfontein, App Development South Africa, and Software & Automation South Africa
+- [About Lunga Xhamela](https://sabelalogic.co.za/team): Solo architect and founder
+- [Blog](https://sabelalogic.co.za/blog): Guides on websites, apps, payments and automation for South African businesses
+- [Free workshop tools](https://sabelalogic.co.za/workshop): Browser-based PDF, image and text tools
 
 ## Guides and store
 - [Sabela Desk Guides](https://suite.sabelalogic.co.za/)

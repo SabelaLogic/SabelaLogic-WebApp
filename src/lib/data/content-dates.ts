@@ -9,12 +9,12 @@
  * Dates are YYYY-MM-DD, taken from git history at the time of writing.
  */
 export const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-12-26",
-  "/work": "2026-12-26",
-  "/systems": "2026-12-26",
+  "/": "2026-12-27",
+  "/work": "2026-12-27",
+  "/systems": "2026-12-27",
   "/workshop": "2026-12-26",
   "/services": "2026-12-26",
-  "/start-a-build": "2026-12-26",
+  "/start-a-build": "2026-12-27",
   "/blog": "2026-12-26",
   "/team": "2026-12-26",
   "/services/web-development-bloemfontein": "2026-12-26",

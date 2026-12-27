@@ -2,25 +2,32 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Lock, PlayCircle, Workflow } from "lucide-react";
 import {
   FLAGSHIP_OUTCOMES,
   SHOWROOM_CLIENTS,
-  type FlagshipOutcome,
-  type ShowroomClient,
   type WorkCategory,
 } from "@/lib/data/studio-catalog";
+import { FILTERS, PROJECTS, TONE } from "@/lib/data/projects";
+import {
+  HARVEY_ROAD_BUILD,
+  JOURNEY_VISUALIZER_SHOWCASE,
+  LECTURE_VIDEO_SYSTEM,
+} from "@/lib/data/portfolio-builds";
+import type { ProjectStatus } from "@/lib/types";
 import { TiltCard } from "@/components/studio/TiltCard";
 import { DeviceMockupStage } from "@/components/studio/DeviceMockupStage";
-import { PerspectiveSplitFlip, ElasticBounceHeading, CinematicMaskLine } from "@/components/studio/KineticTypography";
+import { SplitHeadline, ParallaxLayer } from "@/components/studio/MotionPrimitives";
+import { ElasticBounceHeading, WordLiftReveal } from "@/components/studio/KineticTypography";
 import {
+  AtmosphericDissolveBridge,
   DepthOfFieldParallaxBridge,
   HoneycombHexLiftBridge,
 } from "@/components/transitions/SiloBridges";
@@ -29,48 +36,46 @@ const CATEGORIES: WorkCategory[] = ["All", "Finance", "Beauty & Salon", "IT & Re
 
 export function WorkShowroom() {
   const [activeCategory, setActiveCategory] = useState<WorkCategory>("All");
-  const [clients, setClients] = useState<ShowroomClient[]>(SHOWROOM_CLIENTS);
-  const [flagships, setFlagships] = useState<FlagshipOutcome[]>(FLAGSHIP_OUTCOMES);
+  const [archiveFilter, setArchiveFilter] = useState<ProjectStatus | "ALL">("ALL");
 
-  useEffect(() => {
-    let active = true;
-    fetch("/svc/work")
-      .then((r) => (r.ok ? (r.json() as Promise<{ clients?: ShowroomClient[]; flagships?: FlagshipOutcome[] }>) : null))
-      .then((data) => {
-        if (!active || !data) return;
-        if (Array.isArray(data.clients) && data.clients.length > 0) setClients(data.clients);
-        if (Array.isArray(data.flagships) && data.flagships.length > 0) setFlagships(data.flagships);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const filtered =
+  const filteredClients =
     activeCategory === "All"
-      ? clients
-      : clients.filter((c) => c.category === activeCategory);
+      ? SHOWROOM_CLIENTS
+      : SHOWROOM_CLIENTS.filter((c) => c.category === activeCategory);
+
+  // Exclude projects already shown in the Flagship Systems section to avoid duplication
+  const archiveProjects = PROJECTS.filter(
+    (p) => !["AutoShow Dealer OS", "Redeemed & Rising Awards", "Sabela Estates"].includes(p.name),
+  );
+  const visibleArchive =
+    archiveFilter === "ALL"
+      ? archiveProjects
+      : archiveProjects.filter((p) => p.status === archiveFilter);
 
   return (
     <>
-      {/* ROOM 01: DARK — EDITORIAL HEADER & SWIPER 3D COVERFLOW WITH LAPTOP + MOBILE MOCKUPS (Cormorant Garamond) */}
+      {/* ROOM 01: DARK — EDITORIAL HEADER & SWIPER COVERFLOW (Cormorant Garamond + SplitHeadline) */}
       <section className="sl-texture-obsidian relative overflow-hidden pb-20 pt-16 sm:pb-28 sm:pt-24">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.14]">
-          <Image src="/hero/bg-3.webp" alt="" fill sizes="100vw" className="object-cover object-center" />
+        <ParallaxLayer speed={-18} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.14]">
+          <Image src="/hero/bg-3.webp" alt="" fill priority sizes="100vw" className="object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/70 to-ink" />
-        </div>
+        </ParallaxLayer>
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-[clamp(16px,4vw,48px)]">
-          <div className="max-w-[700px]">
+          <div className="max-w-[740px]">
             <span className="font-mono text-[11px] tracking-[0.18em] text-signal">
               CLIENT SHOWROOM · LIVE PRODUCTION BUILDS
             </span>
-            <h1 className="mt-4 font-cormorant text-[clamp(44px,6vw,80px)] font-medium italic leading-[1.01] tracking-[-0.02em] text-bone">
-              <PerspectiveSplitFlip lines={["Real businesses.", "Live systems."]} />
-            </h1>
-            <p className="mt-5 max-w-[50ch] font-sans text-[16px] leading-[1.7] text-bone-dim">
-              Drag or swipe through active South African client platforms — rendered live across desktop and mobile.
+            <SplitHeadline
+              as="h1"
+              immediate
+              text="Real businesses. Live systems."
+              highlightWord="Live"
+              highlightClass="text-amber"
+              className="mt-4 font-cormorant text-[clamp(44px,6vw,80px)] font-medium italic leading-[1.01] tracking-[-0.02em] text-bone"
+            />
+            <p className="mt-5 max-w-[54ch] font-sans text-[16px] leading-[1.7] text-bone-dim">
+              Swipe through live South African client sites, automotive intake pipelines, agency operations tools, and our full engineering roster.
             </p>
           </div>
 
@@ -84,16 +89,16 @@ export function WorkShowroom() {
               loop
               autoplay={{ delay: 4800, disableOnInteraction: true }}
               coverflowEffect={{
-                rotate: 20,
+                rotate: 18,
                 stretch: 0,
-                depth: 150,
-                modifier: 1.1,
+                depth: 140,
+                modifier: 1.05,
                 slideShadows: true,
               }}
               pagination={{ clickable: true }}
               className="sl-swiper-coverflow"
             >
-              {clients.map((client) => (
+              {SHOWROOM_CLIENTS.map((client) => (
                 <SwiperSlide key={client.id} className="!w-[88vw] max-w-[580px]">
                   <div className="group overflow-hidden rounded-[6px] border border-hairline-hover/80 bg-ink-raised shadow-[0_28px_70px_rgba(0,0,0,0.75)]">
                     <DeviceMockupStage
@@ -138,13 +143,13 @@ export function WorkShowroom() {
       {/* TRANSITION 1: DEPTH-OF-FIELD PARALLAX (DARK -> WARM CHALK) */}
       <DepthOfFieldParallaxBridge direction="dark-to-light" />
 
-      {/* ROOM 02: WARM CHALK — FILTERABLE CLIENT ARCHIVE WITH MOCKUPS (Bricolage Grotesque) */}
+      {/* ROOM 02: WARM CHALK — FILTERABLE LIVE CLIENT ARCHIVE (Bricolage Grotesque) */}
       <section className="sl-texture-chalk py-24 sm:py-32">
         <div className="mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-chalk-signal">
-                CURATED ARCHIVE
+                01 / LIVE CLIENT WEBSITES
               </span>
               <h2 className="mt-3 font-bricolage text-[clamp(32px,4.2vw,52px)] font-bold leading-[1.06] tracking-[-0.03em] text-chalk-ink">
                 <ElasticBounceHeading text="Filter by industry." />
@@ -177,17 +182,17 @@ export function WorkShowroom() {
 
           <motion.div layout className="mt-12 grid gap-7 md:grid-cols-2">
             <AnimatePresence mode="popLayout">
-              {filtered.map((client) => (
+              {filteredClients.map((client) => (
                 <motion.div
                   key={client.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.96, y: 16 }}
+                  initial={{ opacity: 0, scale: 0.97, y: 14 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: -12 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, scale: 0.96, y: -10 }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <TiltCard
-                    maxTilt={6}
+                    maxTilt={5}
                     maxGlare={0.1}
                     className="group flex h-full flex-col overflow-hidden rounded-[6px] border border-chalk-hairline bg-chalk-surface shadow-[0_18px_40px_rgba(17,16,14,0.09)]"
                   >
@@ -220,22 +225,17 @@ export function WorkShowroom() {
                           </li>
                         ))}
                       </ul>
-                      <div className="mt-6 flex items-center justify-between border-t border-chalk-hairline pt-5">
+                      <div className="mt-6 flex items-center justify-between border-t border-chalk-hairline pt-4">
+                        <span className="font-mono text-[11px] text-chalk-muted">{client.urlLabel}</span>
                         <a
                           href={client.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 font-mono text-[11.5px] font-semibold tracking-[0.12em] text-chalk-ink transition-colors hover:text-chalk-signal"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-chalk-ink transition-colors hover:text-chalk-signal"
                         >
-                          VISIT LIVE SITE
+                          VISIT SITE
                           <ArrowUpRight className="h-4 w-4" />
                         </a>
-                        <Link
-                          href="/start-a-build"
-                          className="font-mono text-[11px] font-medium tracking-[0.1em] text-chalk-signal hover:underline"
-                        >
-                          BUILD SIMILAR →
-                        </Link>
                       </div>
                     </div>
                   </TiltCard>
@@ -246,76 +246,349 @@ export function WorkShowroom() {
         </div>
       </section>
 
-      {/* TRANSITION 2: 3D HONEYCOMB HEX-TILE LIFT (WARM CHALK -> DEEP OBSIDIAN) */}
+      {/* TRANSITION 2: HONEYCOMB HEX LIFT (WARM CHALK -> DEEP OBSIDIAN) */}
       <HoneycombHexLiftBridge direction="light-to-dark" />
 
-      {/* ROOM 03: DEEP DARK — FLAGSHIP CASE OUTCOMES (Space Grotesk + Atmospheric Backdrop) */}
+      {/* ROOM 03: DEEP DARK — FLAGSHIP SYSTEMS, HARVEY ROAD, JOURNEY VISUALIZER & LECTURE SYSTEM (Syne + GSAP Parallax) */}
       <section className="sl-texture-obsidian relative overflow-hidden py-24 sm:py-32">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.1]">
-          <Image src="/hero/dragon.webp" alt="" fill sizes="100vw" className="object-cover object-center" />
-          <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/80 to-ink" />
-        </div>
+        <ParallaxLayer speed={-16} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.1]">
+          <Image src="/hero/bg-2.webp" alt="" fill loading="lazy" sizes="100vw" className="object-cover object-center" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/75 to-ink" />
+        </ParallaxLayer>
 
         <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
-          <span className="font-mono text-[11px] tracking-[0.18em] text-amber">
-            FLAGSHIP PLATFORMS
-          </span>
-          <h2 className="mt-3 font-space text-[clamp(30px,4vw,48px)] font-bold leading-[1.08] tracking-[-0.025em] text-bone">
-            <CinematicMaskLine lines={["Systems built to run real operations."]} />
-          </h2>
+          <div className="max-w-[700px]">
+            <span className="font-mono text-[11px] tracking-[0.18em] text-amber">
+              02 / FLAGSHIP SYSTEMS & AUTOMATION BUILDS
+            </span>
+            <SplitHeadline
+              as="h2"
+              text="Custom platforms, intake engines, and agency tools."
+              highlightWord="intake"
+              highlightClass="text-signal"
+              className="mt-3 font-syne text-[clamp(30px,4.2vw,52px)] font-bold leading-[1.08] tracking-[-0.025em] text-bone"
+            />
+          </div>
 
+          {/* Original 3 Flagships (AutoShow Dealer OS, Redeemed & Rising, Sabela Estates) */}
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {flagships.map((item) => (
-              <div
+            {FLAGSHIP_OUTCOMES.map((item) => (
+              <article
                 key={item.id}
                 className="flex flex-col justify-between rounded-[6px] border border-hairline bg-ink-raised/92 p-7 shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.16em]">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] tracking-[0.14em]">
                     <span className="text-grey">{item.tag}</span>
-                    <span style={{ color: item.tone }}>{item.status}</span>
+                    <span className="font-semibold" style={{ color: item.tone }}>
+                      ● {item.status}
+                    </span>
                   </div>
-                  <h3 className="mt-4 font-space text-[24px] font-bold leading-tight text-bone">
+                  <h3 className="mt-4 font-syne text-[24px] font-bold leading-tight text-bone">
                     {item.name}
                   </h3>
-                  <p className="mt-4 font-sans text-[14.5px] leading-[1.7] text-bone-dim">
+                  <p className="mt-3 font-sans text-[14.5px] leading-[1.7] text-bone-dim">
                     {item.challenge}
                   </p>
-                  <p className="mt-4 border-t border-hairline pt-4 font-sans text-[14.5px] leading-[1.7] text-bone-bright">
+                  <p className="mt-3 border-l-2 border-amber/50 pl-3.5 font-sans text-[14px] leading-[1.65] text-bone-bright">
                     {item.outcome}
                   </p>
                 </div>
                 {item.href && (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-signal hover:underline"
-                  >
-                    {item.cta || 'OPEN LIVE SITE'}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
+                  <div className="mt-6 border-t border-hairline pt-4">
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-amber hover:text-bone"
+                    >
+                      {item.cta || "OPEN LIVE"}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </div>
                 )}
-              </div>
+              </article>
             ))}
           </div>
 
-          <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-[6px] border border-hairline-hover bg-ink-raised/92 p-8 sm:flex-row sm:items-center sm:p-10">
-            <div>
-              <h3 className="font-space text-[clamp(24px,3vw,34px)] font-bold text-bone">
-                Ready to put your business on this wall?
-              </h3>
-              <p className="mt-2 font-sans text-[15px] text-bone-dim">
-                Toggle the exact features you need and get a live ZAR estimate and timeline in two minutes.
-              </p>
+          {/* HARVEY ROAD AUTO DEALER INTAKE SYSTEM (distinct from AutoShow Dealer OS) */}
+          <article
+            id="harvey-road"
+            className="mt-8 rounded-[6px] border border-signal/35 bg-ink-raised/95 p-7 shadow-[0_24px_60px_rgba(0,0,0,0.55)] sm:p-9"
+          >
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <div className="flex flex-wrap items-center gap-3 font-mono text-[10.5px] tracking-[0.16em]">
+                  <span className="text-signal">{HARVEY_ROAD_BUILD.tag}</span>
+                  <span className="rounded-full border border-amber/40 bg-amber/10 px-2.5 py-0.5 text-amber">
+                    {HARVEY_ROAD_BUILD.status}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-syne text-[clamp(24px,3vw,34px)] font-bold leading-tight text-bone">
+                  {HARVEY_ROAD_BUILD.name}
+                </h3>
+                <p className="mt-3 font-sans text-[15px] leading-[1.72] text-bone-dim">
+                  {HARVEY_ROAD_BUILD.problem}
+                </p>
+                <p className="mt-3 font-sans text-[14.5px] leading-[1.72] text-bone-bright">
+                  {HARVEY_ROAD_BUILD.solution}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3 font-mono text-[11.5px]">
+                  <span className="rounded-[2px] border border-emerald/40 bg-emerald/10 px-3 py-1.5 font-semibold text-emerald">
+                    {HARVEY_ROAD_BUILD.result}
+                  </span>
+                  <span className="rounded-[2px] border border-hairline bg-ink px-3 py-1.5 text-bone-bright">
+                    {HARVEY_ROAD_BUILD.pricingAnchor}
+                  </span>
+                </div>
+              </div>
+
+              {/* Diagrammatic 6-step pipeline visual */}
+              <div className="rounded-[6px] border border-hairline bg-ink/85 p-5 lg:col-span-5">
+                <div className="mb-4 flex items-center gap-2 font-mono text-[10.5px] tracking-[0.16em] text-amber">
+                  <Workflow className="h-4 w-4" />
+                  10-AGENT LEAD-TO-REVIEW PIPELINE
+                </div>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {HARVEY_ROAD_BUILD.pipeline.map((step, i) => (
+                    <div
+                      key={step}
+                      className="flex items-center gap-2 rounded-[4px] border border-hairline bg-ink-raised px-3 py-2.5"
+                    >
+                      <span className="font-mono text-[10px] font-semibold text-signal">0{i + 1}</span>
+                      <span className="font-sans text-[12.5px] font-medium text-bone-bright">{step}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-            <Link
-              href="/start-a-build"
-              className="sl-submit inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-[2px] bg-signal px-7 py-3.5 font-mono text-[12px] font-semibold tracking-[0.12em] text-ink"
-            >
-              CONFIGURE YOUR BUILD
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
+          </article>
+
+          {/* JOURNEY VISUALIZER (public showcase linking to /portal & /login, zero private client data) */}
+          <article
+            id="journey-visualizer"
+            className="mt-8 rounded-[6px] border border-hairline-hover bg-ink-raised/95 p-7 sm:p-9"
+          >
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <span className="font-mono text-[10.5px] tracking-[0.16em] text-emerald">
+                  {JOURNEY_VISUALIZER_SHOWCASE.tag}
+                </span>
+                <h3 className="mt-2 font-syne text-[clamp(24px,3vw,34px)] font-bold text-bone">
+                  {JOURNEY_VISUALIZER_SHOWCASE.name}
+                </h3>
+                <p className="mt-2.5 max-w-[64ch] font-sans text-[15px] leading-[1.7] text-bone-dim">
+                  {JOURNEY_VISUALIZER_SHOWCASE.summary}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/portal"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] bg-emerald px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-ink transition-opacity hover:opacity-90"
+                >
+                  OPEN CLIENT PORTAL
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/login"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-hairline-hover px-5 py-2.5 font-mono text-[11px] tracking-[0.12em] text-bone-bright hover:border-bone hover:text-bone"
+                >
+                  <Lock className="h-3.5 w-3.5" />
+                  CLIENT SIGN IN
+                </Link>
+              </div>
+            </div>
+
+            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+              {JOURNEY_VISUALIZER_SHOWCASE.stages.map((st, idx) => (
+                <div
+                  key={st.step}
+                  className="relative rounded-[4px] border border-hairline bg-ink/85 p-4"
+                >
+                  <div className="flex items-center justify-between font-mono text-[10px] text-emerald">
+                    <span>STAGE {st.step}</span>
+                    {idx < JOURNEY_VISUALIZER_SHOWCASE.stages.length - 1 && (
+                      <ArrowRight className="hidden h-3 w-3 text-grey lg:block" />
+                    )}
+                  </div>
+                  <div className="mt-2 font-syne text-[16px] font-bold text-bone">{st.name}</div>
+                  <div className="mt-1 font-mono text-[10.5px] text-amber">{st.owner}</div>
+                  <div className="mt-2 font-sans text-[12px] text-bone-dim">{st.signal}</div>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          {/* DUMMY-PROOF LECTURE & INFO VIDEO SYSTEM */}
+          <article
+            id="lecture-system"
+            className="mt-8 rounded-[6px] border border-hairline bg-ink-raised/92 p-7 sm:p-9"
+          >
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <span className="inline-flex items-center gap-2 font-mono text-[10.5px] tracking-[0.16em] text-amber">
+                  <PlayCircle className="h-3.5 w-3.5" />
+                  {LECTURE_VIDEO_SYSTEM.tag}
+                </span>
+                <h3 className="mt-2 font-syne text-[clamp(24px,3vw,34px)] font-bold text-bone">
+                  {LECTURE_VIDEO_SYSTEM.name}
+                </h3>
+                <p className="mt-2.5 max-w-[66ch] font-sans text-[15px] leading-[1.7] text-bone-dim">
+                  {LECTURE_VIDEO_SYSTEM.summary}
+                </p>
+              </div>
+              <Link
+                href="/start-a-build"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-amber/50 bg-amber/10 px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-amber hover:bg-amber hover:text-ink"
+              >
+                BOOK A LIVE DEMO
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            {/* Tech Evolution Path */}
+            <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-[11px]">
+              {LECTURE_VIDEO_SYSTEM.evolution.map((stage, i) => (
+                <span key={stage} className="inline-flex items-center gap-2">
+                  <span
+                    className={[
+                      "rounded-full border px-3 py-1",
+                      i === LECTURE_VIDEO_SYSTEM.evolution.length - 1
+                        ? "border-signal bg-signal/15 font-semibold text-signal"
+                        : "border-hairline bg-ink text-bone-bright",
+                    ].join(" ")}
+                  >
+                    {stage}
+                  </span>
+                  {i < LECTURE_VIDEO_SYSTEM.evolution.length - 1 && (
+                    <ArrowRight className="h-3.5 w-3.5 text-grey" />
+                  )}
+                </span>
+              ))}
+            </div>
+
+            {/* 6-Slide Storyboard Grid */}
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+              {LECTURE_VIDEO_SYSTEM.storyboard.map((s) => (
+                <div key={s.slide} className="rounded-[4px] border border-hairline bg-ink/80 p-3.5">
+                  <div className="font-mono text-[10px] text-amber">SLIDE {s.slide}</div>
+                  <div className="mt-1 font-syne text-[15px] font-bold text-bone">{s.title}</div>
+                  <p className="mt-1.5 font-sans text-[12px] leading-[1.55] text-bone-dim">{s.detail}</p>
+                </div>
+              ))}
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* TRANSITION 3: ATMOSPHERIC DISSOLVE (DEEP OBSIDIAN -> WARM CHALK) */}
+      <AtmosphericDissolveBridge direction="dark-to-light" />
+
+      {/* ROOM 04: WARM CHALK — FULL ENGINEERING & R&D ARCHIVE (Space Grotesk + Status Filters) */}
+      <section className="sl-texture-chalk py-24 sm:py-32">
+        <div className="mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-chalk-signal">
+                03 / ENGINEERING & PRODUCT ROSTER
+              </span>
+              <h2 className="mt-3 font-space text-[clamp(30px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.025em] text-chalk-ink">
+                <WordLiftReveal text="Apps, internal tools & R&D builds." highlightWord="R&D" />
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter archive by status">
+              {FILTERS.map((st) => {
+                const active = archiveFilter === st;
+                return (
+                  <button
+                    key={st}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setArchiveFilter(st)}
+                    className={[
+                      "min-h-[40px] rounded-full px-4 py-1.5 font-mono text-[10.5px] tracking-[0.12em] transition-colors",
+                      active
+                        ? "bg-chalk-ink font-semibold text-chalk"
+                        : "border border-chalk-hairline bg-chalk-surface text-chalk-muted hover:border-chalk-ink hover:text-chalk-ink",
+                    ].join(" ")}
+                  >
+                    {st}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {visibleArchive.map((proj) => (
+              <article
+                key={proj.name}
+                className="flex flex-col justify-between overflow-hidden rounded-[6px] border border-chalk-hairline bg-chalk-surface shadow-[0_12px_28px_rgba(17,16,14,0.06)]"
+              >
+                {proj.image ? (
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-chalk-hairline bg-ink">
+                    <Image
+                      src={proj.image}
+                      alt={proj.name}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 400px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between border-b border-chalk-hairline bg-chalk px-5 py-3.5">
+                    <span className="font-mono text-[10px] tracking-[0.14em] text-chalk-muted">
+                      {proj.kind.toUpperCase()}
+                    </span>
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: TONE[proj.status] }}
+                    />
+                  </div>
+                )}
+
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] tracking-[0.14em]">
+                    <span className="text-chalk-muted">{proj.kind.toUpperCase()}</span>
+                    <span className="font-semibold" style={{ color: TONE[proj.status] }}>
+                      {proj.status}
+                    </span>
+                  </div>
+                  <h3 className="mt-2.5 font-space text-[22px] font-bold leading-tight text-chalk-ink">
+                    {proj.name}
+                  </h3>
+                  <p className="mt-2.5 flex-1 font-sans text-[14px] leading-[1.68] text-chalk-muted">
+                    {proj.summary}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {proj.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-[2px] border border-chalk-hairline bg-chalk px-2.5 py-0.5 font-mono text-[10px] text-chalk-ink"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  {proj.href && (
+                    <div className="mt-5 border-t border-chalk-hairline pt-3.5">
+                      <a
+                        href={proj.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.1em] text-chalk-signal hover:underline"
+                      >
+                        {proj.hrefLabel || "OPEN LIVE"}
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
