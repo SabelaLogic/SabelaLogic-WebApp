@@ -11,7 +11,7 @@ import { usePathname } from "next/navigation";
 const GLIDE = 0.16; // ease-out follow for velocity (inertia)
 const SETTLE = 0.12; // ease-out return for scrubbed offsets
 
-type Kind = "glide" | "scrub" | "parallax" | "mirror" | "stagger" | "kinetic" | "drift";
+type Kind = "glide" | "scrub" | "parallax" | "mirror" | "stagger";
 
 interface Item {
   el: HTMLElement;
@@ -40,29 +40,6 @@ export function WeightedMotion() {
 
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     const amp = coarse ? 1.25 : 1; // slightly stronger response on touch screens
-
-    // Mark headings and intro copy for kinetic / velocity response without
-    // changing their markup: attributes only, so React never re-renders them.
-    const marked: HTMLElement[] = [];
-    const mark = (el: Element | null, kind: Kind) => {
-      if (el instanceof HTMLElement && !el.hasAttribute("data-wm")) {
-        el.setAttribute("data-wm", kind);
-        marked.push(el);
-      }
-    };
-    main.querySelectorAll("section").forEach((section, idx) => {
-      const h = section.querySelector("h1, h2");
-      mark(h, "kinetic");
-      if (h) {
-        let n = h.nextElementSibling;
-        let hops = 0;
-        while (n && n.tagName !== "P" && hops < 3) {
-          n = n.nextElementSibling;
-          hops++;
-        }
-        if (n && n.tagName === "P") mark(n, "drift");
-      }
-    });
 
     const items: Item[] = [];
     const hosts = new Set<HTMLElement>();
@@ -166,26 +143,6 @@ export function WeightedMotion() {
             const dir = it.i % 2 === 0 ? 1 : -1;
             const x = vN * (coarse ? 110 : 70) * amp * dir * (1 + it.i * 0.08);
             write(it, `${x.toFixed(2)}px 0`);
-            break;
-          }
-          case "kinetic": {
-            const target = vN;
-            it.cur += (target - it.cur) * kS * 1.4;
-            if (Math.abs(target - it.cur) < 0.002) it.cur = target;
-            else moving = true;
-            const x = it.cur * (coarse ? 36 : 16) * amp;
-            const sk = it.cur * (coarse ? -5.5 : -3.2) * amp;
-            write(it, it.cur === 0 ? "" : `${x.toFixed(2)}px 0|${sk.toFixed(2)}deg`);
-            break;
-          }
-          case "drift": {
-            const target = vN;
-            it.cur += (target - it.cur) * kS;
-            if (Math.abs(target - it.cur) < 0.002) it.cur = target;
-            else moving = true;
-            const yy = it.cur * (coarse ? -18 : -10) * amp;
-            const x = it.cur * (coarse ? -14 : -6) * amp;
-            write(it, it.cur === 0 ? "" : `${x.toFixed(2)}px ${yy.toFixed(2)}px`);
             break;
           }
           case "scrub": {
@@ -302,7 +259,6 @@ export function WeightedMotion() {
         it.el.style.rotate = "";
         it.el.style.scale = "";
       });
-      marked.forEach((el) => el.removeAttribute("data-wm"));
     };
   }, [pathname]);
 

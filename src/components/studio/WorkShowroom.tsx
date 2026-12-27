@@ -45,6 +45,7 @@ import {
   HoneycombHexLiftBridge,
 } from "@/components/transitions/SiloBridges";
 import { ScrollDriftField } from "@/components/studio/ScrollDriftField";
+import { DeferredMount } from "@/components/studio/DeferredMount";
 
 const CATEGORIES: WorkCategory[] = ["All", "Finance", "Beauty & Salon", "IT & Retail"];
 
@@ -71,7 +72,11 @@ export function WorkShowroom() {
       {/* SILO 01: DARK — WORK HERO & SWIPER COVERFLOW (Instrument Serif + MagneticLettersHeading + Cobalt/Amber) */}
       <section className="sl-texture-obsidian relative overflow-hidden pb-20 pt-16 sm:pb-28 sm:pt-24">
         <ParallaxLayer speed={-20} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.14]">
-          <Image src="/hero/bg-3.webp" alt="" fill priority sizes="100vw" className="object-cover object-center" />
+          <picture>
+            <source media="(max-width: 640px)" srcSet="/hero/bg-3-mobile.avif" type="image/avif" />
+            <source media="(max-width: 640px)" srcSet="/hero/bg-3-mobile.webp" type="image/webp" />
+            <img src="/hero/bg-3.webp" alt="" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover object-center" />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/70 to-ink" />
         </ParallaxLayer>
         <ParallaxLayer
@@ -290,7 +295,7 @@ export function WorkShowroom() {
       {/* SILO 03: DEEP OBSIDIAN — FLAGSHIP SYSTEMS (Chakra Petch + ScrambleDecodeHeading + Emerald) */}
       <section id="flagship-systems" className="relative overflow-hidden bg-[#04070d] py-28 sm:py-40">
         <ScrollDriftField variant="scrub-columns" tone="dark" />
-        <NocturneForestCanvas />
+        <DeferredMount whenNearOnly rootMargin="900px 0px"><NocturneForestCanvas /></DeferredMount>
         <ParallaxLayer
           speed={28}
           className="pointer-events-none absolute right-6 top-10 select-none font-chakra text-[170px] font-semibold leading-none text-emerald/[0.06] sm:text-[240px]"
@@ -620,7 +625,7 @@ export function WorkShowroom() {
       {/* SILO 04: WARM CHALK — ENGINEERING ROSTER (Archivo Black + OutlineToFillHeading + Deep Indigo + Physics Chips) */}
       <section id="product-builds" className="sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
         <ScrollDriftField variant="parallax-blocks" tone="light" />
-        <WeightlessDriftLayer />
+        <DeferredMount whenNearOnly rootMargin="900px 0px"><WeightlessDriftLayer /></DeferredMount>
         <ParallaxLayer speed={-16} className="pointer-events-none absolute -inset-y-14 inset-x-0 opacity-[0.06]">
           <div className="h-full w-full bg-[radial-gradient(#4338ca_1px,transparent_1px)] [background-size:26px_26px]" />
         </ParallaxLayer>

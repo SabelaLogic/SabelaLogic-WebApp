@@ -9,10 +9,13 @@ export function DeferredMount({
   children,
   idleTimeout = 2500,
   rootMargin = "700px 0px",
+  whenNearOnly = false,
 }: {
   children: React.ReactNode;
   idleTimeout?: number;
   rootMargin?: string;
+  /** Mount only when the wrapper approaches the viewport (skip the idle fallback). */
+  whenNearOnly?: boolean;
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [ready, setReady] = useState(false);
@@ -34,10 +37,13 @@ export function DeferredMount({
       if (w.requestIdleCallback) idleId = w.requestIdleCallback(show, { timeout: idleTimeout });
       else timerId = window.setTimeout(show, Math.min(idleTimeout, 1200));
     };
-    if (document.readyState === "complete") scheduleIdle();
-    else window.addEventListener("load", scheduleIdle, { once: true });
+    if (!whenNearOnly) {
+      if (document.readyState === "complete") scheduleIdle();
+      else window.addEventListener("load", scheduleIdle, { once: true });
+    }
 
     let io: IntersectionObserver | undefined;
+    if (whenNearOnly && !("IntersectionObserver" in window)) show();
     if (ref.current && "IntersectionObserver" in window) {
       io = new IntersectionObserver(
         (entries) => {
@@ -55,7 +61,7 @@ export function DeferredMount({
       if (timerId !== undefined) window.clearTimeout(timerId);
       io?.disconnect();
     };
-  }, [ready, idleTimeout, rootMargin]);
+  }, [ready, idleTimeout, rootMargin, whenNearOnly]);
 
   return (
     <div ref={ref} className="pointer-events-none absolute inset-0" aria-hidden={ready ? undefined : true}>
