@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { Nav } from "@/components/marketing/Nav";
@@ -140,6 +141,36 @@ export default function ServicesPage() {
         </section>
 
 
+        <section id="branded-games-service" className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(36px,4.5vw,56px)]">
+          <div className="mx-auto flex max-w-[1000px] flex-col justify-between gap-6 rounded-[6px] border border-hairline bg-ink-raised p-6 sm:flex-row sm:items-center sm:p-8">
+            <div className="max-w-[60ch]">
+              <span className="font-mono text-[10.5px] tracking-[0.18em] text-amber">BRANDED GAMES FOR BUSINESSES</span>
+              <h2 className="mt-2 font-display text-[clamp(20px,2.5vw,26px)] font-semibold tracking-[-0.01em] text-bone">
+                Brand Blast: turn your products &amp; promos into a playable game
+              </h2>
+              <p className="mt-2 text-[13px] leading-[1.7] text-bone-dim">
+                Custom mobile and browser games for shops, dealerships, and local campaigns — built to share on WhatsApp and drive repeat visits.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 font-mono text-[11px] font-semibold tracking-[0.1em]">
+              <a
+                href="https://brand-blast.pages.dev"
+                target="_blank"
+                rel="noopener"
+                className="inline-flex min-h-[42px] items-center rounded-[3px] bg-signal px-4 py-2 text-ink hover:opacity-90"
+              >
+                EXPLORE BRAND BLAST →
+              </a>
+              <Link
+                href="/work#branded-games"
+                className="inline-flex min-h-[42px] items-center rounded-[3px] border border-hairline px-4 py-2 text-bone hover:border-signal"
+              >
+                SEE GAMES
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section id="digital-products" className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(40px,5vw,64px)]">
           <div className="mx-auto max-w-[1000px]">
             <h2 className="mb-3 font-display text-[clamp(20px,2.6vw,26px)] font-semibold tracking-[-0.01em]">
@@ -152,7 +183,7 @@ export default function ServicesPage() {
               </a>
               .
             </p>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-px border border-hairline bg-hairline">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-px border border-hairline bg-hairline">
               {GUMROAD_PRODUCTS.map((product) => (
                 <a
                   key={product.slug}
@@ -161,10 +192,25 @@ export default function ServicesPage() {
                   rel="noopener"
                   className="sl-card-hover flex flex-col gap-3 bg-ink px-5 py-6"
                 >
-                  <span className="text-[10.5px] tracking-[0.16em] text-signal">{product.group.toUpperCase()}</span>
-                  <span className="font-display text-[18px] font-semibold leading-[1.25]">{product.title}</span>
-                  <span className="text-[12.5px] leading-[1.7] text-bone-dim">{product.summary}</span>
-                  <span className="mt-auto text-[12px] text-signal">View on Gumroad →</span>
+                  {product.image && (
+                    <div className="relative mb-1 aspect-[16/9] w-full overflow-hidden rounded-[4px] border border-hairline bg-ink-raised">
+                      <Image
+                        src={product.image}
+                        alt={product.title}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 768px) 100vw, 320px"
+                        className="object-contain bg-[#0c0e14]"
+                      />
+                    </div>
+                  )}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10.5px] tracking-[0.16em] text-signal">{product.group.toUpperCase()}</span>
+                    <span className="font-mono text-[11px] font-semibold text-amber">{product.price}</span>
+                  </div>
+                  <span className="font-display text-[17px] font-semibold leading-[1.28]">{product.title}</span>
+                  <span className="text-[12.5px] leading-[1.68] text-bone-dim">{product.summary}</span>
+                  <span className="mt-auto pt-1 text-[12px] text-signal">View on Gumroad →</span>
                 </a>
               ))}
             </div>

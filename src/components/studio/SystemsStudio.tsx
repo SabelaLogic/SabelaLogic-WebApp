@@ -18,8 +18,10 @@ import {
   ROI_PROOF_ROWS,
   SWIPE_VERTICALS,
   type AgentPhase,
+  SYSTEM_PRODUCT_BUILDS,
 } from "@/lib/data/portfolio-builds";
 import dynamic from "next/dynamic";
+const DepthCorridorCanvas = dynamic(() => import("@/components/studio/LuminousDepthStage").then((m) => m.DepthCorridorCanvas), { ssr: false });
 import { TiltCard } from "@/components/studio/TiltCard";
 import {
   ScrambleDecodeHeading,
@@ -451,6 +453,70 @@ export function SystemsStudio() {
 
       {/* TRANSITION 4: ATMOSPHERIC DISSOLVE (WARM CHALK -> DEEP OBSIDIAN) */}
       <AtmosphericDissolveBridge direction="light-to-dark" />
+
+      {/* SILO 04B: DEEP OBSIDIAN — LIVE PRODUCTS & OPERATIONAL APPS (Scroll-driven 3D wireframe depth corridor) */}
+      <section id="product-suite" className="sl-texture-obsidian relative overflow-hidden border-b border-hairline py-24 sm:py-32">
+        <DepthCorridorCanvas />
+        <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-[680px]">
+              <span className="inline-block font-mono text-[11px] tracking-[0.2em] text-signal">
+                [ 04B · LIVE PRODUCTS &amp; OPERATIONAL APPS ]
+              </span>
+              <h2 className="mt-3 font-space text-[clamp(30px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.025em] text-bone">
+                Tools built in-house for <span className="text-amber">drivers, teams &amp; studios.</span>
+              </h2>
+            </div>
+            <Link href="/work#product-builds" className="font-mono text-[11px] tracking-[0.14em] text-bone-dim hover:text-signal">
+              SEE ALL BUILDS →
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {SYSTEM_PRODUCT_BUILDS.map((item) => (
+              <div key={item.id} className="sl-glow-card">
+                <article className="sl-glow-card-inner flex flex-col overflow-hidden">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-hairline bg-ink">
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 380px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.14em]">
+                      <span className="text-grey">{item.category}</span>
+                      <span className={item.status === "LIVE" ? "font-semibold text-signal" : "text-amber"}>
+                        {item.status}
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-space text-[20px] font-bold text-bone">{item.name}</h3>
+                    <p className="mt-2 flex-1 font-sans text-[13.5px] leading-[1.65] text-bone-dim">
+                      {item.summary}
+                    </p>
+                    {item.href && (
+                      <div className="mt-4 border-t border-hairline pt-3">
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.1em] text-signal hover:underline"
+                        >
+                          {item.hrefLabel || "OPEN LIVE"}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+                    )}
+                  </div>
+                </article>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* SILO 05: DEEP OBSIDIAN — HOW I WORK & BUILD SCOPES (Space Grotesk + MagneticLettersHeading + Warm Gold) */}
       <section className="sl-texture-obsidian relative overflow-hidden border-b border-hairline py-24 sm:py-32">

@@ -530,3 +530,130 @@ export const HOW_I_WORK_STEPS: HowIWorkStep[] = [
     detail: "Activate 5-star Google review loops and 60-day 'Welcome back' campaigns. You pay for recovered revenue, not software.",
   },
 ];
+
+export interface BrandedGameItem {
+  id: string;
+  name: string;
+  badge: string;
+  status: "LIVE SERVICE" | "LIVE" | "CLIENT BUILD";
+  summary: string;
+  image: string;
+  href?: string;
+  hrefLabel?: string;
+  href2?: string;
+  href2Label?: string;
+  featured?: boolean;
+}
+
+export const BRANDED_GAMES: BrandedGameItem[] = [
+  {
+    id: "brand-blast",
+    name: "Brand Blast",
+    badge: "BRANDED GAMES FOR BUSINESSES",
+    status: "LIVE SERVICE",
+    summary:
+      "Turn your business, products, and promotions into a custom playable game customers share on their phones.",
+    image: "/builds/brand-blast.webp",
+    href: "https://brand-blast.pages.dev",
+    hrefLabel: "Explore Brand Blast",
+    href2: "https://demos.spaza-shelf-sort.pages.dev/?theme=demo-bloemcoffee",
+    href2Label: "Try Coffee Shop Edition",
+    featured: true,
+  },
+  {
+    id: "spaza-shelf-sort",
+    name: "Spaza Shelf Sort",
+    badge: "TOWNSHIP PUZZLE GAME",
+    status: "LIVE",
+    summary:
+      "Fast shelf-sorting puzzle inspired by South African spaza shops, playable straight in the browser or on mobile.",
+    image: "/builds/spaza-shelf-sort.webp",
+    href: "https://spaza-shelf-sort.pages.dev",
+    hrefLabel: "Play in Browser",
+    href2: "https://sabelalogic.itch.io/spaza-shelf-sort",
+    href2Label: "View on itch.io",
+  },
+  {
+    id: "showroom-shuffle",
+    name: "Showroom Shuffle",
+    badge: "CAR DEALER GAME",
+    status: "LIVE",
+    summary:
+      "Playable car-dealership sorting game built to keep showroom visitors engaged and prompt test-drive bookings.",
+    image: "/builds/showroom-shuffle.webp",
+    href: "https://showroom-shuffle.pages.dev",
+    hrefLabel: "Play Live",
+  },
+  {
+    id: "mag-rack-rush",
+    name: "Mag Rack Rush",
+    badge: "BLOEMFONTEIN MAG REPAIRS",
+    status: "CLIENT BUILD",
+    summary:
+      "Custom wheel-and-rim sorting game built for Bloemfontein Mag Repairs as a companion to their customer loyalty app.",
+    image: "/builds/mag-rack-rush.webp",
+  },
+];
+
+export interface SystemProductBuild {
+  id: string;
+  name: string;
+  category: string;
+  status: "LIVE" | "SHIPPING" | "R&D";
+  summary: string;
+  image: string;
+  href?: string;
+  hrefLabel?: string;
+}
+
+export const SYSTEM_PRODUCT_BUILDS: SystemProductBuild[] = [
+  {
+    id: "shiftsmart",
+    name: "ShiftSmart",
+    category: "E-HAILING DRIVER EARNINGS",
+    status: "LIVE",
+    summary:
+      "Helps Bolt and e-hailing drivers map which hours and areas pay best and spot dead zones to avoid.",
+    image: "/builds/shiftsmart.webp",
+    href: "https://shiftsmart.sabelalogic.workers.dev",
+    hrefLabel: "Open ShiftSmart",
+  },
+  {
+    id: "llm-council",
+    name: "LLM Council",
+    category: "MULTI-MODEL DECISION TOOL",
+    status: "LIVE",
+    summary:
+      "Stress-tests business and product ideas across five independent perspectives, peer-ranked into one verdict.",
+    image: "/builds/llm-council.webp",
+    href: "https://llm-council.sabelalogic.workers.dev",
+    hrefLabel: "Open LLM Council",
+  },
+  {
+    id: "sabela-flow",
+    name: "Sabela Flow",
+    category: "LOCAL SERVICE FRONT OFFICE",
+    status: "SHIPPING",
+    summary:
+      "AI front office for local service businesses, guiding enquiries from first message and quote to final payment.",
+    image: "/builds/sabela-flow.webp",
+  },
+  {
+    id: "sabela-studio",
+    name: "Sabela Studio",
+    category: "CLIENT ROOMS & APPROVALS",
+    status: "SHIPPING",
+    summary:
+      "Private client rooms for African freelancers and studios with monthly request credits and one-tap approvals in rand.",
+    image: "/builds/sabela-studio.webp",
+  },
+  {
+    id: "skillgate",
+    name: "SkillGate",
+    category: "AGENT QUALITY GATE",
+    status: "R&D",
+    summary:
+      "Structured security and quality review gate for AI agent skills before they reach production.",
+    image: "/builds/skillgate.webp",
+  },
+];

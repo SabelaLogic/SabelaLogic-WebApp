@@ -17,6 +17,7 @@ import {
 } from "@/lib/data/studio-catalog";
 import { FILTERS, PROJECTS, TONE } from "@/lib/data/projects";
 import {
+  BRANDED_GAMES,
   HARVEY_ROAD_BUILD,
   JOURNEY_VISUALIZER_SHOWCASE,
   LECTURE_VIDEO_SYSTEM,
@@ -34,6 +35,9 @@ import {
 import dynamic from "next/dynamic";
 import { ImageWarpFrame } from "@/components/studio/SiloEffects";
 const PhysicsChipsStage = dynamic(() => import("@/components/studio/SiloEffects").then((m) => m.PhysicsChipsStage), { ssr: false });
+const NocturneForestCanvas = dynamic(() => import("@/components/studio/LuminousDepthStage").then((m) => m.NocturneForestCanvas), { ssr: false });
+const WeightlessDriftLayer = dynamic(() => import("@/components/studio/LuminousDepthStage").then((m) => m.WeightlessDriftLayer), { ssr: false });
+const InteractiveDriveArena = dynamic(() => import("@/components/studio/InteractiveDriveArena").then((m) => m.InteractiveDriveArena), { ssr: false });
 import {
   AtmosphericDissolveBridge,
   DepthOfFieldParallaxBridge,
@@ -283,6 +287,7 @@ export function WorkShowroom() {
 
       {/* SILO 03: DEEP OBSIDIAN — FLAGSHIP SYSTEMS (Chakra Petch + ScrambleDecodeHeading + Emerald) */}
       <section className="sl-texture-obsidian relative overflow-hidden py-24 sm:py-32">
+        <NocturneForestCanvas />
         <ParallaxLayer speed={-22} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.1]">
           <Image src="/hero/bg-2.webp" alt="" fill loading="lazy" sizes="100vw" className="object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/75 to-ink" />
@@ -519,11 +524,104 @@ export function WorkShowroom() {
         </div>
       </section>
 
+
+      {/* SILO 03B: DEEP OBSIDIAN — BRANDED GAMES & INTERACTIVE PLAYGROUND */}
+      <section id="branded-games" className="sl-texture-obsidian relative overflow-hidden border-t border-hairline py-24 sm:py-32">
+        <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-[700px]">
+              <span className="inline-block font-mono text-[11px] tracking-[0.2em] text-amber">
+                [ 02B · BRANDED GAMES FOR BUSINESSES ]
+              </span>
+              <h2 className="mt-3 font-syne text-[clamp(30px,4.2vw,52px)] font-extrabold leading-[1.05] tracking-[-0.02em] text-bone">
+                Playable games built for <span className="text-signal">real brands.</span>
+              </h2>
+              <p className="mt-3 max-w-[58ch] font-sans text-[15px] leading-[1.7] text-bone-dim">
+                Custom mobile and browser games that turn promos, showrooms, and loyalty rewards into something customers play and share.
+              </p>
+            </div>
+            <Link
+              href="/start-a-build"
+              className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-[3px] border border-signal bg-signal/12 px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-bone transition-colors hover:bg-signal hover:text-ink md:self-end"
+            >
+              COMMISSION A BRANDED GAME
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {BRANDED_GAMES.map((game) => (
+              <div key={game.id} className="sl-glow-card">
+                <article className="sl-glow-card-inner flex flex-col overflow-hidden">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-hairline bg-ink">
+                    <Image
+                      src={game.image}
+                      alt={game.name}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 560px"
+                      className="object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                    />
+                    <span className="absolute left-3 top-3 rounded-full border border-hairline bg-ink/85 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-amber backdrop-blur-sm">
+                      {game.status}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="font-mono text-[10.5px] tracking-[0.16em] text-signal">
+                      {game.badge}
+                    </span>
+                    <h3 className="mt-2 font-syne text-[23px] font-bold leading-tight text-bone">
+                      {game.name}
+                    </h3>
+                    <p className="mt-2 flex-1 font-sans text-[14px] leading-[1.68] text-bone-dim">
+                      {game.summary}
+                    </p>
+                    {(game.href || game.href2) ? (
+                      <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-hairline pt-4 font-mono text-[11px] font-semibold tracking-[0.1em]">
+                        {game.href && (
+                          <a
+                            href={game.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-signal hover:underline"
+                          >
+                            {game.hrefLabel || "PLAY LIVE"}
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                        {game.href2 && (
+                          <a
+                            href={game.href2}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-bone-dim transition-colors hover:text-amber"
+                          >
+                            {game.href2Label}
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="mt-5 border-t border-hairline pt-4 font-mono text-[10.5px] tracking-[0.12em] text-grey">
+                        CUSTOM CLIENT BUILD · PRIVATE DISTRIBUTION
+                      </div>
+                    )}
+                  </div>
+                </article>
+              </div>
+            ))}
+          </div>
+
+          <InteractiveDriveArena />
+        </div>
+      </section>
+
       {/* TRANSITION 3: ATMOSPHERIC DISSOLVE (DEEP OBSIDIAN -> WARM CHALK) */}
       <AtmosphericDissolveBridge direction="dark-to-light" />
 
       {/* SILO 04: WARM CHALK — ENGINEERING ROSTER (Archivo Black + OutlineToFillHeading + Deep Indigo + Physics Chips) */}
-      <section className="sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
+      <section id="product-builds" className="sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
+        <WeightlessDriftLayer />
         <ParallaxLayer speed={-16} className="pointer-events-none absolute -inset-y-14 inset-x-0 opacity-[0.06]">
           <div className="h-full w-full bg-[radial-gradient(#4338ca_1px,transparent_1px)] [background-size:26px_26px]" />
         </ParallaxLayer>
@@ -576,7 +674,7 @@ export function WorkShowroom() {
             {visibleArchive.map((proj) => (
               <article
                 key={proj.name}
-                className="flex flex-col justify-between overflow-hidden rounded-[6px] border border-chalk-hairline bg-chalk-surface shadow-[0_12px_28px_rgba(17,16,14,0.06)]"
+                className="flex flex-col justify-between overflow-hidden rounded-[6px] border border-chalk-hairline bg-chalk-surface shadow-[0_12px_28px_rgba(17,16,14,0.06)] transition-transform duration-500 ease-out hover:-translate-y-1.5"
               >
                 {proj.image ? (
                   <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-chalk-hairline bg-ink">
@@ -626,15 +724,25 @@ export function WorkShowroom() {
                   </div>
                   {proj.href && (
                     <div className="mt-5 border-t border-chalk-hairline pt-3.5">
-                      <a
-                        href={proj.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.1em] text-chalk-signal hover:underline"
-                      >
-                        {proj.hrefLabel || "OPEN LIVE"}
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
+                      {proj.href.startsWith("/") ? (
+                        <Link
+                          href={proj.href}
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.1em] text-chalk-signal hover:underline"
+                        >
+                          {proj.hrefLabel || "OPEN LIVE"}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
+                      ) : (
+                        <a
+                          href={proj.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.1em] text-chalk-signal hover:underline"
+                        >
+                          {proj.hrefLabel || "OPEN LIVE"}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
                     </div>
                   )}
                 </div>

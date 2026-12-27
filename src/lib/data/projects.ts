@@ -56,6 +56,87 @@ export const PROJECTS: Project[] = [
     flag: true,
   },
   {
+    name: "ShiftSmart",
+    kind: "Bolt & e-hailing driver earnings",
+    status: "LIVE",
+    summary:
+      "Log shifts on your phone, see a weekly rand-per-hour heatmap by area, spot dead zones to avoid, and plan higher-earning hours.",
+    stack: ["Hourly Heatmap", "Area Rankings", "Offline-First"],
+    href: "https://shiftsmart.sabelalogic.workers.dev",
+    hrefLabel: "shiftsmart.sabelalogic.workers.dev",
+    image: "/builds/shiftsmart.webp",
+  },
+  {
+    name: "Repair3D Pro",
+    kind: "3D device repair & booking",
+    status: "LIVE",
+    summary:
+      "Interactive 3D repair showcase and booking desk that lets customers inspect device faults and schedule workshop repairs online.",
+    stack: ["3D Viewer", "Online Booking", "Workshop Desk"],
+    href: "https://repair3d.sabelalogic.co.za",
+    hrefLabel: "repair3d.sabelalogic.co.za",
+    image: "/builds/repair3d-pro.webp",
+  },
+  {
+    name: "LLM Council",
+    kind: "AI idea stress-testing (Web & Android)",
+    status: "LIVE",
+    summary:
+      "Puts any business or product idea in front of five specialist perspectives, anonymises peer review, and synthesises one clear verdict — with a companion Android app.",
+    stack: ["Web App", "Android Companion", "Multi-Model Review"],
+    href: "https://llm-council.sabelalogic.workers.dev",
+    hrefLabel: "llm-council.sabelalogic.workers.dev",
+    image: "/builds/llm-council.webp",
+  },
+  {
+    name: "SabelaLogic AI (Web & Android)",
+    kind: "Voice & chat assistant",
+    status: "LIVE",
+    summary:
+      "Live browser assistant paired with our Android ambient-orb companion app for hands-free voice chat, read-aloud responses, and creative tools.",
+    stack: ["Web Assistant", "Android App", "Voice & Chat"],
+    href: "/sabelalogicai",
+    hrefLabel: "Open SabelaLogic AI",
+    image: "/builds/sabelalogic-ai-android.webp",
+  },
+  {
+    name: "My Mag (Scout Pi)",
+    kind: "Customer loyalty & repair app",
+    status: "SHIPPING",
+    summary:
+      "Mobile customer app built for Bloemfontein Mag Repairs (unified from the Scout Pi and My Mag builds): send a rim photo for a quote, track repair progress, and earn workshop points.",
+    stack: ["Android & Web", "Job Tracking", "Loyalty Points"],
+    image: "/builds/my-mag.webp",
+  },
+  {
+    name: "Sabela Studio",
+    kind: "Studio OS for African agencies",
+    status: "SHIPPING",
+    summary:
+      "Private client rooms with monthly request credits, a shared request board, and one-tap client approvals — built and priced in rand.",
+    stack: ["Client Rooms", "Request Board", "Rand Billing"],
+    image: "/builds/sabela-studio.webp",
+  },
+  {
+    name: "Sabela Flow",
+    kind: "AI front office for local services",
+    status: "SHIPPING",
+    summary:
+      "Guides local service businesses from first customer enquiry and automated quote right through to invoicing and final payment.",
+    stack: ["Lead Pipeline", "Quote Builder", "Invoicing"],
+    image: "/builds/sabela-flow.webp",
+  },
+  {
+    name: "SkillGate",
+    kind: "AI agent skill quality gate",
+    status: "R&D",
+    summary:
+      "Structured audit checklist and security review gate for vetting AI agent skills before teams roll them out.",
+    stack: ["Quality Gate", "Security Review", "Audit Reports"],
+    image: "/builds/skillgate.webp",
+  },
+
+  {
     name: "Sabela Estates",
     kind: "Estate agency platform",
     status: "SHIPPING",
