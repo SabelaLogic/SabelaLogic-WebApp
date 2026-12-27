@@ -19,12 +19,30 @@ import {
   SWIPE_VERTICALS,
   type AgentPhase,
 } from "@/lib/data/portfolio-builds";
-import { CrystalArtifact3D } from "@/components/studio/CrystalArtifact3D";
-import { GenerativeFieldCanvas } from "@/components/studio/GenerativeFieldCanvas";
+import dynamic from "next/dynamic";
 import { TiltCard } from "@/components/studio/TiltCard";
-import { BouncyFlatShapes } from "@/components/studio/BouncyFlatShapes";
-import { SplitHeadline, ParallaxLayer } from "@/components/studio/MotionPrimitives";
-import { WordLiftReveal, ElasticBounceHeading, CinematicMaskLine } from "@/components/studio/KineticTypography";
+import {
+  ScrambleDecodeHeading,
+  UnderlineDrawHeading,
+  GradientSweepHeading,
+  ScrollColourShiftHeading,
+  MagneticLettersHeading,
+  KineticMaskHeading,
+  ParallaxLayer,
+} from "@/components/studio/MotionPrimitives";
+
+const CrystalArtifact3D = dynamic(
+  () => import("@/components/studio/CrystalArtifact3D").then((m) => m.CrystalArtifact3D),
+  { ssr: false },
+);
+const BouncyFlatShapes = dynamic(
+  () => import("@/components/studio/BouncyFlatShapes").then((m) => m.BouncyFlatShapes),
+  { ssr: false },
+);
+const PhysicsChipsStage = dynamic(
+  () => import("@/components/studio/SiloEffects").then((m) => m.PhysicsChipsStage),
+  { ssr: false },
+);
 import {
   AtmosphericDissolveBridge,
   DepthOfFieldParallaxBridge,
@@ -44,22 +62,31 @@ export function SystemsStudio() {
 
   return (
     <>
-      {/* ROOM 01: DARK — SYSTEMS MANIFESTO (Syne Display + SplitHeadline + Wireframe Prism) */}
+      {/* SILO 01: DARK — SYSTEMS MANIFESTO (Syne + ScrambleDecodeHeading + Crimson/Cobalt) */}
       <section className="sl-texture-obsidian relative overflow-hidden pb-24 pt-20 sm:pb-32 sm:pt-28">
-        <GenerativeFieldCanvas />
+        <ParallaxLayer speed={-20} className="pointer-events-none absolute -inset-y-14 inset-x-0 opacity-35">
+          <div className="sl-dot-grid h-full w-full" />
+        </ParallaxLayer>
+        <ParallaxLayer
+          speed={24}
+          className="pointer-events-none absolute right-6 top-6 select-none font-syne text-[180px] font-extrabold leading-none text-signal/[0.06] sm:text-[260px]"
+        >
+          <span aria-hidden="true">20</span>
+        </ParallaxLayer>
         <div className="relative z-10 mx-auto max-w-[1280px] px-[clamp(16px,4vw,48px)]">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="font-mono text-[11px] tracking-[0.18em] text-signal">
+              <span className="inline-flex items-center gap-2 rounded-full border border-signal/35 bg-ink/75 px-3.5 py-1 font-mono text-[10.5px] tracking-[0.18em] text-signal">
+                <span className="h-1.5 w-1.5 rounded-full bg-signal" />
                 BUSINESS AUTOMATION INFRASTRUCTURE · SOUTH AFRICA
               </span>
-              <SplitHeadline
+              <ScrambleDecodeHeading
                 as="h1"
                 immediate
                 text="Foundation first. Then 20 specialist AI agents."
                 highlightWord="20"
-                highlightClass="text-amber"
-                className="mt-4 font-syne text-[clamp(36px,5.2vw,66px)] font-bold leading-[1.04] tracking-[-0.03em] text-bone"
+                highlightClass="text-blue"
+                className="mt-4 font-syne text-[clamp(36px,5.2vw,66px)] font-extrabold leading-[1.03] tracking-[-0.035em] text-bone"
               />
               <p className="mt-6 max-w-[54ch] font-sans text-[16.5px] leading-[1.75] text-bone-dim">
                 Not chatbots — real revenue infrastructure wired into your existing phone, calendar, WhatsApp, and ZAR payment links. Built for South African businesses that work on WhatsApp, not email.
@@ -90,19 +117,32 @@ export function SystemsStudio() {
       {/* TRANSITION 1: KINETIC LOUVRE BLADES (DARK -> WARM CHALK) */}
       <KineticLouvreBridge direction="dark-to-light" />
 
-      {/* ROOM 02: WARM CHALK — FOUNDATION FIRST INFRASTRUCTURE & THE 5 LEAKS (Bricolage Grotesque) */}
+      {/* SILO 02: WARM CHALK — FOUNDATION FIRST INFRASTRUCTURE (Outfit + UnderlineDrawHeading + Deep Ochre + Physics Chips) */}
       <section id="foundation-first" className="sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
-        <BouncyFlatShapes variant="chalk" />
+        <ParallaxLayer speed={-18} className="pointer-events-none absolute -inset-y-12 inset-x-0">
+          <BouncyFlatShapes variant="chalk" />
+        </ParallaxLayer>
+        <ParallaxLayer
+          speed={26}
+          className="pointer-events-none absolute -right-4 top-8 select-none font-outfit text-[170px] font-bold leading-none text-[#b4690e]/[0.06] sm:text-[240px]"
+        >
+          <span aria-hidden="true">05</span>
+        </ParallaxLayer>
         <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.18em] text-chalk-signal">
+              <div className="inline-flex items-center gap-2 border-l-2 border-[#b4690e] pl-3 font-mono text-[11px] font-semibold tracking-[0.18em] text-[#b4690e]">
                 <ShieldAlert className="h-3.5 w-3.5" />
                 01 / FOUNDATION FIRST INFRASTRUCTURE
-              </span>
-              <h2 className="mt-3 font-bricolage text-[clamp(32px,4.4vw,54px)] font-bold leading-[1.06] tracking-[-0.03em] text-chalk-ink">
-                <ElasticBounceHeading text="Fix the 5 leaks before adding a single agent." />
-              </h2>
+              </div>
+              <UnderlineDrawHeading
+                as="h2"
+                text="Fix the 5 leaks before adding a single agent."
+                highlightWord="leaks"
+                highlightClass="text-[#b4690e]"
+                underlineColor="#b4690e"
+                className="mt-3 font-outfit text-[clamp(34px,4.6vw,56px)] font-bold leading-[1.05] tracking-[-0.03em] text-chalk-ink"
+              />
             </div>
             <p className="font-sans text-[15.5px] leading-[1.75] text-chalk-muted lg:col-span-5">
               Solves App Chaos — calendar in one app, quotes in WhatsApp, invoices in a book, reminders in your head. We audit and wire five core prerequisites first so everything talks.
@@ -157,6 +197,18 @@ export function SystemsStudio() {
               ))}
             </div>
           </div>
+          <PhysicsChipsStage
+            tone="chalk"
+            accentColor="#b4690e"
+            items={[
+              "WhatsApp Cloud API",
+              "Paystack ZAR",
+              "BulkSMS / WinSMS",
+              "Cloudflare Edge",
+              "Supabase & D1",
+              "Automated Workflows",
+            ]}
+          />
         </div>
       </section>
 
@@ -165,24 +217,30 @@ export function SystemsStudio() {
 
       {/* ROOM 03: DEEP DARK — ALL 20 AI AGENT AUTOMATIONS ACROSS 5 PHASES (Space Grotesk + Interactive Filter) */}
       <section id="agents-20" className="sl-texture-obsidian relative overflow-hidden py-24 sm:py-32">
-        <ParallaxLayer speed={-18} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.12]">
+        <ParallaxLayer speed={-24} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.12]">
           <Image src="/hero/bg-3.webp" alt="" fill loading="lazy" sizes="100vw" className="object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/80 to-ink" />
+        </ParallaxLayer>
+        <ParallaxLayer
+          speed={24}
+          className="pointer-events-none absolute right-8 top-8 select-none font-chakra text-[170px] font-semibold leading-none text-emerald/[0.055] sm:text-[240px]"
+        >
+          <span aria-hidden="true">03</span>
         </ParallaxLayer>
 
         <div className="relative z-10 mx-auto max-w-[1280px] px-[clamp(16px,4vw,48px)]">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-amber">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-emerald">
                 <Layers className="h-3.5 w-3.5" />
-                02 / 20 AI AGENT AUTOMATIONS · FIRST LEAD TO FINAL PAYMENT
+                [ 02 · 20 AI AGENT AUTOMATIONS · FIRST LEAD TO FINAL PAYMENT ]
               </span>
-              <SplitHeadline
+              <GradientSweepHeading
                 as="h2"
                 text="Twenty specialist agents across five revenue phases."
                 highlightWord="Twenty"
-                highlightClass="text-signal"
-                className="mt-3 font-space text-[clamp(30px,4.2vw,52px)] font-bold leading-[1.08] tracking-[-0.025em] text-bone"
+                gradient="linear-gradient(110deg, #34d399 0%, #a78bfa 55%, #60a5fa 100%)"
+                className="mt-3 font-chakra text-[clamp(32px,4.4vw,54px)] font-semibold leading-[1.06] tracking-[-0.02em] text-bone"
               />
             </div>
 
@@ -281,16 +339,32 @@ export function SystemsStudio() {
       {/* TRANSITION 3: DEPTH-OF-FIELD PARALLAX (DEEP OBSIDIAN -> WARM CHALK) */}
       <DepthOfFieldParallaxBridge direction="dark-to-light" />
 
-      {/* ROOM 04: WARM CHALK — DEPLOYMENT PLAYBOOK (42 DOORS) & ROI PROOF TABLE (Cormorant Garamond) */}
-      <section id="deployment-playbook" className="sl-texture-chalk py-24 sm:py-32">
-        <div className="mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
-          <div className="max-w-[740px]">
-            <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-chalk-signal">
-              03 / DEPLOYMENT PLAYBOOK — 42 DOORS
-            </span>
-            <h2 className="mt-3 font-cormorant text-[clamp(36px,4.8vw,60px)] font-semibold italic leading-[1.04] text-chalk-ink">
-              <WordLiftReveal text="Six South African pricing models across 42 mapped industries." highlightWord="42" />
-            </h2>
+      {/* SILO 04: WARM CHALK — DEPLOYMENT PLAYBOOK & ROI PROOF (Cormorant Garamond + ScrollColourShiftHeading + Deep Terracotta) */}
+      <section id="deployment-playbook" className="sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
+        <ParallaxLayer speed={-16} className="pointer-events-none absolute -inset-y-14 inset-x-0 opacity-[0.06]">
+          <div className="h-full w-full bg-[radial-gradient(#9a471f_1px,transparent_1px)] [background-size:28px_28px]" />
+        </ParallaxLayer>
+        <ParallaxLayer
+          speed={22}
+          className="pointer-events-none absolute -right-4 top-8 select-none font-cormorant text-[180px] font-semibold italic leading-none text-[#9a471f]/[0.06] sm:text-[260px]"
+        >
+          <span aria-hidden="true">42</span>
+        </ParallaxLayer>
+        <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
+          <div className="max-w-[780px]">
+            <div className="flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.2em] text-[#9a471f]">
+              <span>03</span>
+              <span className="h-px w-10 bg-[#9a471f]/50" aria-hidden="true" />
+              <span>DEPLOYMENT PLAYBOOK — 42 DOORS</span>
+            </div>
+            <ScrollColourShiftHeading
+              as="h2"
+              text="Six South African pricing models across 42 mapped industries."
+              highlightWord="42"
+              fromColor="#9a471f"
+              toColor="#0f766e"
+              className="mt-3 font-cormorant text-[clamp(38px,5vw,64px)] font-semibold italic leading-[1.03] text-chalk-ink"
+            />
             <p className="mt-4 font-sans text-[15.5px] leading-[1.75] text-chalk-muted">
               Structured in ZAR with township WhatsApp-only tiers, zero-risk Pay-Per-Recovery pilots, and multi-branch franchise licences.
             </p>
@@ -378,17 +452,30 @@ export function SystemsStudio() {
       {/* TRANSITION 4: ATMOSPHERIC DISSOLVE (WARM CHALK -> DEEP OBSIDIAN) */}
       <AtmosphericDissolveBridge direction="light-to-dark" />
 
-      {/* ROOM 05: DEEP DARK — HOW I WORK WITH CLIENTS, BUILD TIERS & SPECIALTIES (Newsreader) */}
-      <section className="sl-texture-obsidian border-b border-hairline py-24 sm:py-32">
-        <div className="mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
+      {/* SILO 05: DEEP OBSIDIAN — HOW I WORK & BUILD SCOPES (Space Grotesk + MagneticLettersHeading + Warm Gold) */}
+      <section className="sl-texture-obsidian relative overflow-hidden border-b border-hairline py-24 sm:py-32">
+        <ParallaxLayer speed={-20} className="pointer-events-none absolute -inset-y-14 inset-x-0 opacity-30">
+          <div className="sl-dot-grid h-full w-full" />
+        </ParallaxLayer>
+        <ParallaxLayer
+          speed={26}
+          className="pointer-events-none absolute right-6 top-8 select-none font-space text-[170px] font-bold leading-none text-[#eab308]/[0.055] sm:text-[240px]"
+        >
+          <span aria-hidden="true">05</span>
+        </ParallaxLayer>
+        <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
           {/* How I Work With Clients */}
           <div id="how-i-work">
-            <span className="font-mono text-[11px] tracking-[0.18em] text-amber">
-              05 / HOW I WORK WITH CLIENTS
+            <span className="inline-block rounded-[2px] border border-dashed border-[#eab308]/45 px-3 py-1 font-mono text-[10.5px] tracking-[0.2em] text-[#eab308]">
+              05 · HOW I WORK WITH CLIENTS
             </span>
-            <h2 className="mt-3 font-display text-[clamp(32px,4.4vw,54px)] font-normal leading-[1.06] tracking-[-0.02em] text-bone">
-              <CinematicMaskLine lines={["You pay for recovered revenue,", "not shelfware."]} />
-            </h2>
+            <MagneticLettersHeading
+              as="h2"
+              text="You pay for recovered revenue, not shelfware."
+              highlightWord="recovered"
+              highlightClass="text-[#eab308]"
+              className="mt-4 font-space text-[clamp(32px,4.4vw,54px)] font-bold leading-[1.05] tracking-[-0.03em] text-bone"
+            />
             <div className="mt-10 grid gap-4 md:grid-cols-5">
               {HOW_I_WORK_STEPS.map((st) => (
                 <div
@@ -416,9 +503,13 @@ export function SystemsStudio() {
                 <span className="font-mono text-[11px] tracking-[0.18em] text-signal">
                   06 / WEB, APP & PLATFORM BUILD SCOPES
                 </span>
-                <h2 className="mt-2 font-display text-[clamp(28px,3.8vw,44px)] font-normal text-bone">
-                  Clear scope. Clear Rands. Fast delivery.
-                </h2>
+                <KineticMaskHeading
+                  as="h2"
+                  text="Clear scope. Clear Rands. Fast delivery."
+                  highlightWord="Rands."
+                  highlightClass="text-amber"
+                  className="mt-2 font-unbounded text-[clamp(24px,3.2vw,38px)] font-bold leading-[1.1] tracking-[-0.02em] text-bone"
+                />
               </div>
               <Link href="/start-a-build" className="font-mono text-[11.5px] tracking-[0.12em] text-amber hover:underline">
                 BUILD CUSTOM QUOTE →

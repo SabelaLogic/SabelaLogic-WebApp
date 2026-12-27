@@ -12,21 +12,21 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/": "2026-12-27",
   "/work": "2026-12-27",
   "/systems": "2026-12-27",
-  "/workshop": "2026-12-26",
-  "/services": "2026-12-26",
+  "/workshop": "2026-12-27",
+  "/services": "2026-12-27",
   "/start-a-build": "2026-12-27",
-  "/blog": "2026-12-26",
-  "/team": "2026-12-26",
-  "/services/web-development-bloemfontein": "2026-12-26",
-  "/services/app-development-south-africa": "2026-12-26",
-  "/services/software-and-automation-south-africa": "2026-12-26",
+  "/blog": "2026-12-27",
+  "/team": "2026-12-27",
+  "/services/web-development-bloemfontein": "2026-12-27",
+  "/services/app-development-south-africa": "2026-12-27",
+  "/services/software-and-automation-south-africa": "2026-12-27",
 };
 
 /** Workshop tool pages: the shared tool shell and how-to/FAQ content last changed on this date. */
-export const WORKSHOP_TOOLS_UPDATED = "2026-12-26";
+export const WORKSHOP_TOOLS_UPDATED = "2026-12-27";
 
 /** Blog posts: template gained dates, Article structured data and related reading on this date. */
-export const BLOG_POSTS_UPDATED = "2026-12-26";
+export const BLOG_POSTS_UPDATED = "2026-12-27";
 
 const MONTHS: Record<string, string> = {
   JAN: "01", FEB: "02", MAR: "03", APR: "04", MAY: "05", JUN: "06",

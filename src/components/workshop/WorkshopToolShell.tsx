@@ -124,7 +124,16 @@ export function WorkshopToolShell({ tool, children }: { tool: WorkshopTool; chil
             <div className="flex flex-wrap items-center gap-3">
               <PaystackDepositButton amountZar={TOOL_SETUP_DEPOSIT_ZAR} item={`workshop-setup:${tool.slug}`} />
               <Link href="/services" className="text-[12px] text-grey underline-offset-4 hover:text-signal hover:underline">
-                Fixed-price services →
+                Services →
+              </Link>
+              <Link href="/work" className="text-[12px] text-grey underline-offset-4 hover:text-signal hover:underline">
+                Client work →
+              </Link>
+              <Link href="/systems" className="text-[12px] text-grey underline-offset-4 hover:text-signal hover:underline">
+                20 AI agents →
+              </Link>
+              <Link href="/start-a-build" className="text-[12px] text-signal underline-offset-4 hover:underline">
+                Start a build →
               </Link>
             </div>
           </div>

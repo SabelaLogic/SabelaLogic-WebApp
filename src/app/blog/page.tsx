@@ -82,6 +82,13 @@ export default function BlogIndex() {
               ))}
             </div>
           </div>
+                  <div className="mx-auto mt-12 flex max-w-[1180px] flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-6 text-[12px] text-grey">
+            <span>Explore SabelaLogic:</span>
+            <Link href="/work" className="text-signal underline-offset-4 hover:underline">Live client work →</Link>
+            <Link href="/systems" className="text-signal underline-offset-4 hover:underline">20 AI agents &amp; ZAR models →</Link>
+            <Link href="/services" className="text-signal underline-offset-4 hover:underline">Fixed-price services →</Link>
+            <Link href="/start-a-build" className="text-signal underline-offset-4 hover:underline">Start a build →</Link>
+          </div>
         </section>
       </main>
       <Footer />

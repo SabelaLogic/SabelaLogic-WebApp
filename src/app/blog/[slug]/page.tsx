@@ -52,10 +52,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const post = getBlogPost(slug);
-  if (!post) return { title: "Sabela Logic" };
+  if (!post) return { title: "SabelaLogic" };
   return pageMetadata({
     // Long post titles already fill the ~60-char SERP width; skip the brand suffix there.
-    title: post.seoTitle ?? (post.title.length > 55 ? post.title : `${post.title} — Sabela Logic`),
+    title: post.seoTitle ?? (post.title.length > 55 ? post.title : `${post.title} | SabelaLogic`),
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     ogType: "article",
@@ -100,7 +100,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
                 </p>
               ))}
             </div>
-            <nav aria-label="More from Sabela Logic" className="mt-14 border-t border-hairline pt-8">
+            <nav aria-label="More from SabelaLogic" className="mt-14 border-t border-hairline pt-8">
               <h2 className="mb-4 text-[11px] font-normal tracking-[0.18em] text-grey">KEEP READING</h2>
               <ul className="m-0 flex list-none flex-col gap-3 p-0">
                 {more.map((p) => (
@@ -119,6 +119,14 @@ export default async function BlogPostPage({ params }: { params: Params }) {
                 or see the{" "}
                 <Link href="/services" className="text-signal underline-offset-4 hover:underline">
                   fixed-price services
+                </Link>
+                , inspect{" "}
+                <Link href="/work" className="text-signal underline-offset-4 hover:underline">
+                  live client builds
+                </Link>{" "}
+                or explore{" "}
+                <Link href="/systems" className="text-signal underline-offset-4 hover:underline">
+                  20 AI automation agents
                 </Link>
                 .
               </p>

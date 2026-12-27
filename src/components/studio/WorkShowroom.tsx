@@ -24,8 +24,16 @@ import {
 import type { ProjectStatus } from "@/lib/types";
 import { TiltCard } from "@/components/studio/TiltCard";
 import { DeviceMockupStage } from "@/components/studio/DeviceMockupStage";
-import { SplitHeadline, ParallaxLayer } from "@/components/studio/MotionPrimitives";
-import { ElasticBounceHeading, WordLiftReveal } from "@/components/studio/KineticTypography";
+import {
+  MagneticLettersHeading,
+  KineticMaskHeading,
+  ScrambleDecodeHeading,
+  OutlineToFillHeading,
+  ParallaxLayer,
+} from "@/components/studio/MotionPrimitives";
+import dynamic from "next/dynamic";
+import { ImageWarpFrame } from "@/components/studio/SiloEffects";
+const PhysicsChipsStage = dynamic(() => import("@/components/studio/SiloEffects").then((m) => m.PhysicsChipsStage), { ssr: false });
 import {
   AtmosphericDissolveBridge,
   DepthOfFieldParallaxBridge,
@@ -54,27 +62,34 @@ export function WorkShowroom() {
 
   return (
     <>
-      {/* ROOM 01: DARK — EDITORIAL HEADER & SWIPER COVERFLOW (Cormorant Garamond + SplitHeadline) */}
+      {/* SILO 01: DARK — WORK HERO & SWIPER COVERFLOW (Instrument Serif + MagneticLettersHeading + Cobalt/Amber) */}
       <section className="sl-texture-obsidian relative overflow-hidden pb-20 pt-16 sm:pb-28 sm:pt-24">
-        <ParallaxLayer speed={-18} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.14]">
+        <ParallaxLayer speed={-20} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.14]">
           <Image src="/hero/bg-3.webp" alt="" fill priority sizes="100vw" className="object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/70 to-ink" />
         </ParallaxLayer>
+        <ParallaxLayer
+          speed={26}
+          className="pointer-events-none absolute right-6 top-10 select-none font-instrument text-[180px] italic leading-none text-blue/[0.06] sm:text-[260px]"
+        >
+          <span aria-hidden="true">01</span>
+        </ParallaxLayer>
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-[clamp(16px,4vw,48px)]">
-          <div className="max-w-[740px]">
-            <span className="font-mono text-[11px] tracking-[0.18em] text-signal">
+          <div className="max-w-[780px]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue/35 bg-ink/70 px-3.5 py-1 font-mono text-[10.5px] tracking-[0.18em] text-blue">
+              <span className="h-1.5 w-1.5 rounded-full bg-blue" />
               CLIENT SHOWROOM · LIVE PRODUCTION BUILDS
             </span>
-            <SplitHeadline
+            <MagneticLettersHeading
               as="h1"
               immediate
               text="Real businesses. Live systems."
               highlightWord="Live"
-              highlightClass="text-amber"
-              className="mt-4 font-cormorant text-[clamp(44px,6vw,80px)] font-medium italic leading-[1.01] tracking-[-0.02em] text-bone"
+              highlightClass="italic text-blue"
+              className="mt-4 font-instrument text-[clamp(48px,6.4vw,88px)] font-normal leading-[0.98] tracking-[-0.02em] text-bone"
             />
-            <p className="mt-5 max-w-[54ch] font-sans text-[16px] leading-[1.7] text-bone-dim">
+            <p className="mt-5 max-w-[54ch] font-display text-[17.5px] italic leading-[1.7] text-bone-bright/85">
               Swipe through live South African client sites, automotive intake pipelines, agency operations tools, and our full engineering roster.
             </p>
           </div>
@@ -143,17 +158,32 @@ export function WorkShowroom() {
       {/* TRANSITION 1: DEPTH-OF-FIELD PARALLAX (DARK -> WARM CHALK) */}
       <DepthOfFieldParallaxBridge direction="dark-to-light" />
 
-      {/* ROOM 02: WARM CHALK — FILTERABLE LIVE CLIENT ARCHIVE (Bricolage Grotesque) */}
-      <section className="sl-texture-chalk py-24 sm:py-32">
-        <div className="mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
+      {/* SILO 02: WARM CHALK — FILTERABLE LIVE CLIENT ARCHIVE (Bricolage Grotesque + KineticMaskHeading + Deep Crimson) */}
+      <section className="sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
+        <ParallaxLayer speed={-18} className="pointer-events-none absolute -inset-y-14 inset-x-0 opacity-[0.06]">
+          <div className="h-full w-full bg-[radial-gradient(#c23627_1px,transparent_1px)] [background-size:28px_28px]" />
+        </ParallaxLayer>
+        <ParallaxLayer
+          speed={24}
+          className="pointer-events-none absolute -right-4 top-6 select-none font-bricolage text-[170px] font-bold leading-none text-chalk-signal/[0.055] sm:text-[240px]"
+        >
+          <span aria-hidden="true">02</span>
+        </ParallaxLayer>
+        <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-chalk-signal">
-                01 / LIVE CLIENT WEBSITES
-              </span>
-              <h2 className="mt-3 font-bricolage text-[clamp(32px,4.2vw,52px)] font-bold leading-[1.06] tracking-[-0.03em] text-chalk-ink">
-                <ElasticBounceHeading text="Filter by industry." />
-              </h2>
+              <div className="flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.2em] text-chalk-signal">
+                <span>01</span>
+                <span className="h-px w-10 bg-chalk-signal/50" aria-hidden="true" />
+                <span>LIVE CLIENT WEBSITES</span>
+              </div>
+              <KineticMaskHeading
+                as="h2"
+                text="Filter by industry."
+                highlightWord="industry."
+                highlightClass="text-chalk-signal"
+                className="mt-3 font-bricolage text-[clamp(34px,4.5vw,56px)] font-bold leading-[1.05] tracking-[-0.03em] text-chalk-ink"
+              />
             </div>
 
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by industry">
@@ -191,6 +221,7 @@ export function WorkShowroom() {
                   exit={{ opacity: 0, scale: 0.96, y: -10 }}
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 >
+                  <ImageWarpFrame className="h-full">
                   <TiltCard
                     maxTilt={5}
                     maxGlare={0.1}
@@ -239,6 +270,7 @@ export function WorkShowroom() {
                       </div>
                     </div>
                   </TiltCard>
+                  </ImageWarpFrame>
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -249,24 +281,30 @@ export function WorkShowroom() {
       {/* TRANSITION 2: HONEYCOMB HEX LIFT (WARM CHALK -> DEEP OBSIDIAN) */}
       <HoneycombHexLiftBridge direction="light-to-dark" />
 
-      {/* ROOM 03: DEEP DARK — FLAGSHIP SYSTEMS, HARVEY ROAD, JOURNEY VISUALIZER & LECTURE SYSTEM (Syne + GSAP Parallax) */}
+      {/* SILO 03: DEEP OBSIDIAN — FLAGSHIP SYSTEMS (Chakra Petch + ScrambleDecodeHeading + Emerald) */}
       <section className="sl-texture-obsidian relative overflow-hidden py-24 sm:py-32">
-        <ParallaxLayer speed={-16} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.1]">
+        <ParallaxLayer speed={-22} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.1]">
           <Image src="/hero/bg-2.webp" alt="" fill loading="lazy" sizes="100vw" className="object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/75 to-ink" />
         </ParallaxLayer>
+        <ParallaxLayer
+          speed={28}
+          className="pointer-events-none absolute right-6 top-10 select-none font-chakra text-[170px] font-semibold leading-none text-emerald/[0.06] sm:text-[240px]"
+        >
+          <span aria-hidden="true">03</span>
+        </ParallaxLayer>
 
         <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
-          <div className="max-w-[700px]">
-            <span className="font-mono text-[11px] tracking-[0.18em] text-amber">
-              02 / FLAGSHIP SYSTEMS & AUTOMATION BUILDS
+          <div className="max-w-[740px]">
+            <span className="inline-block font-mono text-[11px] tracking-[0.2em] text-emerald">
+              [ 02 · FLAGSHIP SYSTEMS &amp; AUTOMATION BUILDS ]
             </span>
-            <SplitHeadline
+            <ScrambleDecodeHeading
               as="h2"
               text="Custom platforms, intake engines, and agency tools."
               highlightWord="intake"
-              highlightClass="text-signal"
-              className="mt-3 font-syne text-[clamp(30px,4.2vw,52px)] font-bold leading-[1.08] tracking-[-0.025em] text-bone"
+              highlightClass="text-emerald"
+              className="mt-3 font-chakra text-[clamp(32px,4.3vw,54px)] font-semibold leading-[1.06] tracking-[-0.02em] text-bone"
             />
           </div>
 
@@ -484,17 +522,30 @@ export function WorkShowroom() {
       {/* TRANSITION 3: ATMOSPHERIC DISSOLVE (DEEP OBSIDIAN -> WARM CHALK) */}
       <AtmosphericDissolveBridge direction="dark-to-light" />
 
-      {/* ROOM 04: WARM CHALK — FULL ENGINEERING & R&D ARCHIVE (Space Grotesk + Status Filters) */}
-      <section className="sl-texture-chalk py-24 sm:py-32">
-        <div className="mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
+      {/* SILO 04: WARM CHALK — ENGINEERING ROSTER (Archivo Black + OutlineToFillHeading + Deep Indigo + Physics Chips) */}
+      <section className="sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
+        <ParallaxLayer speed={-16} className="pointer-events-none absolute -inset-y-14 inset-x-0 opacity-[0.06]">
+          <div className="h-full w-full bg-[radial-gradient(#4338ca_1px,transparent_1px)] [background-size:26px_26px]" />
+        </ParallaxLayer>
+        <ParallaxLayer
+          speed={22}
+          className="pointer-events-none absolute -left-4 bottom-8 select-none font-archivo text-[160px] leading-none text-[#4338ca]/[0.055] sm:text-[230px]"
+        >
+          <span aria-hidden="true">04</span>
+        </ParallaxLayer>
+        <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-chalk-signal">
-                03 / ENGINEERING & PRODUCT ROSTER
+              <span className="inline-block rounded-[2px] border border-dashed border-[#4338ca]/45 px-3 py-1 font-mono text-[10.5px] font-semibold tracking-[0.18em] text-[#4338ca]">
+                03 · ENGINEERING &amp; PRODUCT ROSTER
               </span>
-              <h2 className="mt-3 font-space text-[clamp(30px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.025em] text-chalk-ink">
-                <WordLiftReveal text="Apps, internal tools & R&D builds." highlightWord="R&D" />
-              </h2>
+              <OutlineToFillHeading
+                as="h2"
+                text="Apps, internal tools & R&D builds."
+                highlightWord="R&D"
+                highlightClass="text-[#4338ca]"
+                className="mt-3 font-archivo text-[clamp(30px,4vw,48px)] font-normal leading-[1.06] tracking-[-0.02em] text-chalk-ink"
+              />
             </div>
 
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter archive by status">
@@ -590,6 +641,18 @@ export function WorkShowroom() {
               </article>
             ))}
           </div>
+          <PhysicsChipsStage
+            tone="chalk"
+            accentColor="#4338ca"
+            items={[
+              "Web Apps",
+              "Client Portals",
+              "Dealer Intake",
+              "PDF & Media Tools",
+              "AI Agents",
+              "Android Builds",
+            ]}
+          />
         </div>
       </section>
     </>

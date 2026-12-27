@@ -38,7 +38,7 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label="Cookie notice"
-      className="fixed bottom-16 left-3.5 z-[55] flex max-w-[min(340px,calc(100vw-88px))] items-center gap-3 rounded-full border border-hairline bg-ink-raised/94 px-3.5 py-2 font-mono backdrop-blur-[14px] transition-all duration-300 ease-out sm:bottom-3.5 sm:left-[68px]"
+      className="fixed bottom-3 left-[62px] right-[62px] z-[55] flex items-center justify-between gap-2 rounded-full border border-hairline bg-ink-raised/94 px-3 py-1.5 font-mono backdrop-blur-[14px] transition-all duration-300 ease-out sm:bottom-3.5 sm:left-[68px] sm:right-auto sm:max-w-[350px] sm:gap-3 sm:px-3.5 sm:py-2"
       style={{
         boxShadow: "rgba(0,0,0,0.6) 0 8px 24px 2px",
         opacity: entered ? 1 : 0,

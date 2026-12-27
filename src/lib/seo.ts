@@ -7,7 +7,7 @@ import type { WorkshopTool } from "@/lib/data/workshop-tools";
  * move (e.g. to a .com) is a one-line change plus a 301 at Cloudflare.
  */
 export const SITE_URL = "https://sabelalogic.co.za";
-export const SITE_NAME = "Sabela Logic";
+export const SITE_NAME = "SabelaLogic";
 export const DEFAULT_OG_IMAGE = "/og/default";
 
 export function absoluteUrl(path = "/"): string {
@@ -288,7 +288,7 @@ export function toolJsonLd(tool: WorkshopTool) {
         featureList: tool.features,
         inLanguage: "en-ZA",
         image: absoluteUrl(`/og/${tool.slug}`),
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "ZAR" },
         publisher: { "@id": `${SITE_URL}/#organization`, "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
       },
       {

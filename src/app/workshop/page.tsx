@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, collectionJsonLd, pageMetadata, toolPath } from "@/li
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Free Online Tools – Private, No Upload | Sabela Logic",
+  title: "Free Online Tools — Private, No Upload | SabelaLogic",
   description:
     "Free browser tools: merge and split PDF, PDF to JPG, HEIC to JPG, image resizer, QR codes, password generator and more. No signup, nothing uploaded.",
   path: "/workshop",
@@ -94,6 +94,13 @@ export default function WorkshopIndex() {
                   </div>
                 );
               })}
+            </div>
+            <div className="mt-14 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-6 text-[12px] text-grey">
+              <span>Built by SabelaLogic in Bloemfontein:</span>
+              <Link href="/work" className="text-signal underline-offset-4 hover:underline">Live client builds →</Link>
+              <Link href="/systems" className="text-signal underline-offset-4 hover:underline">20 AI agents &amp; automation →</Link>
+              <Link href="/services" className="text-signal underline-offset-4 hover:underline">Fixed-price services →</Link>
+              <Link href="/start-a-build" className="text-signal underline-offset-4 hover:underline">Start a build →</Link>
             </div>
           </div>
         </section>

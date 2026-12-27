@@ -4,7 +4,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "cost-of-the-paper-sign-in-book",
     title: "The Cost of Not Digitising: What a Paper Sign-In Book Really Costs You",
-    seoTitle: "The Cost of a Paper Sign-In Book | Sabela Logic",
+    seoTitle: "The Cost of a Paper Sign-In Book | SabelaLogic",
     excerpt:
       "A visitor book feels free. It isn't — it's a slow leak of time, leads and trust that most businesses only notice once someone else has already fixed it.",
     date: "2 SEP 2026",
@@ -21,7 +21,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "why-your-business-needs-otp-not-just-a-password",
     title: "Why Your Business Needs an SMS One-Time PIN, Not Just a Password",
-    seoTitle: "Why Your Business Needs an SMS One-Time PIN",
+    seoTitle: "Why Your Business Needs an SMS OTP | SabelaLogic",
     excerpt:
       "Passwords protect accounts nobody wanted to create in the first place. An OTP protects the one thing your customer cares about: that it's really them.",
     date: "18 AUG 2026",
@@ -38,6 +38,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "automating-the-boring-20-percent",
     title: "Automating the Boring 20%: Where AI Actually Pays for Itself",
+    seoTitle: "Automating the Boring 20% With AI | SabelaLogic",
     excerpt:
       "Not every task in your business deserves an AI pilot project. A handful of them absolutely do — and they're usually the ones nobody enjoys doing anyway.",
     date: "5 AUG 2026",
@@ -53,7 +54,8 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "inside-sabela-logic-ten-days-not-ten-weeks",
-    title: "Inside Sabela Logic: Why We Build in 10 Days, Not 10 Weeks",
+    title: "Inside SabelaLogic: Why We Build in 10 Days, Not 10 Weeks",
+    seoTitle: "Why We Ship MVPs in 10 Days, Not Weeks | SabelaLogic",
     excerpt:
       "Most software timelines are padded for a team that doesn't exist on your project. Ours are set by what a working MVP genuinely takes to build properly, once.",
     date: "22 JUL 2026",
@@ -68,7 +70,8 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "no-account-managers-solo-operator-model",
-    title: "Meet the Builder: Why Sabela Logic Has No Account Managers",
+    title: "Meet the Builder: Why SabelaLogic Has No Account Managers",
+    seoTitle: "Why SabelaLogic Has No Account Managers | SabelaLogic",
     excerpt:
       "Every layer between you and the person writing your code is a place your requirements can get lost. We removed the layers instead of hiring around them.",
     date: "9 JUL 2026",

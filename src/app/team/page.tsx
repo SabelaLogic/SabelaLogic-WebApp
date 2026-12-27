@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { breadcrumbJsonLd, pageMetadata, personJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import Image from "next/image";
+import Link from "next/link";
 import { Nav } from "@/components/marketing/Nav";
 import { Footer } from "@/components/marketing/Footer";
 import { CONTRIBUTORS } from "@/lib/data/contributors";
@@ -38,7 +39,7 @@ export default function TeamPage() {
               <AccentText text="One operator. Specialists brought in per build." />
             </h1>
             <p className="mb-14 max-w-[62ch] text-[14px] leading-[1.75] text-bone-dim" style={{ textWrap: "pretty" }}>
-              Sabela Logic is built and run by one person — no account layer between you and the code. On
+              SabelaLogic is built and run by one person — no account layer between you and the code. On
               builds where the job calls for it, specific specialists join for that piece of work. Listed
               here with what they cover and how to reach them directly.
             </p>
@@ -88,7 +89,7 @@ export default function TeamPage() {
               <a href={`mailto:${CONTACT.email}`} className="text-signal hover:text-signal-hover">
                 {CONTACT.email}
               </a>{" "}
-              is still the fastest way to reach the person building your project.
+              is still the fastest way to reach the person building your project. Explore{" "}<Link href="/work" className="text-signal underline-offset-4 hover:underline">live client builds</Link>,{" "}<Link href="/systems" className="text-signal underline-offset-4 hover:underline">20 AI agent automations</Link>,{" "}<Link href="/services" className="text-signal underline-offset-4 hover:underline">fixed-price services</Link>, or{" "}<Link href="/start-a-build" className="text-signal underline-offset-4 hover:underline">start a build</Link>.
             </p>
           </div>
         </section>

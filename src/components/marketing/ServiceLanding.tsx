@@ -17,6 +17,44 @@ export function landingMetadata(page: LandingPage): Metadata {
 
 const WA = "https://wa.me/27661472774";
 
+const SPECIALTY_BUILDS: Record<
+  string,
+  { name: string; summary: string; href: string; label: string }[]
+> = {
+  "web-development-bloemfontein": [
+    { name: "After 8 Salon", summary: "Bloemfontein hair & beauty lookbook with direct WhatsApp bookings.", href: "/work", label: "VIEW ON /WORK" },
+    { name: "Ixololwethu Solutions", summary: "NCR-registered credit & lending website with live calculator.", href: "/work", label: "VIEW ON /WORK" },
+    { name: "Ponza the Stylist", summary: "Editorial salon showcase built for mobile speed and client bookings.", href: "/work", label: "VIEW ON /WORK" },
+    { name: "SMTD PC Solution", summary: "IT retail & repair triage website with WhatsApp diagnostics.", href: "/work", label: "VIEW ON /WORK" },
+  ],
+  "app-development-south-africa": [
+    { name: "Harvey Road Auto Dealer Intake", summary: "Guided stock capture, WhatsApp lead routing & dealer dashboard.", href: "/work", label: "VIEW ON /WORK" },
+    { name: "Journey Visualizer & Client Portal", summary: "Semi-live milestone tracking, approvals and invoice workspace.", href: "/work", label: "VIEW ON /WORK" },
+    { name: "Build Your ONE Generator", summary: "Interactive industry agent matcher & live ZAR quote builder.", href: "/start-a-build", label: "TRY CONFIGURATOR" },
+    { name: "SMTD PC Solution", summary: "Repair job triage flow and live customer status updates.", href: "/work", label: "VIEW ON /WORK" },
+  ],
+  "software-and-automation-south-africa": [
+    { name: "20 AI Agent Automations", summary: "Specialist revenue agents across 5 phases from missed call to review.", href: "/systems#agents-20", label: "INSPECT 20 AGENTS" },
+    { name: "Foundation First Infrastructure", summary: "Fixes the 5 silent revenue leaks before layering automation.", href: "/systems#foundation-first", label: "VIEW INFRASTRUCTURE" },
+    { name: "Deployment Playbook (42 Doors)", summary: "Six ZAR pricing models across 42 South African business niches.", href: "/systems#deployment-playbook", label: "VIEW 42 DOORS" },
+    { name: "Dummy-Proof Lecture & Info Video System", summary: "Automated script-to-narration & slide video production pipeline.", href: "/work", label: "VIEW ON /WORK" },
+  ],
+};
+
+const SPECIALTY_OFFERS: Record<string, { name: string; priceZar: number }[]> = {
+  "web-development-bloemfontein": [
+    { name: "Landing page (48 hours)", priceZar: 6500 },
+    { name: "Full business website (7 days)", priceZar: 18000 },
+  ],
+  "app-development-south-africa": [
+    { name: "Web app MVP (10 days)", priceZar: 80000 },
+  ],
+  "software-and-automation-south-africa": [
+    { name: "Foundation automation & AI setup", priceZar: 7500 },
+  ],
+};
+
+
 export function ServiceLanding({ page }: { page: LandingPage }) {
   const others = LANDING_PAGES.filter((p) => p.slug !== page.slug);
   const waHref = WA + "?text=" + encodeURIComponent(page.whatsappText);
@@ -30,6 +68,7 @@ export function ServiceLanding({ page }: { page: LandingPage }) {
           description: page.serviceDescription,
           path: page.path,
           serviceType: page.serviceType,
+          offers: SPECIALTY_OFFERS[page.slug],
         })}
       />
       <JsonLd
@@ -160,6 +199,42 @@ export function ServiceLanding({ page }: { page: LandingPage }) {
               <StepList steps={page.process} />
             </div>
             <FaqList faqs={page.faqs} />
+          </div>
+        </section>
+
+        <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(48px,6vw,80px)]">
+          <div className="mx-auto max-w-[1180px]">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div className="mb-2 text-[10.5px] tracking-[0.18em] text-signal">SHIPPED PROOF</div>
+                <h2 className="m-0 font-display text-[clamp(22px,3vw,34px)] font-semibold tracking-[-0.02em]">
+                  Recent builds in this specialty
+                </h2>
+              </div>
+              <div className="flex flex-wrap gap-4 text-[12px]">
+                <Link href="/work" className="text-signal underline-offset-4 hover:underline">
+                  Full portfolio →
+                </Link>
+                <Link href="/systems" className="text-amber underline-offset-4 hover:underline">
+                  20 AI agents &amp; ZAR models →
+                </Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {(SPECIALTY_BUILDS[page.slug] ?? []).map((b) => (
+                <Link
+                  key={b.name}
+                  href={b.href}
+                  className="sl-card-hover flex flex-col justify-between gap-3 border border-hairline bg-ink-raised px-5 py-5"
+                >
+                  <div>
+                    <h3 className="m-0 font-display text-[18px] font-semibold text-bone">{b.name}</h3>
+                    <p className="mt-2 mb-0 text-[12.5px] leading-[1.65] text-bone-dim">{b.summary}</p>
+                  </div>
+                  <span className="text-[10.5px] font-semibold tracking-[0.14em] text-signal">{b.label} →</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 

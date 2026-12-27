@@ -229,7 +229,7 @@ export function SiteForemanHelper() {
     encodeURIComponent("Hi Lunga, I have a quick question on SabelaLogic.");
 
   return (
-    <div ref={containerRef} className="fixed right-3.5 bottom-[64px] z-[65] flex flex-col items-end">
+    <div ref={containerRef} className="fixed right-3 bottom-[64px] z-[65] sm:right-3.5 sm:bottom-[64px] flex flex-col items-end">
       {open && (
         <div
           role="dialog"
@@ -340,7 +340,7 @@ export function SiteForemanHelper() {
         aria-label={open ? "Close Sabela Build Helper" : "Open Sabela Build Helper"}
         aria-expanded={open}
         title="Need help? Ask the Sabela Build Helper"
-        className="sl-worker-btn group relative flex h-[52px] w-[52px] items-center justify-center rounded-full border border-amber/35 bg-ink/95 shadow-[0_8px_28px_rgba(0,0,0,0.65),0_0_20px_rgba(245,184,65,0.16)] backdrop-blur-md transition-transform duration-200 hover:scale-105 hover:border-amber/70 focus-visible:outline-2 focus-visible:outline-signal"
+        className="sl-worker-btn group relative flex h-11 w-11 items-center sm:h-[52px] sm:w-[52px] justify-center rounded-full border border-amber/35 bg-ink/95 shadow-[0_8px_28px_rgba(0,0,0,0.65),0_0_20px_rgba(245,184,65,0.16)] backdrop-blur-md transition-transform duration-200 hover:scale-105 hover:border-amber/70 focus-visible:outline-2 focus-visible:outline-signal"
       >
         <HardHatWorkerSvg size={44} />
         <span

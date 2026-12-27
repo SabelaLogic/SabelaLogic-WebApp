@@ -182,7 +182,7 @@ export default function ServicesPage() {
             <FaqList faqs={SERVICES_FAQS} />
             <p className="m-0 text-[12px] text-grey">
               Looking for something free?{" "}
-              <Link href="/workshop" className="text-signal underline-offset-4 hover:underline">
+              <Link href="/work" className="text-signal underline-offset-4 hover:underline">See live client work</Link> · <Link href="/systems" className="text-signal underline-offset-4 hover:underline">Explore 20 AI agents</Link> · <Link href="/workshop" className="text-signal underline-offset-4 hover:underline">
                 Browse the Workshop tools →
               </Link>{" "}
               · <a href="/refund" className="text-signal underline-offset-4 hover:underline">Refund policy</a>

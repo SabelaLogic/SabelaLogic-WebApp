@@ -98,7 +98,7 @@ export function AmbientAudio() {
       title={audioOn ? "Mute ambient audio" : "Play ambient audio"}
       aria-label={audioOn ? "Mute ambient audio" : "Play ambient audio"}
       aria-pressed={audioOn}
-      className="sl-widget-hover fixed right-3.5 bottom-3.5 z-[60] flex select-none items-center gap-[11px] rounded-[2px] border border-hairline bg-ink/84 px-3.5 py-[9px] backdrop-blur-[12px]"
+      className="sl-widget-hover fixed right-3 bottom-3 z-[60] flex h-11 select-none items-center gap-2 rounded-[2px] border border-hairline bg-ink/88 px-3 backdrop-blur-[12px] sm:right-3.5 sm:bottom-3.5 sm:h-auto sm:gap-[11px] sm:px-3.5 sm:py-[9px]"
     >
       <span
         className="h-[7px] w-[7px] rounded-full"
@@ -107,7 +107,7 @@ export function AmbientAudio() {
           animation: audioOn ? "sl-pulse 2.4s ease-out infinite" : "none",
         }}
       />
-      <span className="font-mono text-[10.5px] tracking-[0.14em] text-bone-bright">
+      <span className="hidden font-mono text-[10.5px] tracking-[0.14em] text-bone-bright sm:inline">
         {audioOn ? "STUDIO AUDIO: ON" : "STUDIO AUDIO: PLAY"}
       </span>
       <span className="flex h-[13px] items-end gap-[2.5px]" aria-hidden="true">

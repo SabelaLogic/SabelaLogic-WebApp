@@ -5,7 +5,13 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import dynamic from "next/dynamic";
 import Lenis from "lenis";
+
+const AmbientEventsLayer = dynamic(
+  () => import("@/components/studio/AmbientEventsLayer").then((m) => m.AmbientEventsLayer),
+  { ssr: false },
+);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,6 +21,17 @@ export function StudioExperience({ children }: { children: React.ReactNode }) {
   const ringRef = useRef<HTMLDivElement | null>(null);
   const dotRef = useRef<HTMLDivElement | null>(null);
   const [finePointer, setFinePointer] = useState(false);
+  const [idleReady, setIdleReady] = useState(false);
+
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => setIdleReady(true), { timeout: 2200 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(() => setIdleReady(true), 1600);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -120,6 +137,7 @@ export function StudioExperience({ children }: { children: React.ReactNode }) {
           />
         </>
       )}
+      {idleReady && <AmbientEventsLayer />}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={pathname}

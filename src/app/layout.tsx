@@ -1,13 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Newsreader,
-  IBM_Plex_Mono,
-  IBM_Plex_Sans,
-  Syne,
-  Cormorant_Garamond,
-  Bricolage_Grotesque,
-  Space_Grotesk,
-} from "next/font/google";
+import { Newsreader, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { BackToTop } from "@/components/marketing/BackToTop";
 import { CookieBanner } from "@/components/marketing/CookieBanner";
 import { AmbientAudio } from "@/components/marketing/AmbientAudio";
@@ -37,39 +29,6 @@ const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   display: "swap",
-});
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["700", "800"],
-  display: "swap",
-  preload: false,
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-  preload: false,
-});
-
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  display: "swap",
-  preload: false,
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space",
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  display: "swap",
-  preload: false,
 });
 
 const DEFAULT_TITLE = "SabelaLogic | Web, App & Software Development in Bloemfontein";
@@ -113,16 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en-ZA"
-      className={[
-        newsreader.variable,
-        plexMono.variable,
-        plexSans.variable,
-        syne.variable,
-        cormorant.variable,
-        bricolage.variable,
-        spaceGrotesk.variable,
-        "h-full",
-      ].join(" ")}
+      className={[newsreader.variable, plexMono.variable, plexSans.variable, "h-full"].join(" ")}
     >
       <body className="min-h-full overflow-x-clip bg-ink text-bone">
         <JsonLd data={organizationJsonLd()} />
