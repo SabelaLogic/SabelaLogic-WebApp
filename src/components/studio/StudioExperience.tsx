@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import dynamic from "next/dynamic";
@@ -64,16 +63,74 @@ export function StudioExperience({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    const jump = (top: number) => {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(top, { immediate: true, force: true });
+      } else {
+        window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
+      }
+    };
+    const hash = window.location.hash.slice(1);
+    let target: HTMLElement | null = null;
+    if (hash) {
+      try {
+        target = document.getElementById(decodeURIComponent(hash));
+      } catch {
+        target = document.getElementById(hash);
+      }
     }
+    const place = () => {
+      if (!target) {
+        jump(0);
+        return;
+      }
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      jump(Math.max(0, target.getBoundingClientRect().top + window.scrollY - margin));
+    };
+    place();
+    // Sections that render lazily can change height after the first jump, so
+    // settle on the same spot once more after layout has caught up.
+    const settle = target ? window.setTimeout(place, 350) : undefined;
     const timer = window.setTimeout(() => {
       ScrollTrigger.refresh();
     }, 120);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      if (settle !== undefined) window.clearTimeout(settle);
+    };
   }, [pathname]);
+
+  // Jumping between anchors on the same page does not change the pathname,
+  // so follow hash changes separately.
+  useEffect(() => {
+    const onHash = () => {
+      const hash = window.location.hash.slice(1);
+      if (!hash) return;
+      let target: HTMLElement | null = null;
+      try {
+        target = document.getElementById(decodeURIComponent(hash));
+      } catch {
+        target = document.getElementById(hash);
+      }
+      if (!target) return;
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - margin);
+      if (lenisRef.current) lenisRef.current.scrollTo(top, { immediate: true, force: true });
+      else window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  // On phones the menu links sit in a closed drawer, so they are not
+  // prefetched until the menu opens. Warm the main tabs once the page is idle.
+  const router = useRouter();
+  useEffect(() => {
+    if (!idleReady) return;
+    for (const href of ["/", "/work", "/systems", "/start-a-build"]) {
+      if (href !== pathname) router.prefetch(href);
+    }
+  }, [idleReady, pathname, router]);
 
   useEffect(() => {
     const isFine =
@@ -144,17 +201,7 @@ export function StudioExperience({ children }: { children: React.ReactNode }) {
       )}
       {idleReady && <AmbientEventsLayer />}
       {idleReady && <WeightedMotion />}
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={pathname}
-          initial={{ opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -26 }}
-          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {children}
-        </motion.div>
-      </AnimatePresence>
+      {children}
     </>
   );
 }

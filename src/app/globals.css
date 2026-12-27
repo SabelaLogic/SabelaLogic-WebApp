@@ -1833,3 +1833,9 @@ html.lenis body {
 
   .wm-pressed { scale: 0.9; }
 }
+
+/* Below-the-fold sections on the work page: skip layout and paint until they near the screen. */
+.sl-defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1600px;
+}

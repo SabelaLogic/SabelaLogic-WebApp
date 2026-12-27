@@ -167,10 +167,10 @@ export function WorkShowroom() {
       </section>
 
       {/* TRANSITION 1: DEPTH-OF-FIELD PARALLAX (DARK -> WARM CHALK) */}
-      <DepthOfFieldParallaxBridge direction="dark-to-light" />
+      <div className="sl-defer-section"><DepthOfFieldParallaxBridge direction="dark-to-light" /></div>
 
       {/* SILO 02: WARM CHALK — FILTERABLE LIVE CLIENT ARCHIVE (Bricolage Grotesque + KineticMaskHeading + Deep Crimson) */}
-      <section className="sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
+      <section className="sl-defer-section sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
         <ParallaxLayer speed={-18} className="pointer-events-none absolute -inset-y-14 inset-x-0 opacity-[0.06]">
           <div className="h-full w-full bg-[radial-gradient(#c23627_1px,transparent_1px)] [background-size:28px_28px]" />
         </ParallaxLayer>
@@ -290,10 +290,10 @@ export function WorkShowroom() {
       </section>
 
       {/* TRANSITION 2: HONEYCOMB HEX LIFT (WARM CHALK -> DEEP OBSIDIAN) */}
-      <HoneycombHexLiftBridge direction="light-to-dark" />
+      <div className="sl-defer-section"><HoneycombHexLiftBridge direction="light-to-dark" /></div>
 
       {/* SILO 03: DEEP OBSIDIAN — FLAGSHIP SYSTEMS (Chakra Petch + ScrambleDecodeHeading + Emerald) */}
-      <section id="flagship-systems" className="relative overflow-hidden bg-[#04070d] py-28 sm:py-40">
+      <section id="flagship-systems" className="sl-defer-section relative overflow-hidden bg-[#04070d] py-28 sm:py-40">
         <ScrollDriftField variant="scrub-columns" tone="dark" />
         <DeferredMount whenNearOnly rootMargin="900px 0px"><NocturneForestCanvas /></DeferredMount>
         <ParallaxLayer
@@ -532,7 +532,7 @@ export function WorkShowroom() {
 
 
       {/* SILO 03B: DEEP OBSIDIAN — BRANDED GAMES & INTERACTIVE PLAYGROUND */}
-      <section id="branded-games" className="sl-texture-obsidian relative overflow-hidden border-t border-hairline py-24 sm:py-32">
+      <section id="branded-games" className="sl-defer-section sl-texture-obsidian relative overflow-hidden border-t border-hairline py-24 sm:py-32">
         <ScrollDriftField variant="mirror-diagonals" tone="dark" />
         <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -620,10 +620,10 @@ export function WorkShowroom() {
       </section>
 
       {/* TRANSITION 3: ATMOSPHERIC DISSOLVE (DEEP OBSIDIAN -> WARM CHALK) */}
-      <AtmosphericDissolveBridge direction="dark-to-light" />
+      <div className="sl-defer-section"><AtmosphericDissolveBridge direction="dark-to-light" /></div>
 
       {/* SILO 04: WARM CHALK — ENGINEERING ROSTER (Archivo Black + OutlineToFillHeading + Deep Indigo + Physics Chips) */}
-      <section id="product-builds" className="sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
+      <section id="product-builds" className="sl-defer-section sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
         <ScrollDriftField variant="parallax-blocks" tone="light" />
         <DeferredMount whenNearOnly rootMargin="900px 0px"><WeightlessDriftLayer /></DeferredMount>
         <ParallaxLayer speed={-16} className="pointer-events-none absolute -inset-y-14 inset-x-0 opacity-[0.06]">

@@ -21,6 +21,7 @@ import {
   SYSTEM_PRODUCT_BUILDS,
 } from "@/lib/data/portfolio-builds";
 import dynamic from "next/dynamic";
+import { DeferredMount } from "@/components/studio/DeferredMount";
 const DepthCorridorCanvas = dynamic(() => import("@/components/studio/LuminousDepthStage").then((m) => m.DepthCorridorCanvas), { ssr: false });
 import { TiltCard } from "@/components/studio/TiltCard";
 import {
@@ -463,7 +464,7 @@ export function SystemsStudio() {
         <ScrollDriftField variant="scrub-columns" tone="dark" />
         {/* Sticky full-viewport glowing 3D world you travel through as you scroll */}
         <div className="pointer-events-none sticky top-0 h-[100svh] w-full overflow-hidden">
-          <DepthCorridorCanvas />
+          <DeferredMount whenNearOnly rootMargin="900px 0px"><DepthCorridorCanvas /></DeferredMount>
         </div>
 
         {/* Staggered editorial product journey overlaid with wide-open center corridor */}
