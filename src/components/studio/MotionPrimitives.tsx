@@ -38,6 +38,7 @@ function useSiloFontOnApproach(
   immediate = false,
 ) {
   useEffect(() => {
+    startPageDisplayFontLoader();
     const el = ref.current;
     if (!el) return;
     const needsFont = Object.keys(SILO_FONT_MAP).some((cls) => className.includes(cls));
@@ -60,6 +61,77 @@ function useSiloFontOnApproach(
   }, [ref, className, immediate]);
 }
 
+
+const DISPLAY_FONT_SELECTOR = Object.keys(SILO_FONT_MAP)
+  .map((cls) => `.${cls}`)
+  .join(",");
+let pageFontLoaderStarted = false;
+
+/**
+ * Page-wide on-demand loader: watches every element that carries a display
+ * font class (not only the animated headline components) and loads that
+ * family once the element approaches the viewport. A MutationObserver picks
+ * up elements added later by filters or client-side navigation.
+ */
+function startPageDisplayFontLoader() {
+  if (pageFontLoaderStarted || typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
+  pageFontLoaderStarted = true;
+
+  const watching = new WeakSet<Element>();
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        ensureSiloFont(Array.from(entry.target.classList).join(" "));
+        watching.delete(entry.target);
+        io.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "420px 0px" },
+  );
+
+  const consider = (el: Element) => {
+    if (watching.has(el)) return;
+    const pending = Object.keys(SILO_FONT_MAP).some(
+      (cls) => el.classList.contains(cls) && !loadedFonts.has(cls),
+    );
+    if (!pending) return;
+    watching.add(el);
+    io.observe(el);
+  };
+
+  const scan = (root: Element | Document) => {
+    if (root instanceof Element && root.matches(DISPLAY_FONT_SELECTOR)) consider(root);
+    root.querySelectorAll(DISPLAY_FONT_SELECTOR).forEach(consider);
+  };
+
+  const mo = new MutationObserver((records) => {
+    for (const record of records) {
+      if (record.type === "attributes") {
+        consider(record.target as Element);
+        continue;
+      }
+      record.addedNodes.forEach((node) => {
+        if (node instanceof Element) scan(node);
+      });
+    }
+  });
+
+  const begin = () => {
+    scan(document);
+    mo.observe(document.documentElement, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", begin, { once: true });
+  } else {
+    begin();
+  }
+}
 
 /**
  * 1. SplitHeadline — Rising letters one by one (GSAP ScrollTrigger).
