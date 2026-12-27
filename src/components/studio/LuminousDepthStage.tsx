@@ -493,16 +493,20 @@ export function NocturneForestCanvas() {
     let time = 0.8;
 
     const drawTreeLayer = (layerIdx: 0 | 1 | 2, lightX: number, lightY: number) => {
-      const baseColor =
-        layerIdx === 0 ? "#091526" : layerIdx === 1 ? "#060e19" : "#04070d";
-      const rimAlpha = layerIdx === 0 ? 0.42 : layerIdx === 1 ? 0.58 : 0.72;
+      const phone = w < 768;
+      // Phone trunks are scaled down so the narrow screen keeps an open clearing
+      const treeScale = phone ? 0.46 : 1;
+      const baseColor = phone
+        ? layerIdx === 0 ? "#0c1d36" : layerIdx === 1 ? "#081426" : "#050b16"
+        : layerIdx === 0 ? "#091526" : layerIdx === 1 ? "#060e19" : "#04070d";
+      const rimAlpha = (layerIdx === 0 ? 0.42 : layerIdx === 1 ? 0.58 : 0.72) * (phone ? 1.35 : 1);
 
       for (const t of trees) {
         if (t.layer !== layerIdx) continue;
         const parallaxX = (lightX / w - 0.5) * (layerIdx === 0 ? -12 : layerIdx === 1 ? 14 : 30);
         const x = t.xFrac * w + parallaxX;
         const topX = x + t.lean;
-        const halfW = t.width * 0.5;
+        const halfW = t.width * 0.5 * treeScale;
 
         // Trunk polygon
         ctx.beginPath();
@@ -527,26 +531,26 @@ export function NocturneForestCanvas() {
           ctx.lineTo(x - halfW * 1.35, h + 10);
         }
         ctx.strokeStyle = `rgba(96, 205, 255, ${rimStrength})`;
-        ctx.lineWidth = layerIdx === 2 ? 2.6 : 1.5;
+        ctx.lineWidth = (layerIdx === 2 ? 2.6 : 1.5) * (phone ? 1.2 : 1);
         ctx.stroke();
 
         // Branches & canopy foliage
         for (const b of t.branches) {
           const by = b.yFrac * h;
           const bx = x + (topX - x) * (1 - b.yFrac);
-          const ex = bx + Math.cos(b.angle) * b.len * b.dir;
-          const ey = by + Math.sin(b.angle) * b.len;
+          const ex = bx + Math.cos(b.angle) * b.len * b.dir * treeScale;
+          const ey = by + Math.sin(b.angle) * b.len * treeScale;
           ctx.beginPath();
           ctx.moveTo(bx, by);
           ctx.lineTo(ex, ey);
           ctx.strokeStyle = baseColor;
-          ctx.lineWidth = Math.max(2.5, t.width * 0.2);
+          ctx.lineWidth = Math.max(2.5, t.width * 0.2 * treeScale);
           ctx.lineCap = "round";
           ctx.stroke();
 
           // Subtle canopy cluster silhouette
           ctx.beginPath();
-          ctx.ellipse(ex, ey, b.len * 0.52, b.len * 0.22, b.angle * b.dir * 0.5, 0, Math.PI * 2);
+          ctx.ellipse(ex, ey, b.len * 0.52 * treeScale, b.len * 0.22 * treeScale, b.angle * b.dir * 0.5, 0, Math.PI * 2);
           ctx.fillStyle = baseColor;
           ctx.fill();
         }
@@ -574,12 +578,13 @@ export function NocturneForestCanvas() {
       const ly = stageH * (pointer.active ? autoY * 0.65 + Math.min(0.6, pointer.y) * 0.35 : autoY);
 
       // Vivid cinematic blue light orb & halo behind the forest silhouettes
-      const orbRadius = Math.max(w * 0.46, 520);
+      const phoneView = w < 768;
+      const orbRadius = phoneView ? Math.max(w * 0.95, 340) : Math.max(w * 0.46, 520);
       const orbGlow = ctx.createRadialGradient(lx, ly, 8, lx, ly, orbRadius);
       orbGlow.addColorStop(0, "rgba(225, 248, 255, 1)");
       orbGlow.addColorStop(0.08, "rgba(110, 218, 255, 0.92)");
-      orbGlow.addColorStop(0.24, "rgba(38, 168, 248, 0.55)");
-      orbGlow.addColorStop(0.52, "rgba(14, 102, 198, 0.22)");
+      orbGlow.addColorStop(0.24, phoneView ? "rgba(48, 178, 255, 0.82)" : "rgba(38, 168, 248, 0.55)");
+      orbGlow.addColorStop(0.52, phoneView ? "rgba(20, 120, 220, 0.42)" : "rgba(14, 102, 198, 0.22)");
       orbGlow.addColorStop(1, "rgba(4, 7, 13, 0)");
       ctx.fillStyle = orbGlow;
       ctx.fillRect(0, 0, w, h);
@@ -601,8 +606,8 @@ export function NocturneForestCanvas() {
         const y2 = ly + Math.cos(ang + spread) * rayLen;
 
         const rg = ctx.createLinearGradient(lx, ly, (x1 + x2) * 0.5, (y1 + y2) * 0.5);
-        rg.addColorStop(0, "rgba(160, 234, 255, 0.42)");
-        rg.addColorStop(0.36, "rgba(56, 189, 248, 0.22)");
+        rg.addColorStop(0, phoneView ? "rgba(180, 240, 255, 0.7)" : "rgba(160, 234, 255, 0.42)");
+        rg.addColorStop(0.36, phoneView ? "rgba(70, 196, 255, 0.42)" : "rgba(56, 189, 248, 0.22)");
         rg.addColorStop(1, "rgba(14, 116, 200, 0)");
 
         ctx.beginPath();
@@ -1054,16 +1059,22 @@ export function WeightlessDriftLayer() {
 
     const initFeathers = () => {
       feathers.length = 0;
-      const count = isMobile() ? 22 : 48;
+      const count = isMobile() ? Math.max(40, Math.round(h / 62)) : 48;
+      const phone = isMobile();
       for (let i = 0; i < count; i++) {
         const depth = 0.55 + Math.random() * 0.65;
+        // Phones: keep most feathers drifting in the side margins beside the cards
+        let fx = Math.random() * w;
+        if (phone && i % 4 !== 3) {
+          fx = i % 2 === 0 ? w * (0.035 + Math.random() * 0.05) : w * (0.915 + Math.random() * 0.05);
+        }
         feathers.push({
-          x: Math.random() * w,
+          x: fx,
           y: Math.random() * h,
-          size: (26 + Math.random() * 26) * depth,
+          size: (26 + Math.random() * 26) * depth * (phone ? 0.95 : 1),
           angle: Math.random() * Math.PI * 2,
           spinSpeed: (Math.random() - 0.5) * 0.55,
-          swayAmp: 22 + Math.random() * 34,
+          swayAmp: (22 + Math.random() * 34) * (phone ? 0.18 : 1),
           swayFreq: 0.45 + Math.random() * 0.55,
           fallSpeed: (10 + Math.random() * 14) * depth,
           phase: Math.random() * Math.PI * 2,
@@ -1107,26 +1118,27 @@ export function WeightlessDriftLayer() {
     );
     io.observe(canvas);
 
+    const featherBoost = isMobile() ? 2.6 : 1;
     const paletteMap: Record<DriftFeather["tone"], { fill: string; edge: string; quill: string }> = {
       obsidian: {
-        fill: "rgba(38, 42, 58, 0.22)",
-        edge: "rgba(38, 42, 58, 0.38)",
-        quill: "rgba(30, 34, 48, 0.52)",
+        fill: `rgba(38, 42, 58, ${Math.min(0.85, 0.22 * featherBoost)})`,
+        edge: `rgba(38, 42, 58, ${Math.min(0.85, 0.38 * featherBoost)})`,
+        quill: `rgba(30, 34, 48, ${Math.min(0.85, 0.52 * featherBoost)})`,
       },
       crimson: {
-        fill: "rgba(214, 78, 64, 0.22)",
-        edge: "rgba(196, 62, 48, 0.38)",
-        quill: "rgba(168, 48, 38, 0.5)",
+        fill: `rgba(214, 78, 64, ${Math.min(0.85, 0.22 * featherBoost)})`,
+        edge: `rgba(196, 62, 48, ${Math.min(0.85, 0.38 * featherBoost)})`,
+        quill: `rgba(168, 48, 38, ${Math.min(0.85, 0.5 * featherBoost)})`,
       },
       amber: {
-        fill: "rgba(212, 146, 48, 0.24)",
-        edge: "rgba(186, 118, 28, 0.4)",
-        quill: "rgba(156, 94, 18, 0.52)",
+        fill: `rgba(212, 146, 48, ${Math.min(0.85, 0.24 * featherBoost)})`,
+        edge: `rgba(186, 118, 28, ${Math.min(0.85, 0.4 * featherBoost)})`,
+        quill: `rgba(156, 94, 18, ${Math.min(0.85, 0.52 * featherBoost)})`,
       },
       indigo: {
-        fill: "rgba(92, 82, 212, 0.2)",
-        edge: "rgba(76, 66, 188, 0.36)",
-        quill: "rgba(62, 54, 162, 0.48)",
+        fill: `rgba(92, 82, 212, ${Math.min(0.85, 0.2 * featherBoost)})`,
+        edge: `rgba(76, 66, 188, ${Math.min(0.85, 0.36 * featherBoost)})`,
+        quill: `rgba(62, 54, 162, ${Math.min(0.85, 0.48 * featherBoost)})`,
       },
     };
 

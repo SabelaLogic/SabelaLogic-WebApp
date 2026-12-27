@@ -428,12 +428,38 @@ export function InteractiveDriveArena() {
         setKnockedCount(0);
       };
 
+      // Narrow (phone) framing: pull the studio camera back along its view
+      // direction until the whole car and all six SABELA letters fit.
+      let narrowFrame = false;
+      let framePull = 1;
+      const baseDir = new THREE.Vector3(0 - 0.5, 10.5 - 0.4, 13.8 - 0);
+      const baseDist = baseDir.length();
+      baseDir.normalize();
       const resize = () => {
         const rect = mount.getBoundingClientRect();
         const rw = Math.max(1, rect.width);
         const rh = Math.max(1, rect.height);
         camera.aspect = rw / rh;
+        narrowFrame = rw < 640 || camera.aspect < 1.25;
+        if (narrowFrame) {
+          camera.fov = 46;
+          const neededWidth = 23.5; // car rear (~-7.5) to last letter (~8.7) plus margin
+          const halfTan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+          const visibleWidth = 2 * baseDist * halfTan * camera.aspect;
+          framePull = Math.max(1, neededWidth / visibleWidth);
+        } else {
+          camera.fov = 40;
+          framePull = 1;
+        }
         camera.updateProjectionMatrix();
+        if (narrowFrame) {
+          camera.position.set(
+            0.6 + baseDir.x * baseDist * framePull,
+            0.4 + baseDir.y * baseDist * framePull,
+            baseDir.z * baseDist * framePull
+          );
+          camera.lookAt(0.6, 0.4, 0);
+        }
         renderer.setSize(rw, rh, false);
       };
       resize();
@@ -635,12 +661,24 @@ export function InteractiveDriveArena() {
           setKnockedCount(knockedNow);
         }
 
+        if (narrowFrame) {
+          // Phone: fixed, pulled-back framing centred between the car and the letters
+          const k = Math.min(1, dt * 4);
+          const cx = 0.6 + baseDir.x * baseDist * framePull;
+          const cy = 0.4 + baseDir.y * baseDist * framePull;
+          const cz = 0 + baseDir.z * baseDist * framePull;
+          camera.position.x += (cx - camera.position.x) * k;
+          camera.position.y += (cy - camera.position.y) * k;
+          camera.position.z += (cz - camera.position.z) * k;
+          camera.lookAt(0.6, 0.4, 0);
+        } else {
         // Smooth studio camera subtly follows car without losing the arena
         const targetCamX = car.x * 0.28 + 0.4;
         const targetCamZ = 13.6 + car.z * 0.2;
         camera.position.x += (targetCamX - camera.position.x) * Math.min(1, dt * 4);
         camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 4);
         camera.lookAt(car.x * 0.22 + 0.6, 0.5, car.z * 0.22);
+        }
 
         renderer.render(scene, camera);
       };
@@ -739,7 +777,7 @@ export function InteractiveDriveArena() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline/80 bg-ink-raised/90 px-4 py-2.5 sm:px-5">
         <div className="flex items-center gap-2.5 font-mono text-[10.5px] tracking-[0.16em]">
           <span className="h-2 w-2 rounded-full bg-signal shadow-[0_0_8px_#e04a3a]" />
-          <span className="font-semibold text-bone">3D DRIVE ARENA</span>
+          <span className="font-semibold text-bone">Take a drive</span>
           <span className="hidden text-grey sm:inline">·</span>
           <span className="hidden text-bone-dim sm:inline">
             {focused ? "Use WASD or Arrow keys" : "Click to steer with keys, or drag the drive pad"}
@@ -767,7 +805,7 @@ export function InteractiveDriveArena() {
         {!ready && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#090b10]">
             <span className="font-mono text-[11px] tracking-[0.18em] text-grey">
-              LOADING 3D ARENA...
+              Getting the car ready...
             </span>
           </div>
         )}

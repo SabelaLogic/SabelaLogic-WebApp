@@ -485,7 +485,8 @@ export function SystemsStudio() {
           </div>
 
           {/* Staggered left/right floating cards keep the central 3D portal horizon wide open */}
-          <div className="mt-20 space-y-12 sm:mt-24 sm:space-y-20">
+          {/* Phones: open stretch of corridor before the first card, generous gaps between cards */}
+          <div className="mt-44 space-y-24 sm:mt-24 sm:space-y-20">
             {SYSTEM_PRODUCT_BUILDS.map((item, idx) => {
               const alignRight = idx % 2 === 1;
               return (
@@ -493,8 +494,8 @@ export function SystemsStudio() {
                   id={`product-${item.id}`}
                   key={item.id}
                   className={[
-                    "w-full md:w-[46%] lg:w-[43%]",
-                    alignRight ? "md:ml-auto" : "md:mr-auto",
+                    "w-[80%] md:w-[46%] lg:w-[43%]",
+                    alignRight ? "ml-auto" : "mr-auto",
                   ].join(" ")}
                 >
                   <div className="sl-glow-card group">

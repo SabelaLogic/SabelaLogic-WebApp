@@ -665,7 +665,7 @@ export function WorkShowroom() {
             </div>
           </div>
 
-          <div className="sl-weightless-stage mt-14 grid items-start gap-x-9 gap-y-12 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-11 lg:gap-y-16">
+          <div className="sl-weightless-stage mt-14 grid items-start gap-x-9 gap-y-20 px-6 md:grid-cols-2 md:gap-y-12 md:px-0 lg:grid-cols-3 lg:gap-x-11 lg:gap-y-16">
             {visibleArchive.map((proj, idx) => {
               const colOffset =
                 idx % 3 === 1

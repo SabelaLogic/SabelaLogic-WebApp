@@ -1607,6 +1607,25 @@ html.lenis body {
 .sl-weightless-card-tilt:hover {
   animation-play-state: paused;
 }
+/* Phones: gentler weightless drift so stacked full-width cards never collide */
+/* Gentle alternating tilt (about 1.5deg) with a soft vertical drift */
+@keyframes slWeightlessDriftMobileA {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.6deg); }
+  50% { transform: translate3d(0, -9px, 0) rotate(-0.7deg); }
+}
+@keyframes slWeightlessDriftMobileB {
+  0%, 100% { transform: translate3d(0, -6px, 0) rotate(1.7deg); }
+  50% { transform: translate3d(0, 5px, 0) rotate(0.8deg); }
+}
+@keyframes slWeightlessDriftMobileC {
+  0%, 100% { transform: translate3d(0, -3px, 0) rotate(-1.3deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(1.3deg); }
+}
+@media (max-width: 767px) {
+  .sl-weightless-card { animation-name: slWeightlessDriftMobileA; }
+  .sl-weightless-card-alt { animation-name: slWeightlessDriftMobileB; }
+  .sl-weightless-card-tilt { animation-name: slWeightlessDriftMobileC; }
+}
 @media (prefers-reduced-motion: reduce) {
   .sl-weightless-card,
   .sl-weightless-card-alt,
