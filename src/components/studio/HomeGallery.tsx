@@ -168,14 +168,10 @@ export function HomeGallery() {
           speed={-24}
           className="pointer-events-none absolute -inset-y-20 inset-x-0 opacity-[0.1] mix-blend-multiply"
         >
-          <Image
-            src="/hero/bg-2.webp"
-            alt=""
-            fill
-            loading="lazy"
-            sizes="100vw"
-            className="object-cover object-center grayscale contrast-125"
-          />
+          <picture>
+            <source media="(max-width: 640px)" srcSet="/hero/bg-2-mobile.webp" type="image/webp" />
+            <img src="/hero/bg-2.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-center grayscale contrast-125" />
+          </picture>
         </ParallaxLayer>
         <ParallaxLayer
           speed={26}
@@ -264,14 +260,10 @@ export function HomeGallery() {
       {/* SILO 03: DEEP OBSIDIAN — ARCHITECTURAL CRAFT & CLIENT SHOWCASE (Cormorant Garamond + UnderlineDrawHeading + Amber + Particle Field) */}
       <section className="sl-texture-obsidian relative overflow-hidden py-24 sm:py-36">
         <ParallaxLayer speed={-18} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.15]">
-          <Image
-            src="/hero/bg-3.webp"
-            alt=""
-            fill
-            loading="lazy"
-            sizes="100vw"
-            className="object-cover object-center"
-          />
+          <picture>
+            <source media="(max-width: 640px)" srcSet="/hero/bg-3-mobile.webp" type="image/webp" />
+            <img src="/hero/bg-3.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-center" />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/60 to-ink" />
         </ParallaxLayer>
 

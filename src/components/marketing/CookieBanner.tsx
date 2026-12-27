@@ -38,7 +38,7 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label="Cookie notice"
-      className="fixed bottom-3 left-[62px] right-[62px] z-[55] flex items-center justify-between gap-2 rounded-full border border-hairline bg-ink-raised/94 px-3 py-1.5 font-mono backdrop-blur-[14px] transition-all duration-300 ease-out sm:bottom-3.5 sm:left-[68px] sm:right-auto sm:max-w-[350px] sm:gap-3 sm:px-3.5 sm:py-2"
+      className="fixed bottom-3 left-[62px] right-[74px] z-[55] flex items-center justify-between gap-2 rounded-full border border-hairline bg-ink-raised/94 px-3 py-1.5 font-mono backdrop-blur-[14px] transition-all duration-300 ease-out sm:bottom-3.5 sm:left-[68px] sm:right-auto sm:max-w-[350px] sm:gap-3 sm:px-3.5 sm:py-2"
       style={{
         boxShadow: "rgba(0,0,0,0.6) 0 8px 24px 2px",
         opacity: entered ? 1 : 0,
@@ -46,7 +46,7 @@ export function CookieBanner() {
       }}
     >
       <p className="m-0 text-[10.5px] leading-[1.35] text-bone-dim">
-        Basic analytics only — nothing sold.
+        <span className="sm:hidden">Basic analytics</span><span className="hidden sm:inline">Basic analytics only — nothing sold.</span>
       </p>
       <div className="flex shrink-0 items-center gap-1.5">
         <button
