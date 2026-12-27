@@ -33,6 +33,7 @@ import {
   DepthOfFieldParallaxBridge,
   KineticLouvreBridge,
 } from "@/components/transitions/SiloBridges";
+import { ScrollDriftField } from "@/components/studio/ScrollDriftField";
 
 const STUDIO_DOORWAYS = [
   {
@@ -168,6 +169,7 @@ export function HomeGallery() {
 
       {/* SILO 02: WARM CHALK — FOUNDATION FIRST & 5 LEAKS (Syne + OutlineToFillHeading + Deep Terracotta + Physics Chips) */}
       <section className="sl-texture-chalk relative overflow-hidden py-24 sm:py-36">
+        <ScrollDriftField variant="glide-lines" tone="light" />
         <ParallaxLayer
           speed={-24}
           className="pointer-events-none absolute -inset-y-20 inset-x-0 opacity-[0.1] mix-blend-multiply"
@@ -264,6 +266,7 @@ export function HomeGallery() {
 
       {/* SILO 03: DEEP OBSIDIAN — ARCHITECTURAL CRAFT & CLIENT SHOWCASE (Cormorant Garamond + UnderlineDrawHeading + Amber + Particle Field) */}
       <section className="sl-texture-obsidian relative overflow-hidden py-24 sm:py-36">
+        <ScrollDriftField variant="parallax-blocks" tone="dark" />
         <ParallaxLayer speed={-18} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.15]">
           <picture>
             <source media="(max-width: 640px)" srcSet="/hero/bg-3-mobile.avif" type="image/avif" />
@@ -459,6 +462,7 @@ export function HomeGallery() {
 
       {/* SILO 04: WARM CHALK — DOORWAYS & ROI PROOF (Fraunces + ScrollColourShiftHeading + Deep Teal) */}
       <section className="sl-texture-chalk relative overflow-hidden py-24 sm:py-36">
+        <ScrollDriftField variant="stagger-rails" tone="light" />
         <ParallaxLayer speed={-18} className="pointer-events-none absolute -inset-y-12 inset-x-0">
           <DeferredMount>
             <BouncyFlatShapes variant="chalk" />

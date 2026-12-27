@@ -9,6 +9,7 @@ import { AccentText } from "@/components/marketing/AccentText";
 import { LiveDot } from "@/components/marketing/LiveDot";
 import { breadcrumbJsonLd, collectionJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { ScrollDriftField } from "@/components/studio/ScrollDriftField";
 
 export const metadata: Metadata = pageMetadata({
   title: "Web, App & Automation Guides for SA Businesses | SabelaLogic",
@@ -37,7 +38,8 @@ export default function BlogIndex() {
       />
       <Nav />
       <main id="main-content">
-        <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">
+        <section className="relative overflow-hidden border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">
+        <ScrollDriftField variant="glide-lines" tone="dark" />
           <div className="mx-auto max-w-[1180px]">
             <div className="mb-3.5 flex items-center gap-2 text-[11px] tracking-[0.22em] text-signal">
               <LiveDot />

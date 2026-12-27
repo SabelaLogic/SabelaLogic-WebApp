@@ -44,6 +44,7 @@ import {
   DepthOfFieldParallaxBridge,
   HoneycombHexLiftBridge,
 } from "@/components/transitions/SiloBridges";
+import { ScrollDriftField } from "@/components/studio/ScrollDriftField";
 
 const CATEGORIES: WorkCategory[] = ["All", "Finance", "Beauty & Salon", "IT & Retail"];
 
@@ -288,6 +289,7 @@ export function WorkShowroom() {
 
       {/* SILO 03: DEEP OBSIDIAN — FLAGSHIP SYSTEMS (Chakra Petch + ScrambleDecodeHeading + Emerald) */}
       <section id="flagship-systems" className="relative overflow-hidden bg-[#04070d] py-28 sm:py-40">
+        <ScrollDriftField variant="scrub-columns" tone="dark" />
         <NocturneForestCanvas />
         <ParallaxLayer
           speed={28}
@@ -526,6 +528,7 @@ export function WorkShowroom() {
 
       {/* SILO 03B: DEEP OBSIDIAN — BRANDED GAMES & INTERACTIVE PLAYGROUND */}
       <section id="branded-games" className="sl-texture-obsidian relative overflow-hidden border-t border-hairline py-24 sm:py-32">
+        <ScrollDriftField variant="mirror-diagonals" tone="dark" />
         <div className="relative z-10 mx-auto max-w-[1260px] px-[clamp(16px,4vw,48px)]">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-[700px]">
@@ -616,6 +619,7 @@ export function WorkShowroom() {
 
       {/* SILO 04: WARM CHALK — ENGINEERING ROSTER (Archivo Black + OutlineToFillHeading + Deep Indigo + Physics Chips) */}
       <section id="product-builds" className="sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
+        <ScrollDriftField variant="parallax-blocks" tone="light" />
         <WeightlessDriftLayer />
         <ParallaxLayer speed={-16} className="pointer-events-none absolute -inset-y-14 inset-x-0 opacity-[0.06]">
           <div className="h-full w-full bg-[radial-gradient(#4338ca_1px,transparent_1px)] [background-size:26px_26px]" />

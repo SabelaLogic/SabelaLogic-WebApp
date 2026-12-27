@@ -1640,3 +1640,90 @@ html.lenis body {
   content-visibility: auto;
   contain-intrinsic-size: auto 6000px;
 }
+/* Weighted scroll layer: decorative lines, blocks and flat shapes that move
+   with the shared scroll source. Transform-only; resting state is the
+   composed layout below. */
+.wm-field {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+/* The field's section becomes its own stacking context so the field stays
+   above the section background but behind every piece of content. */
+:where(section, div):has(> .wm-field) {
+  isolation: isolate;
+}
+.wm-shape {
+  position: absolute;
+  display: block;
+}
+.wm-tone-dark .wm-shape { --wm-c: rgba(242, 239, 233, 0.42); --wm-a: rgba(224, 74, 58, 0.72); }
+.wm-tone-light .wm-shape { --wm-c: rgba(28, 24, 20, 0.4); --wm-a: rgba(154, 71, 31, 0.7); }
+.wm-hline {
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--wm-c), var(--wm-c) 70%, transparent);
+}
+.wm-hline:nth-of-type(3n) { height: 3px; background: linear-gradient(90deg, var(--wm-a), var(--wm-a) 70%, transparent); }
+.wm-hline:nth-of-type(even) { background: linear-gradient(270deg, var(--wm-c), var(--wm-c) 70%, transparent); }
+.wm-field[data-wm-field="glide-lines"],
+.wm-field[data-wm-field="mirror-diagonals"] {
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 12px, transparent 30px, transparent calc(100% - 30px), #000 calc(100% - 12px), #000 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 12px, transparent 30px, transparent calc(100% - 30px), #000 calc(100% - 12px), #000 100%);
+}
+@media (min-width: 1024px) {
+  .wm-field[data-wm-field="glide-lines"],
+  .wm-field[data-wm-field="mirror-diagonals"] {
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 5%, transparent 13%, transparent 87%, #000 95%, #000 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 5%, transparent 13%, transparent 87%, #000 95%, #000 100%);
+  }
+}
+.wm-column {
+  top: 22%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--wm-c), transparent);
+}
+.wm-column:nth-of-type(odd) { width: 2px; background: linear-gradient(180deg, transparent, var(--wm-a), transparent); }
+.wm-block {
+  border: 1px solid var(--wm-c);
+  background: color-mix(in srgb, var(--wm-c) 22%, transparent);
+}
+.wm-block:nth-of-type(2) { border-color: var(--wm-a); }
+.wm-diag {
+  width: 26%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--wm-c), transparent);
+}
+.wm-diag-left { rotate: 32deg; transform-origin: left center; }
+.wm-diag-right { rotate: -32deg; transform-origin: right center; }
+.wm-diag:nth-of-type(4n + 1) { background: linear-gradient(90deg, transparent, var(--wm-a), transparent); }
+.wm-rail {
+  bottom: 0;
+  height: 36px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--wm-c));
+  transform-origin: bottom center;
+}
+.wm-rail:nth-of-type(3n) { width: 2px; background: linear-gradient(180deg, transparent, var(--wm-a)); }
+
+/* Spring press on buttons and cards */
+.wm-spring {
+  transition: scale 520ms cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+.wm-pressed {
+  scale: 0.955;
+  transition: scale 110ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (max-width: 640px) {
+  .wm-block { opacity: 0.9; }
+  .wm-diag { width: 34%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wm-shape, .wm-spring, .wm-pressed { translate: none !important; rotate: none; scale: none !important; }
+  .wm-diag-left { rotate: 32deg; }
+  .wm-diag-right { rotate: -32deg; }
+}

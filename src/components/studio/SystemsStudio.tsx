@@ -51,6 +51,7 @@ import {
   HoneycombHexLiftBridge,
   KineticLouvreBridge,
 } from "@/components/transitions/SiloBridges";
+import { ScrollDriftField } from "@/components/studio/ScrollDriftField";
 
 type PhaseFilter = "all" | AgentPhase["id"];
 
@@ -121,6 +122,7 @@ export function SystemsStudio() {
 
       {/* SILO 02: WARM CHALK — FOUNDATION FIRST INFRASTRUCTURE (Outfit + UnderlineDrawHeading + Deep Ochre + Physics Chips) */}
       <section id="foundation-first" className="sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
+        <ScrollDriftField variant="glide-lines" tone="light" />
         <ParallaxLayer speed={-18} className="pointer-events-none absolute -inset-y-12 inset-x-0">
           <BouncyFlatShapes variant="chalk" />
         </ParallaxLayer>
@@ -219,6 +221,7 @@ export function SystemsStudio() {
 
       {/* ROOM 03: DEEP DARK — ALL 20 AI AGENT AUTOMATIONS ACROSS 5 PHASES (Space Grotesk + Interactive Filter) */}
       <section id="agents-20" className="sl-texture-obsidian relative overflow-hidden py-24 sm:py-32">
+        <ScrollDriftField variant="stagger-rails" tone="dark" />
         <ParallaxLayer speed={-24} className="pointer-events-none absolute -inset-y-16 inset-x-0 opacity-[0.12]">
           <Image src="/hero/bg-3.webp" alt="" fill loading="lazy" sizes="100vw" className="object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-ink via-ink/80 to-ink" />
@@ -343,6 +346,7 @@ export function SystemsStudio() {
 
       {/* SILO 04: WARM CHALK — DEPLOYMENT PLAYBOOK & ROI PROOF (Cormorant Garamond + ScrollColourShiftHeading + Deep Terracotta) */}
       <section id="deployment-playbook" className="sl-texture-chalk relative overflow-hidden py-24 sm:py-32">
+        <ScrollDriftField variant="mirror-diagonals" tone="light" />
         <ParallaxLayer speed={-16} className="pointer-events-none absolute -inset-y-14 inset-x-0 opacity-[0.06]">
           <div className="h-full w-full bg-[radial-gradient(#9a471f_1px,transparent_1px)] [background-size:28px_28px]" />
         </ParallaxLayer>
@@ -456,6 +460,7 @@ export function SystemsStudio() {
 
       {/* SILO 04B: IGLOO INC-INSPIRED STICKY 3D WORLD — LIVE PRODUCTS & OPERATIONAL APPS */}
       <section id="product-suite" className="relative border-b border-hairline bg-[#04060a]">
+        <ScrollDriftField variant="scrub-columns" tone="dark" />
         {/* Sticky full-viewport glowing 3D world you travel through as you scroll */}
         <div className="pointer-events-none sticky top-0 h-[100svh] w-full overflow-hidden">
           <DepthCorridorCanvas />

@@ -20,6 +20,7 @@ import {
 } from "@/components/studio/MotionPrimitives";
 import { BuildYourOneGenerator } from "@/components/studio/BuildYourOneGenerator";
 import { AtmosphericDissolveBridge, KineticLouvreBridge } from "@/components/transitions/SiloBridges";
+import { ScrollDriftField } from "@/components/studio/ScrollDriftField";
 
 export const metadata: Metadata = pageMetadata({
   title: "Start a Build: Build Your ONE Agent & Live Configurator | SabelaLogic",
@@ -84,6 +85,7 @@ export default function StartABuildPage() {
 
         {/* SILO 02: WARM CHALK — PROCESS & ZAR SCOPES (Fraunces + UnderlineDrawHeading + KineticMaskHeading + Deep Teal) */}
         <section className="sl-texture-chalk relative overflow-hidden py-20 sm:py-28">
+        <ScrollDriftField variant="mirror-diagonals" tone="light" />
           <ParallaxLayer
             speed={-16}
             className="pointer-events-none absolute -inset-y-12 inset-x-0 opacity-[0.06]"

@@ -9,6 +9,7 @@ import { CONTRIBUTORS } from "@/lib/data/contributors";
 import { CONTACT } from "@/lib/data/site-content";
 import { AccentText } from "@/components/marketing/AccentText";
 import { LiveDot } from "@/components/marketing/LiveDot";
+import { ScrollDriftField } from "@/components/studio/ScrollDriftField";
 
 export const metadata: Metadata = pageMetadata({
   title: "Meet Lunga Xhamela — Founder & Builder | SabelaLogic",
@@ -29,7 +30,8 @@ export default function TeamPage() {
       />
       <Nav />
       <main id="main-content">
-        <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">
+        <section className="relative overflow-hidden border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">
+        <ScrollDriftField variant="drift-blocks" tone="dark" />
           <div className="mx-auto max-w-[1180px]">
             <div className="mb-3.5 flex items-center gap-2 text-[11px] tracking-[0.22em] text-signal">
               <LiveDot />

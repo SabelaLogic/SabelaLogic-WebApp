@@ -14,6 +14,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { faqJsonLd } from "@/lib/structured-data";
 import { SERVICES_FAQS, SERVICES_STEPS } from "@/lib/data/page-content";
 import { LANDING_PAGES } from "@/lib/data/landing-pages";
+import { ScrollDriftField } from "@/components/studio/ScrollDriftField";
 
 export const metadata: Metadata = pageMetadata({
   title: "Web, App, Branded Games & Digital Store (ZAR) | SabelaLogic",
@@ -53,7 +54,7 @@ export default function ServicesPage() {
       <JsonLd data={gumroadCatalogJsonLd(GUMROAD_PRODUCTS, GUMROAD_BASE)} />
       <Nav />
       <main id="main-content">
-        <section className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">
+        <section className="relative overflow-hidden border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(56px,7vw,96px)]">
           <div className="mx-auto max-w-[1000px]">
             <div className="mb-3.5 flex items-center gap-2 text-[11px] tracking-[0.22em] text-signal">
               <LiveDot />
@@ -173,7 +174,8 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section id="digital-products" className="border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(40px,5vw,64px)]">
+        <section id="digital-products" className="relative overflow-hidden border-b border-hairline px-[clamp(16px,4vw,48px)] py-[clamp(40px,5vw,64px)]">
+        <ScrollDriftField variant="stagger-rails" tone="dark" />
           <div className="mx-auto max-w-[1000px]">
             <h2 className="mb-3 font-display text-[clamp(20px,2.6vw,26px)] font-semibold tracking-[-0.01em]">
               Digital products and templates

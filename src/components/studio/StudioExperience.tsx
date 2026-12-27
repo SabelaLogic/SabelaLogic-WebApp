@@ -8,6 +8,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import dynamic from "next/dynamic";
 import Lenis from "lenis";
 
+const WeightedMotion = dynamic(
+  () => import("@/components/studio/WeightedMotion").then((m) => m.WeightedMotion),
+  { ssr: false },
+);
+
 const AmbientEventsLayer = dynamic(
   () => import("@/components/studio/AmbientEventsLayer").then((m) => m.AmbientEventsLayer),
   { ssr: false },
@@ -138,6 +143,7 @@ export function StudioExperience({ children }: { children: React.ReactNode }) {
         </>
       )}
       {idleReady && <AmbientEventsLayer />}
+      {idleReady && <WeightedMotion />}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={pathname}
