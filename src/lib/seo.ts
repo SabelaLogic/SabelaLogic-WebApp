@@ -73,8 +73,8 @@ export function toolMetadata(tool: WorkshopTool): Metadata {
   });
 }
 
-export const BUSINESS_PHONE = "+27 66 147 2774";
-export const BUSINESS_EMAIL = "lunga@sabelalogic.co.za";
+export const BUSINESS_PHONE = "+27 74 842 4596";
+export const BUSINESS_EMAIL = "info@sabelalogic.co.za";
 
 /** Profiles that verifiably belong to SabelaLogic or its founder. */
 export const SAME_AS = [

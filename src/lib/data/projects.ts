@@ -35,10 +35,8 @@ export const PROJECTS: Project[] = [
     summary:
       "Live vehicle inventory and digital showroom for a working Bloemfontein dealership, built so the sales floor can publish real stock and on-lot photography straight from a phone.",
     stack: ["Cloudflare Workers", "D1", "R2", "GitHub Actions"],
-    href: "https://autoshowbloemfontein.co.za",
-    hrefLabel: "autoshowbloemfontein.co.za",
-    href2: "/autoshow-live-build",
-    href2Label: "WALK THE BUILD",
+    href: "/autoshow-live-build",
+    hrefLabel: "Walk the live build demo",
     image: "/brand/autoshow-live-trim.webp",
     slotHint: "Drop an AutoShow showroom screenshot",
     flag: true,
@@ -54,17 +52,6 @@ export const PROJECTS: Project[] = [
     hrefLabel: "awm-leadership-companion.web.app",
     image: "/brand/awm-leadership-companion.webp",
     flag: true,
-  },
-  {
-    name: "SocialB00str",
-    kind: "Social media growth service (Web & Android)",
-    status: "LIVE",
-    summary:
-      "Social media growth service built by SabelaLogic, with 96 ZAR packages for Instagram, TikTok, Spotify, YouTube and Facebook, Paystack checkout and WhatsApp ordering.",
-    stack: ["React", "JavaScript", "Cloudflare Pages", "Paystack", "Android"],
-    href: "https://socialboostr.pages.dev/",
-    hrefLabel: "Open SocialB00str",
-    image: "/builds/socialb00str.webp",
   },
   {
     name: "ShiftSmart",
@@ -87,6 +74,17 @@ export const PROJECTS: Project[] = [
     href: "https://repair3d.sabelalogic.co.za",
     hrefLabel: "Open Repair3D Pro",
     image: "/builds/repair3d-pro.webp",
+  },
+  {
+    name: "SocialB00str",
+    kind: "Social media growth service (Web & Android)",
+    status: "LIVE",
+    summary:
+      "Social media growth service built by SabelaLogic, with 96 ZAR packages for Instagram, TikTok, Spotify, YouTube and Facebook, Paystack checkout and WhatsApp ordering.",
+    stack: ["React", "JavaScript", "Cloudflare Pages", "Paystack", "Android"],
+    href: "https://socialboostr.pages.dev/",
+    hrefLabel: "Open SocialB00str",
+    image: "/builds/socialb00str.webp",
   },
   {
     name: "LLM Council",

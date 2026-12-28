@@ -50,10 +50,8 @@ export const CASES: CaseStudy[] = [
       "Migrated the storefront to Cloudflare Workers, with D1 for inventory and R2 for vehicle photo storage. GitHub Actions deploys on every push — no manual step between a commit and the live site.",
     result:
       "Real stock, real prices, real lot — six vehicles, each with a photo taken on-site rather than stock imagery. The site can be updated from a phone.",
-    href: "https://autoshowbloemfontein.co.za",
-    cta: "VIEW THE LIVE SITE",
-    href2: "/autoshow-live-build",
-    cta2: "WALK THE BUILD",
+    href: "/autoshow-live-build",
+    cta: "WALK THE LIVE BUILD",
   },
   {
     no: "CASE 02",
@@ -276,7 +274,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     head: "LIVE BUILDS",
     links: [
       { label: "AWM Leadership Companion", href: "https://awm-leadership-companion.web.app" },
-      { label: "AutoShow Dealer OS", href: "https://autoshowbloemfontein.co.za" },
+      { label: "AutoShow Dealer OS", href: "/autoshow-live-build" },
       { label: "SabelaLogicAI", href: "/sabelalogicai" },
     ],
   },
@@ -342,6 +340,6 @@ export const NEED_OPTIONS = ["Landing page", "Full website", "Web app MVP", "Aut
 export const WHEN_OPTIONS = ["As soon as possible", "Within two weeks", "Within a month", "Just exploring"];
 
 export const CONTACT = {
-  whatsappNumber: "27661472774",
-  email: "lunga@sabelalogic.co.za",
+  whatsappNumber: "27748424596",
+  email: "info@sabelalogic.co.za",
 };

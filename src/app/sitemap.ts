@@ -38,5 +38,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/blog", 0.6, "weekly"),
     ...BLOG_POSTS.map((post) => entry(`/blog/${post.slug}`, BLOG_POSTS_UPDATED, 0.5)),
     page("/team", 0.4),
+    page("/contact", 0.5),
+    page("/sabelalogicai", 0.6),
+    page("/privacy", 0.3, "yearly"),
+    page("/terms", 0.3, "yearly"),
+    page("/refund", 0.3, "yearly"),
   ];
 }

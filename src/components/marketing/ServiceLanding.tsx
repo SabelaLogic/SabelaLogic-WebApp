@@ -15,7 +15,7 @@ export function landingMetadata(page: LandingPage): Metadata {
   return pageMetadata({ title: page.title, description: page.description, path: page.path });
 }
 
-const WA = "https://wa.me/27661472774";
+const WA = "https://wa.me/27748424596";
 
 const SPECIALTY_BUILDS: Record<
   string,

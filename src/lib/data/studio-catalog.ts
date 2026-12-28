@@ -59,8 +59,8 @@ export const FLAGSHIP_OUTCOMES: FlagshipOutcome[] = [
       "A working Bloemfontein dealership needed real-time showroom inventory that could be updated straight from the lot on a phone.",
     outcome:
       "Live vehicle stock, transparent pricing, on-site photography, and instant WhatsApp enquiries — managed without waiting on an agency.",
-    href: "https://autoshowbloemfontein.co.za",
-    cta: "Visit Live Showroom",
+    href: "/autoshow-live-build",
+    cta: "Walk the Live Build",
   },
   {
     id: "redeemed-rising",

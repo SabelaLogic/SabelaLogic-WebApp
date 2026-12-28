@@ -20,6 +20,11 @@ export const PAGE_UPDATED: Record<string, string> = {
   "/services/web-development-bloemfontein": "2026-12-27",
   "/services/app-development-south-africa": "2026-12-27",
   "/services/software-and-automation-south-africa": "2026-12-27",
+  "/contact": "2026-12-28",
+  "/privacy": "2026-12-28",
+  "/terms": "2026-12-28",
+  "/refund": "2026-12-28",
+  "/sabelalogicai": "2026-12-28",
 };
 
 /** Workshop tool pages: the shared tool shell and how-to/FAQ content last changed on this date. */

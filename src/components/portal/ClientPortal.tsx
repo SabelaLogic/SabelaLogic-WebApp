@@ -384,7 +384,7 @@ export function ClientPortal({
                     )}
                     <a
                       href={
-                        "https://wa.me/27661472774?text=" +
+                        "https://wa.me/27748424596?text=" +
                         encodeURIComponent(
                           "Hi Lunga, checking in on our " + project.name + " build (" + project.project_ref + ").",
                         )
@@ -686,7 +686,7 @@ export function ClientPortal({
                         : "linear-gradient(90deg, #e04a3a, #f2a93b)";
 
                   const waProposalHref =
-                    "https://wa.me/27661472774?text=" +
+                    "https://wa.me/27748424596?text=" +
                     encodeURIComponent(
                       "Hi Lunga, we'd like to review and discuss the " +
                         ws.name +

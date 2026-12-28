@@ -50,7 +50,7 @@ const LOGIN_HELP: HelpItem[] = [
     id: "forgot",
     question: "Forgot your password or access link?",
     answer:
-      "Message Lunga on WhatsApp at +27 66 147 2774 or email lunga@sabelalogic.co.za and we will issue a fresh 1-tap access link or reset your password right away.",
+      "Message Lunga on WhatsApp at +27 74 842 4596 or email info@sabelalogic.co.za and we will issue a fresh 1-tap access link or reset your password right away.",
   },
   {
     id: "new",
@@ -229,7 +229,7 @@ export function SiteForemanHelper() {
   }, [open]);
 
   const waHref =
-    "https://wa.me/27661472774?text=" +
+    "https://wa.me/27748424596?text=" +
     encodeURIComponent("Hi Lunga, I have a quick question on SabelaLogic.");
 
   if (onAdminHost) return null;
@@ -331,7 +331,7 @@ export function SiteForemanHelper() {
               WHATSAPP LUNGA
             </a>
             <a
-              href="mailto:lunga@sabelalogic.co.za"
+              href="mailto:info@sabelalogic.co.za"
               className="inline-flex items-center justify-center rounded-[7px] border border-hairline px-3 py-2 font-mono text-[10.5px] tracking-[0.06em] text-bone-dim transition-colors hover:border-hairline-hover hover:text-bone"
             >
               EMAIL

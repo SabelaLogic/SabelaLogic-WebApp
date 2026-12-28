@@ -27,7 +27,7 @@ declare global {
 }
 
 const PAYSTACK_SCRIPT = "https://js.paystack.co/v2/inline.js";
-const WHATSAPP_NUMBER = "27661472774";
+const WHATSAPP_NUMBER = "27748424596";
 
 function loadPaystack(): Promise<PaystackPop> {
   return new Promise((resolve, reject) => {

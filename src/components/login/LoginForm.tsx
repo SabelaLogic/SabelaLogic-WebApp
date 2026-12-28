@@ -171,16 +171,16 @@ export function LoginForm() {
                   </div>
                   Message Lunga on WhatsApp at{" "}
                   <a
-                    href="https://wa.me/27661472774?text=Hi%20Lunga%2C%20please%20send%20me%20a%20fresh%20SabelaLogic%20portal%20access%20link."
+                    href="https://wa.me/27748424596?text=Hi%20Lunga%2C%20please%20send%20me%20a%20fresh%20SabelaLogic%20portal%20access%20link."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold text-emerald underline underline-offset-2"
                   >
-                    +27 66 147 2774
+                    +27 74 842 4596
                   </a>{" "}
                   or email{" "}
-                  <a href="mailto:lunga@sabelalogic.co.za" className="font-semibold text-bone underline underline-offset-2">
-                    lunga@sabelalogic.co.za
+                  <a href="mailto:info@sabelalogic.co.za" className="font-semibold text-bone underline underline-offset-2">
+                    info@sabelalogic.co.za
                   </a>
                   .
                 </div>
