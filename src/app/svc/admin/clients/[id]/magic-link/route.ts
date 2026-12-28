@@ -18,7 +18,9 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     if (!target) return NextResponse.json({ error: "Client not found." }, { status: 404 });
 
     const { rawToken, expiresAt } = await createMagicToken(db, target.id);
-    const origin = new URL(request.url).origin;
+    // Always hand clients a link on the public site, even when the link is
+    // generated from the admin subdomain.
+    const origin = "https://sabelalogic.co.za";
     const magicUrl = `${origin}/svc/auth/magic?token=${encodeURIComponent(rawToken)}`;
 
     return NextResponse.json(

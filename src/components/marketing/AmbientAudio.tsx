@@ -9,6 +9,10 @@ const AUDIO_SRC = "/media/sabela-ambient.mp3";
 // explicitly clicks to turn it on.
 export function AmbientAudio() {
   const [audioOn, setAudioOn] = useState(false);
+  const [onAdminHost, setOnAdminHost] = useState(false);
+  useEffect(() => {
+    setOnAdminHost(window.location.hostname === "admin.sabelalogic.co.za");
+  }, []);
   const [level, setLevel] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -90,6 +94,8 @@ export function AmbientAudio() {
   };
 
   const bar = (base: number, mult: number) => (audioOn ? base + level * mult : 2).toFixed(1) + "px";
+
+  if (onAdminHost) return null;
 
   return (
     <button

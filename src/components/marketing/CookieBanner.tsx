@@ -11,6 +11,8 @@ export function CookieBanner() {
   useEffect(() => {
     const id = requestAnimationFrame(() => {
       try {
+        // The private admin subdomain is a sign-in tool, not a public page.
+        if (window.location.hostname === "admin.sabelalogic.co.za") return;
         if (!window.localStorage.getItem(STORAGE_KEY)) {
           setVisible(true);
           requestAnimationFrame(() => setEntered(true));

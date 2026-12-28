@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
-import { createSession, isAdmin, resolveMagicToken, SESSION_COOKIE } from "@/lib/auth";
+import { createSession, isAdmin, isAdminHost, resolveMagicToken, SESSION_COOKIE } from "@/lib/auth";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -17,9 +17,16 @@ export async function GET(request: Request) {
       return NextResponse.redirect(new URL("/login?error=link-expired", url.origin));
     }
 
+    // Client access links never sign anyone in on the private admin subdomain.
+    if (isAdminHost(request.headers.get("host")) && !isAdmin(customer)) {
+      return NextResponse.redirect(new URL("/", url.origin));
+    }
+
     const { token, expiresAt } = await createSession(db, customer.id);
     const target = isAdmin(customer)
-      ? "/admin"
+      ? isAdminHost(request.headers.get("host"))
+        ? "/"
+        : "/admin"
       : customer.onboarding_accepted
         ? "/portal"
         : "/acceptance";

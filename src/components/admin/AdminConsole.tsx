@@ -83,6 +83,11 @@ export function AdminConsole({
   const [showEditClient, setShowEditClient] = useState(false);
   const [showAddWs, setShowAddWs] = useState(false);
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [showPasswordForm, setShowPasswordForm] = useState(false);
+  const [pwCurrent, setPwCurrent] = useState("");
+  const [pwNext, setPwNext] = useState("");
+  const [pwConfirm, setPwConfirm] = useState("");
+  const [pwError, setPwError] = useState("");
 
   // New Client Form State
   const [ncName, setNcName] = useState("");
@@ -360,7 +365,52 @@ export function AdminConsole({
 
   const signOut = async () => {
     await fetch("/svc/auth/logout", { method: "POST" }).catch(() => {});
-    router.push("/login");
+    // On the private admin subdomain, sign-out returns to its own sign-in.
+    const onAdminHost = typeof window !== "undefined" && window.location.hostname === "admin.sabelalogic.co.za";
+    if (onAdminHost) {
+      window.location.assign("/");
+    } else {
+      router.push("/login");
+    }
+  };
+
+  const changePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPwError("");
+    if (!pwCurrent || !pwNext) {
+      setPwError("Enter your current password and a new password.");
+      return;
+    }
+    if (pwNext.length < 10) {
+      setPwError("Your new password must be at least 10 characters.");
+      return;
+    }
+    if (pwNext !== pwConfirm) {
+      setPwError("The new passwords do not match.");
+      return;
+    }
+    setSavingId("password");
+    try {
+      const res = await fetch("/svc/admin/password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword: pwCurrent, newPassword: pwNext }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setPwError(data.error ?? "Could not update your password right now.");
+        return;
+      }
+      setPwCurrent("");
+      setPwNext("");
+      setPwConfirm("");
+      setShowPasswordForm(false);
+      notify("Password updated. Other signed-in sessions were signed out.");
+    } catch {
+      setPwError("Could not update your password right now.");
+    } finally {
+      setSavingId(null);
+    }
   };
 
   return (
@@ -398,6 +448,17 @@ export function AdminConsole({
             <span className="hidden font-mono text-[11px] text-grey sm:inline">{adminName}</span>
             <button
               type="button"
+              onClick={() => {
+                setShowPasswordForm((v) => !v);
+                setPwError("");
+              }}
+              aria-expanded={showPasswordForm}
+              className="rounded-[7px] border border-hairline px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] text-bone-dim transition-colors hover:border-hairline-hover hover:text-bone"
+            >
+              PASSWORD
+            </button>
+            <button
+              type="button"
               onClick={() => void signOut()}
               className="rounded-[7px] border border-hairline px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] text-bone-dim transition-colors hover:border-hairline-hover hover:text-bone"
             >
@@ -406,6 +467,77 @@ export function AdminConsole({
           </div>
         </div>
       </header>
+
+      {showPasswordForm && (
+        <div className="border-b border-hairline bg-ink-raised/70">
+          <form
+            onSubmit={changePassword}
+            className="mx-auto flex max-w-[1220px] flex-col gap-3 px-4 py-5 sm:px-8"
+            autoComplete="off"
+          >
+            <div className="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-amber">CHANGE YOUR PASSWORD</div>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <label className="flex flex-col gap-1.5">
+                <span className="font-mono text-[10px] tracking-[0.14em] text-grey">CURRENT PASSWORD</span>
+                <input
+                  type="password"
+                  value={pwCurrent}
+                  onChange={(e) => setPwCurrent(e.target.value)}
+                  autoComplete="current-password"
+                  className="sl-field w-full rounded-[8px] border border-hairline bg-ink px-3.5 py-[11px] font-sans-ui text-[16px] text-bone focus:border-signal/70 sm:text-[14px]"
+                />
+              </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="font-mono text-[10px] tracking-[0.14em] text-grey">NEW PASSWORD (10+ CHARACTERS)</span>
+                <input
+                  type="password"
+                  value={pwNext}
+                  onChange={(e) => setPwNext(e.target.value)}
+                  autoComplete="new-password"
+                  className="sl-field w-full rounded-[8px] border border-hairline bg-ink px-3.5 py-[11px] font-sans-ui text-[16px] text-bone focus:border-signal/70 sm:text-[14px]"
+                />
+              </label>
+              <label className="flex flex-col gap-1.5">
+                <span className="font-mono text-[10px] tracking-[0.14em] text-grey">CONFIRM NEW PASSWORD</span>
+                <input
+                  type="password"
+                  value={pwConfirm}
+                  onChange={(e) => setPwConfirm(e.target.value)}
+                  autoComplete="new-password"
+                  className="sl-field w-full rounded-[8px] border border-hairline bg-ink px-3.5 py-[11px] font-sans-ui text-[16px] text-bone focus:border-signal/70 sm:text-[14px]"
+                />
+              </label>
+            </div>
+            {pwError && (
+              <div role="alert" className="font-sans-ui text-[12.5px] text-signal">
+                {pwError}
+              </div>
+            )}
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="submit"
+                disabled={savingId === "password"}
+                className="rounded-[8px] bg-signal px-4 py-2 font-sans-ui text-[12.5px] font-semibold text-ink transition-colors hover:bg-signal-hover disabled:opacity-60"
+              >
+                {savingId === "password" ? "SAVING…" : "SAVE NEW PASSWORD"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowPasswordForm(false);
+                  setPwError("");
+                  setPwCurrent("");
+                  setPwNext("");
+                  setPwConfirm("");
+                }}
+                className="rounded-[8px] border border-hairline px-4 py-2 font-sans-ui text-[12.5px] text-bone-dim hover:text-bone"
+              >
+                CANCEL
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
 
       <main id="main-content" className="mx-auto max-w-[1220px] px-4 pt-7 pb-28 sm:px-8">
         {/* Client Switcher + New Client Button */}
@@ -472,7 +604,7 @@ export function AdminConsole({
                 <input
                   value={ncPhone}
                   onChange={(e) => setNcPhone(e.target.value)}
-                  placeholder="Phone(s) e.g. 0728781884"
+                  placeholder="Phone(s) e.g. 082 000 0000"
                   className="rounded-[8px] border border-hairline bg-ink px-3 py-2.5 text-[13.5px] text-bone"
                 />
                 <input

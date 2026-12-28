@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
-import { createSession, findCustomerByIdentifier, isAdmin, SESSION_COOKIE } from "@/lib/auth";
+import { createSession, findCustomerByIdentifier, isAdmin, isAdminHost, SESSION_COOKIE } from "@/lib/auth";
 import { DUMMY_HASH, verifyPassword } from "@/lib/password";
 import { MAX_LENGTHS, withinMax } from "@/lib/validation";
 
@@ -29,10 +29,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid email/phone or password." }, { status: 401 });
     }
 
-    const { token, expiresAt } = await createSession(db, customer.id);
     const admin = isAdmin(customer);
+    const onAdminHost = isAdminHost(request.headers.get("host"));
+
+    // The private admin subdomain only accepts the admin account. A client
+    // with correct credentials gets the same generic error as a wrong
+    // password, and no session is created for them.
+    if (onAdminHost && !admin) {
+      return NextResponse.json({ error: "Invalid email/phone or password." }, { status: 401 });
+    }
+
+    const { token, expiresAt } = await createSession(db, customer.id);
     const accepted = Boolean(customer.onboarding_accepted);
-    const redirectTo = admin ? "/admin" : accepted ? "/portal" : "/acceptance";
+    const redirectTo = admin ? (onAdminHost ? "/" : "/admin") : accepted ? "/portal" : "/acceptance";
 
     const response = NextResponse.json({
       ok: true,

@@ -133,7 +133,7 @@ export function LoginForm() {
                   setIdentifier(e.target.value);
                   setError("");
                 }}
-                placeholder="name@gmail.com or 074 087 2448"
+                placeholder="name@gmail.com or 082 000 0000"
                 autoComplete="username"
                 className="sl-field w-full rounded-[8px] border border-hairline bg-ink px-3.5 py-[13px] font-sans-ui text-[14.5px] text-bone transition-colors focus:border-signal/70"
               />

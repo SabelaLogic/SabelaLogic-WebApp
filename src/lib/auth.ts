@@ -1,4 +1,13 @@
 export const SESSION_COOKIE = "sl_session";
+export const ADMIN_HOST = "admin.sabelalogic.co.za";
+export const PUBLIC_ORIGIN = "https://sabelalogic.co.za";
+
+/** True when the request arrived on the private admin subdomain. */
+export function isAdminHost(host: string | null | undefined): boolean {
+  if (!host) return false;
+  return host.split(",")[0].trim().split(":")[0].toLowerCase() === ADMIN_HOST;
+
+}
 const SESSION_DAYS = 30;
 const MAGIC_DAYS = 14;
 
@@ -21,9 +30,9 @@ export function isAdmin(customer: Customer | null | undefined): boolean {
 /**
  * Normalizes South African and international phone numbers to a canonical digit form.
  * Examples:
- *  "074 087 2448" -> "0740872448"
- *  "+27 74 087 2448" -> "0740872448"
- *  "27814871681" -> "0814871681"
+ *  "082 000 0000" -> "0820000000"
+ *  "+27 82 000 0000" -> "0820000000"
+ *  "27820000000" -> "0820000000"
  */
 export function normalizePhone(raw: string): string {
   const digits = raw.replace(/\D+/g, "");

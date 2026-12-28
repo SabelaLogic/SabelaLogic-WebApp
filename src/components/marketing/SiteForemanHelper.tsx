@@ -44,7 +44,7 @@ const LOGIN_HELP: HelpItem[] = [
     id: "signin",
     question: "Can I sign in with Gmail or my phone number?",
     answer:
-      "Yes — enter either your registered email address (including Gmail) or your South African mobile number (e.g. 074 087 2448 or +27 74 087 2448) alongside your portal password.",
+      "Yes — enter either your registered email address (including Gmail) or your South African mobile number (e.g. 082 000 0000 or +27 82 000 0000) alongside your portal password.",
   },
   {
     id: "forgot",
@@ -182,6 +182,10 @@ function HardHatWorkerSvg({ size = 40 }: { size?: number }) {
 
 export function SiteForemanHelper() {
   const pathname = usePathname() || "/";
+  const [onAdminHost, setOnAdminHost] = useState(false);
+  useEffect(() => {
+    setOnAdminHost(window.location.hostname === "admin.sabelalogic.co.za");
+  }, []);
   const [open, setOpen] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -227,6 +231,8 @@ export function SiteForemanHelper() {
   const waHref =
     "https://wa.me/27661472774?text=" +
     encodeURIComponent("Hi Lunga, I have a quick question on SabelaLogic.");
+
+  if (onAdminHost) return null;
 
   return (
     <div ref={containerRef} className="fixed right-3 bottom-[64px] z-[65] sm:right-3.5 sm:bottom-[64px] flex flex-col items-end">
