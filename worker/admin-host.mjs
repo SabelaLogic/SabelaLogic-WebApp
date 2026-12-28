@@ -59,12 +59,6 @@ export default {
       if (url.pathname === ADMIN_ROOT_PATH || url.pathname.startsWith(ADMIN_ROOT_PATH + "/")) {
         return Response.redirect(PUBLIC_ORIGIN + "/admin", 302);
       }
-      // Same order the platform used before: a matching static file is served
-      // by the assets layer, otherwise the OpenNext worker renders the page.
-      if ((request.method === "GET" || request.method === "HEAD") && env.ASSETS) {
-        const asset = await env.ASSETS.fetch(request);
-        if (asset.status !== 404) return asset;
-      }
       return openNextWorker.fetch(request, env, ctx);
     }
 
@@ -111,9 +105,7 @@ export default {
       return withNoIndex(response);
     }
 
-    // Static files that the assets layer would otherwise serve directly are
-    // routed here too when run_worker_first covers them; everything public
-    // goes back to the main site.
+    // Every other request on the admin host goes back to the main site.
     return adminRedirect(PUBLIC_ORIGIN + path + url.search);
   },
 };
