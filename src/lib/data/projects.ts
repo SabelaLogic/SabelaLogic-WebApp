@@ -56,6 +56,17 @@ export const PROJECTS: Project[] = [
     flag: true,
   },
   {
+    name: "SocialB00str",
+    kind: "Social media growth service (Web & Android)",
+    status: "LIVE",
+    summary:
+      "Social media growth service built by SabelaLogic, with 96 ZAR packages for Instagram, TikTok, Spotify, YouTube and Facebook, Paystack checkout and WhatsApp ordering.",
+    stack: ["React", "JavaScript", "Cloudflare Pages", "Paystack", "Android"],
+    href: "https://socialboostr.pages.dev/",
+    hrefLabel: "Open SocialB00str",
+    image: "/builds/socialb00str.webp",
+  },
+  {
     name: "ShiftSmart",
     kind: "Bolt & e-hailing driver earnings",
     status: "LIVE",

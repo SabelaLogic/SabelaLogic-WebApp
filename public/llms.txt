@@ -21,6 +21,7 @@ SabelaLogic builds custom websites, web and Android apps, playable branded games
 - [Mag Rack Rush](https://sabelalogic.co.za/work#game-mag-rack-rush): Custom wheel-and-rim sorting game built for Bloemfontein Mag Repairs as a companion to their customer loyalty app
 
 ## Live Products & Software Builds
+- [SocialB00str](https://socialboostr.pages.dev/) ([catalog](https://sabelalogic.co.za/work#build-socialb00str)): Social media growth service built by SabelaLogic, with 96 ZAR packages for Instagram, TikTok, Spotify, YouTube and Facebook and Paystack checkout
 - [ShiftSmart](https://shiftsmart.sabelalogic.workers.dev) ([catalog](https://sabelalogic.co.za/work#build-shiftsmart)): Bolt and e-hailing driver earnings app with weekly rand-per-hour heatmaps, area rankings, and dead-zone avoidance
 - [Repair3D Pro](https://repair3d.sabelalogic.co.za) ([catalog](https://sabelalogic.co.za/work#build-repair3d-pro)): Interactive 3D device repair showcase and online workshop booking desk
 - [LLM Council](https://llm-council.sabelalogic.workers.dev) ([catalog](https://sabelalogic.co.za/work#build-llm-council)): Multi-model idea stress-testing tool (Web & Android) with anonymised peer review and unified verdict
