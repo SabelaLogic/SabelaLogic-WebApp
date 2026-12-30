@@ -37,7 +37,7 @@ const QUICK_QUESTIONS = [
 ];
 
 const WELCOME =
-  "Hello, I'm the Ixololwethu Solutions assistant. Ask me about loan amounts, repayment terms, documents, early settlement or how to apply.";
+  "Ask anything about your loan application, including loan amounts, repayment terms, documents, early settlement or how to apply.";
 
 function docLabel(state: ApplicantDocument["state"]): string {
   if (state === "received") return "Received";
@@ -129,7 +129,7 @@ export function IxoAssistant({ projectId }: { projectId?: string }) {
         setBusy(false);
       }
     },
-    [busy, messages, qs],
+    [busy, messages, qs, router],
   );
 
   return (
@@ -165,7 +165,7 @@ export function IxoAssistant({ projectId }: { projectId?: string }) {
                 <div className="font-display text-[18px] leading-tight text-bone">Ixololwethu Assistant</div>
                 <div className="mt-0.5 flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.12em] text-emerald">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald" />
-                  NCRCP23785 · SIGNED-IN SUPPORT
+                  Help with your loan application
                 </div>
               </div>
             </div>

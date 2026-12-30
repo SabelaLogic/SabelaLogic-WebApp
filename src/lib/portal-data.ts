@@ -61,9 +61,7 @@ export interface PortalState {
   syncedAt: string;
 }
 
-export function isProposalItem(w: Pick<PortalWorkstream, "status" | "invoice_status"> & { id?: string }): boolean {
-  // Free bundled items are part of the build, not proposals awaiting review.
-  if (w.id === "ws-ixo-06-assistant") return false;
+export function isProposalItem(w: Pick<PortalWorkstream, "status" | "invoice_status">): boolean {
   const st = (w.status || "").toLowerCase();
   const inv = (w.invoice_status || "").toLowerCase();
   return st.includes("proposed") || st.includes("awaiting review") || inv === "awaiting review";
@@ -72,8 +70,6 @@ export function isProposalItem(w: Pick<PortalWorkstream, "status" | "invoice_sta
 export function computePortalStats(workstreams: PortalWorkstream[], fallbackPercent = 0): PortalStats {
   const proposals = workstreams.filter((w) => isProposalItem(w));
   const paidOrActive = workstreams.filter((w) => !isProposalItem(w));
-  // Free bundled items are shown in the tracker but don't move the paid-build percentage.
-  const progressItems = paidOrActive.filter((w) => w.id !== "ws-ixo-06-assistant");
   const completedCount = paidOrActive.filter(
     (w) => (w.status || "").toLowerCase().includes("complete") || Number(w.percent_complete) >= 100,
   ).length;
@@ -81,8 +77,8 @@ export function computePortalStats(workstreams: PortalWorkstream[], fallbackPerc
   const reviewRequestedCount = workstreams.filter((w) => Boolean(w.review_requested_at)).length;
 
   const paidProgressPercent =
-    progressItems.length > 0
-      ? Math.round(progressItems.reduce((sum, w) => sum + Math.max(0, Math.min(100, Number(w.percent_complete) || 0)), 0) / progressItems.length)
+    paidOrActive.length > 0
+      ? Math.round(paidOrActive.reduce((sum, w) => sum + Math.max(0, Math.min(100, Number(w.percent_complete) || 0)), 0) / paidOrActive.length)
       : Math.max(0, Math.min(100, Number(fallbackPercent) || 0));
 
   return {

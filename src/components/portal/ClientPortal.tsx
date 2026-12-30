@@ -119,13 +119,6 @@ function InvoiceBadge({ status }: { status: string }) {
       </span>
     );
   }
-  if (s === "free" || s.startsWith("free")) {
-    return (
-      <span className="inline-flex items-center gap-1.5 rounded-[7px] border border-emerald/40 bg-emerald/10 px-2.5 py-1 font-mono text-[10.5px] font-semibold tracking-[0.07em] text-emerald">
-        FREE · R0.00
-      </span>
-    );
-  }
   if (s === "unbilled") {
     return (
       <span className="inline-flex items-center gap-1.5 rounded-[7px] border border-hairline-hover bg-ink px-2.5 py-1 font-mono text-[10px] tracking-[0.06em] text-grey">
@@ -756,7 +749,7 @@ export function ClientPortal({
                             <StatusBadge status={ws.status} />
                           </div>
                           <div>
-                            <InvoiceBadge status={ws.id === "ws-ixo-06-assistant" ? "Free" : ws.invoice_status} />
+                            <InvoiceBadge status={ws.invoice_status} />
                           </div>
                         </div>
 
