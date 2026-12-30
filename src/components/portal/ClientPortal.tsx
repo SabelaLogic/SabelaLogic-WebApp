@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { isProposalItem, type PortalState, type PortalWorkstream } from "@/lib/portal-data";
+import { IxoAssistant } from "@/components/portal/IxoAssistant";
 
 const STAGES = [
   { num: 1, code: "01", label: "Deposit", desc: "Scope locked & slot reserved" },
@@ -115,6 +116,13 @@ function InvoiceBadge({ status }: { status: string }) {
           <path d="M12 7v5l3 2" />
         </svg>
         AWAITING REVIEW
+      </span>
+    );
+  }
+  if (s === "free" || s.startsWith("free")) {
+    return (
+      <span className="inline-flex items-center gap-1.5 rounded-[7px] border border-emerald/40 bg-emerald/10 px-2.5 py-1 font-mono text-[10.5px] font-semibold tracking-[0.07em] text-emerald">
+        FREE · R0.00
       </span>
     );
   }
@@ -748,7 +756,7 @@ export function ClientPortal({
                             <StatusBadge status={ws.status} />
                           </div>
                           <div>
-                            <InvoiceBadge status={ws.invoice_status} />
+                            <InvoiceBadge status={ws.id === "ws-ixo-06-assistant" ? "Free" : ws.invoice_status} />
                           </div>
                         </div>
 
@@ -861,6 +869,10 @@ export function ClientPortal({
           </>
         )}
       </main>
+
+      {project?.id === "proj-ixololwethu-01" && (
+        <IxoAssistant projectId={state.customer.role === "admin" ? project.id : undefined} />
+      )}
     </div>
   );
 }
